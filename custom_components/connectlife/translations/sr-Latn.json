@@ -2243,6 +2243,9 @@
       "selected_program_timedry_set_duration": {
         "name": "Trajanje vremenskog su\u0161enja"
       },
+      "set_delaystart_delayend_remaining_time_in_minutes": {
+        "name": "Odlo\u017eeni po\u010detak/kraj"
+      },
       "t_fanspeedcv": {
         "name": "Promenljiva brzina ventilatora"
       },
