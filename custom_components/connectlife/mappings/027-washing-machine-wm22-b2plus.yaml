@@ -7,7 +7,13 @@ buttons:
 # The machine only uses the program options when they are sent with the start
 # command (#661). Programs without a temperature or spin option report 0, which
 # is skipped. The delay is also only used with the start command (#649).
+# With remote control on, the machine goes to standby after a few minutes in program select, and still
+# starts from there with the same command (#910). Remote_control_monitoring_set_commands_actions follows
+# remote control on this model, including in standby.
 - key: start
+  available_when:
+    Status: [0, 4]  # Standby, program select
+    Remote_control_monitoring_set_commands_actions: 1
   include:
     - Selected_program_id_status
     - Selected_program_set_temperature_status
@@ -15,6 +21,12 @@ buttons:
     - Delaystart_delayend_mode_status
     - Set_delaystart_delayend_remaining_time_in_minutes
 properties:
+  # 1 while remote control is on, 0 after the door is opened (#910).
+  - property: Remote_control_monitoring_set_commands_actions
+    binary_sensor:
+      options:
+        0: off
+        1: on
   # Delay for delay start or delay end, sent with Start. The machine doesn't report it back (#649).
   - property: Set_delaystart_delayend_remaining_time_in_minutes
     local: true
