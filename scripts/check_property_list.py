@@ -148,7 +148,7 @@ def load(path: str, feature: str | None) -> list[tuple[str, str, dict]]:
     Device diagnostics hold one appliance, config entry diagnostics one per appliance (narrowed to `feature` if
     given), and a property list from connectlife.dump is a single list.
     """
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         data = json.load(f, strict=False)
     inner = data.get("data")
     if isinstance(inner, dict) and isinstance(inner.get("appliances"), list):  # config entry diagnostics

@@ -6,14 +6,14 @@ from os.path import join
 
 
 def main(basedir, lang="", github=False):
-    with open(join(basedir, 'translations', 'en.json'), 'r') as f:
+    with open(join(basedir, 'translations', 'en.json'), 'r', encoding="utf-8") as f:
         reference = json.load(f)
     translations_dir = join(basedir, 'translations')
     ref_keys = leaf_keys(reference)
     found_missing = False
     for filename in sorted(listdir(translations_dir)):
         if filename.endswith('.json') and filename != 'en.json' and (not lang or filename == f'{lang}.json'):
-            with open(join(translations_dir, filename), 'r') as f:
+            with open(join(translations_dir, filename), 'r', encoding="utf-8") as f:
                 trans = json.load(f)
             trans_keys = leaf_keys(trans)
             missing = sorted(ref_keys - trans_keys)
@@ -35,7 +35,7 @@ def report_to_github(path, filename, missing):
     print(f"::warning file={path}::{len(missing)} missing keys in {filename}")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
-        with open(summary, "a") as f:
+        with open(summary, "a", encoding="utf-8") as f:
             f.write(f"### {len(missing)} missing keys in {filename}\n\n")
             f.writelines(f"- `{key}`\n" for key in missing)
             f.write("\n")
