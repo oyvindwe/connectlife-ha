@@ -1,0 +1,9 @@
+# Hisense RQ5P470SAFE (026-1b0470z0029j)
+# My Fresh Choice: setpoint limits reported by device and propertyValueList.
+properties:
+  - property: variation_temperature
+    hide: false
+    entity_category: null
+    number:
+      min_value: -18
+      max_value: 5
