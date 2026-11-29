@@ -72,3 +72,18 @@ properties:
     disable: true
   - property: AutoTubClean
     disable: true
+  # Auto is not offered for these dosing selectors in the ConnectLife app.
+  - property: Detergent
+    select:
+      options:
+        0: "off"
+        2: less
+        3: standard
+        4: more
+  - property: Softener
+    select:
+      options:
+        0: "off"
+        2: less
+        3: standard
+        4: more
