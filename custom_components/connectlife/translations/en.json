@@ -5908,15 +5908,20 @@
         "name": "Selected program",
         "state": {
           "allergy_care": "Allergy care",
+          "anti_allergy": "Anti allergy",
           "auto": "Auto",
           "baby_care": "Baby care",
+          "baby_clothes": "Baby clothes",
           "bedding": "Bedding",
           "cotton": "Cotton",
           "cotton_dry": "Cotton dry",
           "cotton_storage": "Cotton storage",
           "daily_wash": "Daily wash",
+          "delicates": "Delicates",
           "down": "Down",
           "drum_clean": "Drum clean",
+          "easy_care": "Easy care",
+          "eco": "Eco",
           "eco_40_60": "Eco 40-60",
           "extra_hygiene": "Extra hygiene",
           "fast89": "Fast89",
@@ -5941,6 +5946,7 @@
           "synthetic": "Synthetics",
           "synthetic_dry": "Synthetic dry",
           "time": "Time",
+          "towels": "Towels",
           "wool": "Wool"
         }
       },

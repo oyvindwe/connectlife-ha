@@ -1,0 +1,44 @@
+# Gorenje D5G48D (TD 26 platform) tumble dryer.
+# The selected program ID is the selector position in system_data, not the
+# cloud's Program_name_id_staus. Program 238 is remote control, and 15 is the
+# selector's idle/off position.
+properties:
+- property: Selected_program_ID
+  sensor:
+    options:
+      0: eco
+      1: cotton
+      2: mix
+      3: delicates
+      4: wool
+      5: power_49
+      6: time
+      7: baby_clothes
+      8: towels
+      9: shirts
+      10: bedding
+      11: sportswear
+      12: anti_allergy
+      13: easy_care
+      15: none
+      238: remote
+      255: none
+
+# Features inherited from the generic 032 mapping but not advertised by this
+# feature. Keeping them disabled avoids showing permanently unusable controls.
+- property: AntiCrease_setting
+  disable: true
+- property: Buzzer_setting
+  disable: true
+- property: Cleaning_reminder_setting
+  disable: true
+- property: ExtraDry_setting
+  disable: true
+- property: Heating_power_setting
+  disable: true
+- property: Selected_program_Load
+  disable: true
+- property: Selected_program_mode2
+  disable: true
+- property: Volume_setting
+  disable: true
