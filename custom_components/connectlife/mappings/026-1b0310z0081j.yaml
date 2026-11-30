@@ -1,0 +1,241 @@
+# Hisense FT5K310GSFC / BD/BC-310WP2BWF1/HC4(HAG) (deviceFeatureCode 1b0310z0081j)
+#
+# Convertible BD/BC single-cabinet appliance: it runs EITHER as a freezer OR as a
+# refrigerator. This mapping was captured with the unit running in FREEZER mode.
+#
+# Verified on a live unit over ~50 h (HA 2026.9.2, connectlife-ha 0.46.0,
+# connectlife 0.9.1), including a deliberate door-open test and a full defrost cycle,
+# and re-verified on HA 2026.11.1 with connectlife-ha 1.1.1 (connectlife 0.15.0).
+# Without this file the appliance logs:
+#   WARNING custom_components.connectlife.device_mappings:
+#   No mapping found for <name> (026-1b0310z0081j)
+# and exposes ~107 entities, of which only 10 ever change value.
+#
+# ConnectLife returns an empty property list for this feature code, so the
+# entries below are based on observed device data only.
+#
+# Properties the appliance actually populates:
+#   freeze_real_temperature         air temperature; reacts to a door opening within 1 poll
+#   freeze_sensor_real_temperature  evaporator; drops while the compressor runs and is
+#                                   actively heated to approx. +6 C during defrost
+#   environment_real_temperature    ambient
+#   freeze_door_open_time           seconds; counts every opening
+#   free_room_open                  freezer door (polled, see note below)
+#   freeze_temperature              setpoint; freeze_min/max_temperature report -24 / -14
+#   sf_mode, sr_mode, save_mode, holiday_mode
+#   plus the freezer-side and communication failure flags
+#
+# Note on door detection: free_room_open is polled at roughly 60 s, so short openings
+# can be missed entirely. Over one day the appliance registered 16 openings via
+# freeze_door_open_time but only 3 via free_room_open. Use freeze_door_open_time for
+# statistics; free_room_open is reliable for openings longer than the poll interval.
+#
+# Hardware NOT present on this model. The appliance still reports these properties,
+# but with placeholder values (-40 for temperatures, 0 for the rest), so they are
+# disabled here rather than shown as permanently broken sensors:
+#   * refrigerator compartment (refrigerator_real_temperature = -40, ...)
+#   * variable "vari" zone (-40)
+#   * wine zones A / B / C
+#   * ice maker
+#   * child lock (child_lock_switch_exist = 0)
+#   * charcoal filter
+#   * humidity sensors (real_humidity / environment_humidity = 0)
+#
+# Energy reporting is NOT supported by this appliance. Measured over 20 min while the
+# compressor was demonstrably running (evaporator -21 -> -26 C, air -15 -> -18 C),
+# every one of these stayed at 0:
+#   power_value, power_one_tenths_value, electric_current,
+#   electric_energy_one_tenths_value, electric_energy_percentile_thousands_value,
+#   compressor_frequency, compressor_condition,
+#   compressor_operating_min_frequency, compressor_operating_max_frequency
+# They are disabled so they do not look like a working power meter.
+#
+# Open question: open_the_door_alarm reports the value 2 on this model, which produces
+#   WARNING custom_components.connectlife.binary_sensor:
+#   Unknown value 2 for open_the_door_alarm
+# The property is left mapped as-is rather than guessing what 2 means.
+
+# ConnectLife returns an all-zero energy curve for this model (as for the sister
+# model 026-1b0310z0010j, #667), so daily_energy_kwh would read a constant 0.0.
+statistics:
+  source: energy_consumption_curve
+  daily_energy_kwh: false
+
+properties:
+  # Setpoint range: the appliance reports freeze_min_temperature = -24 and
+  # freeze_max_temperature = -14. The generic 026.yaml allows -30..-5, which lets
+  # HA send values the appliance silently rejects.
+  - property: freeze_temperature
+    number:
+      min_value: -24
+      max_value: -14
+
+  # No refrigerator compartment on this model (values are -40 / 0)
+  - property: fruit_vegetables_temperature
+    disable: true
+  - property: open_refrigerator_door_alarm
+    disable: true
+  - property: refr_defrosting_failure
+    disable: true
+  - property: refr_dry_wet_room_sens_failure
+    disable: true
+  - property: refr_evap_temp_sens_head_failure
+    disable: true
+  - property: refr_fan_failure
+    disable: true
+  - property: refr_room_open
+    disable: true
+  - property: refr_room_over_temp_alarm
+    disable: true
+  - property: refr_temp_sens_head_failure
+    disable: true
+  - property: refr_var_room_sens_failure
+    disable: true
+  - property: refrigerator_door_open_time
+    disable: true
+  - property: refrigerator_max_temperature
+    disable: true
+  - property: refrigerator_min_temperature
+    disable: true
+  - property: refrigerator_real_temperature
+    disable: true
+  - property: refrigerator_sensor_real_temperature
+    disable: true
+  - property: refrigerator_temperature
+    disable: true
+
+  # No variable temperature zone on this model (values are -40 / 0)
+  - property: open_variation_door_alarm
+    disable: true
+  - property: var_room_over_temp_alarm
+    disable: true
+  - property: vari_evap_temp_sens_head_failure
+    disable: true
+  - property: vari_room_open
+    disable: true
+  - property: vari_temp_sens_head_failure
+    disable: true
+  - property: variable_fan_failure_status
+    disable: true
+  - property: variable_heater_failure_status
+    disable: true
+  - property: variation_door_open_time
+    disable: true
+  - property: variation_max_temperature
+    disable: true
+  - property: variation_min_temperature
+    disable: true
+  - property: variation_real_temperature
+    disable: true
+  - property: variation_sensor_real_temperature
+    disable: true
+  - property: variation_temperature
+    disable: true
+
+  # No wine zones on this model
+  - property: low_wine_area_c_evaporator_fault
+    disable: true
+  - property: low_wine_area_c_fan_fault
+    disable: true
+  - property: low_wine_area_c_humdy_fault
+    disable: true
+  - property: low_wine_area_c_temp_fault
+    disable: true
+  - property: mid_wine_area_b_evaporator_fault
+    disable: true
+  - property: mid_wine_area_b_fan_fault
+    disable: true
+  - property: mid_wine_area_b_humdy_fault
+    disable: true
+  - property: mid_wine_area_b_temp_fault
+    disable: true
+  - property: up_wine_area_a_evaporator_fault
+    disable: true
+  - property: up_wine_area_a_fan_fault
+    disable: true
+  - property: up_wine_area_a_humdy_fault
+    disable: true
+  - property: up_wine_area_a_temp_fault
+    disable: true
+  - property: wine_sensor_failure_flag
+    disable: true
+
+  # No ice maker on this model
+  - property: automatic_ice_making
+    disable: true
+  - property: ice_make_room_alarm
+    disable: true
+  - property: ice_making_b_switch_status
+    disable: true
+  - property: ice_making_machine_failure
+    disable: true
+  - property: ice_making_state
+    disable: true
+  - property: ice_making_stop_status
+    disable: true
+  - property: ice_sensor_failure_flag
+    disable: true
+  - property: ice_temperature_sensor_header_failure_flag
+    disable: true
+
+  # No child lock on this model (child_lock_switch_exist = 0)
+  - property: child_lock_open_alarm
+    disable: true
+  - property: child_lock_open_door_sound_alarm
+    disable: true
+  - property: child_lock_switch_exist
+    disable: true
+  - property: child_lock_switch_status
+    disable: true
+
+  # No charcoal filter on this model
+  - property: charcoal_filter_expiration_alarm
+    disable: true
+  - property: charcoal_filter_surplus_time
+    disable: true
+  - property: charcoal_filter_time_reset
+    disable: true
+
+  # No humidity sensors on this model (constant 0)
+  - property: environment_humidity
+    disable: true
+  - property: real_humidity
+    disable: true
+
+  # No energy metering on this model - all constant 0 while compressor runs
+  - property: compressor_condition
+    disable: true
+  - property: compressor_frequency
+    disable: true
+  - property: compressor_operating_max_frequency
+    disable: true
+  - property: compressor_operating_min_frequency
+    disable: true
+  - property: electric_current
+    disable: true
+  - property: electric_energy_one_tenths_value
+    disable: true
+  - property: electric_energy_percentile_thousands_value
+    disable: true
+  - property: power_one_tenths_value
+    disable: true
+  - property: power_value
+    disable: true
+
+  # Reported but never populated on this model
+  - property: existing_fuzzy_mode
+    disable: true
+  - property: existing_lock_fresh_mode
+    disable: true
+  - property: existing_sf_mode
+    disable: true
+  - property: freeze_drawer_room_temp
+    disable: true
+  - property: freeze_fan_speed
+    disable: true
+  - property: frost_state
+    disable: true
+  - property: running_status
+    disable: true
+  - property: unfreeze_run_status
+    disable: true
