@@ -1,59 +1,23 @@
 # Hisense FT5K310GSFC / BD/BC-310WP2BWF1/HC4(HAG) (deviceFeatureCode 1b0310z0081j)
 #
 # Convertible BD/BC single-cabinet appliance: it runs EITHER as a freezer OR as a
-# refrigerator. This mapping was captured with the unit running in FREEZER mode.
+# refrigerator. This mapping was captured in FREEZER mode (the ConnectLife app shows
+# no mode setting). The refrigerator setpoint and temperatures are kept for owners
+# running it as a refrigerator; in freezer mode the temperatures report -40 and show
+# as unavailable.
 #
-# Verified on a live unit over ~50 h (HA 2026.9.2, connectlife-ha 0.46.0,
-# connectlife 0.9.1), including a deliberate door-open test and a full defrost cycle,
-# and re-verified on HA 2026.11.1 with connectlife-ha 1.1.1 (connectlife 0.15.0).
-# Without this file the appliance logs:
-#   WARNING custom_components.connectlife.device_mappings:
-#   No mapping found for <name> (026-1b0310z0081j)
-# and exposes ~107 entities, of which only 10 ever change value.
+# ConnectLife returns an empty property list for this feature code, so the entries
+# below are based on observed device data only.
 #
-# ConnectLife returns an empty property list for this feature code, so the
-# entries below are based on observed device data only.
+# Door detection: free_room_open is polled (~60 s) and misses short openings;
+# freeze_door_open_time counts every opening.
 #
-# Properties the appliance actually populates:
-#   freeze_real_temperature         air temperature; reacts to a door opening within 1 poll
-#   freeze_sensor_real_temperature  evaporator; drops while the compressor runs and is
-#                                   actively heated to approx. +6 C during defrost
-#   environment_real_temperature    ambient
-#   freeze_door_open_time           seconds; counts every opening
-#   free_room_open                  freezer door (polled, see note below)
-#   freeze_temperature              setpoint; freeze_min/max_temperature report -24 / -14
-#   sf_mode, sr_mode, save_mode, holiday_mode
-#   plus the freezer-side and communication failure flags
+# Not present on this model (placeholder values -40 / 0, disabled): variable zone,
+# wine zones, ice maker, child lock, charcoal filter, humidity sensors. Energy and
+# compressor readings stay 0 while the compressor runs, so they are disabled too.
 #
-# Note on door detection: free_room_open is polled at roughly 60 s, so short openings
-# can be missed entirely. Over one day the appliance registered 16 openings via
-# freeze_door_open_time but only 3 via free_room_open. Use freeze_door_open_time for
-# statistics; free_room_open is reliable for openings longer than the poll interval.
-#
-# Hardware NOT present on this model. The appliance still reports these properties,
-# but with placeholder values (-40 for temperatures, 0 for the rest), so they are
-# disabled here rather than shown as permanently broken sensors:
-#   * refrigerator compartment (refrigerator_real_temperature = -40, ...)
-#   * variable "vari" zone (-40)
-#   * wine zones A / B / C
-#   * ice maker
-#   * child lock (child_lock_switch_exist = 0)
-#   * charcoal filter
-#   * humidity sensors (real_humidity / environment_humidity = 0)
-#
-# Energy reporting is NOT supported by this appliance. Measured over 20 min while the
-# compressor was demonstrably running (evaporator -21 -> -26 C, air -15 -> -18 C),
-# every one of these stayed at 0:
-#   power_value, power_one_tenths_value, electric_current,
-#   electric_energy_one_tenths_value, electric_energy_percentile_thousands_value,
-#   compressor_frequency, compressor_condition,
-#   compressor_operating_min_frequency, compressor_operating_max_frequency
-# They are disabled so they do not look like a working power meter.
-#
-# Open question: open_the_door_alarm reports the value 2 on this model, which produces
-#   WARNING custom_components.connectlife.binary_sensor:
-#   Unknown value 2 for open_the_door_alarm
-# The property is left mapped as-is rather than guessing what 2 means.
+# open_the_door_alarm reports the value 2 on this model; its meaning is unknown, so
+# the property is left mapped as-is.
 
 # ConnectLife returns an all-zero energy curve for this model (as for the sister
 # model 026-1b0310z0010j, #667), so daily_energy_kwh would read a constant 0.0.
@@ -70,7 +34,18 @@ properties:
       min_value: -24
       max_value: -14
 
-  # No refrigerator compartment on this model (values are -40 / 0)
+  # Refrigerator side: only used when the appliance runs as a refrigerator.
+  # Setpoint range as on the sister model 026-1b0310z0010j (reports 2..8).
+  - property: refrigerator_temperature
+    number:
+      min_value: 2
+      max_value: 8
+  - property: refrigerator_real_temperature
+    unavailable: -40
+  - property: refrigerator_sensor_real_temperature
+    unavailable: -40
+  # Refrigerator-side alarms and failure flags report 0 in freezer mode and could
+  # not be verified, so they stay disabled.
   - property: fruit_vegetables_temperature
     disable: true
   - property: open_refrigerator_door_alarm
@@ -92,16 +67,6 @@ properties:
   - property: refr_var_room_sens_failure
     disable: true
   - property: refrigerator_door_open_time
-    disable: true
-  - property: refrigerator_max_temperature
-    disable: true
-  - property: refrigerator_min_temperature
-    disable: true
-  - property: refrigerator_real_temperature
-    disable: true
-  - property: refrigerator_sensor_real_temperature
-    disable: true
-  - property: refrigerator_temperature
     disable: true
 
   # No variable temperature zone on this model (values are -40 / 0)
