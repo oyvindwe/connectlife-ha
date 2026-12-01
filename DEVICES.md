@@ -169,6 +169,7 @@ have a feature-specific mapping file.
 | BCD-280WP2BWQ1              | Refrigerator             | 026              | [1b0280z0029j](custom_components/connectlife/mappings/026-1b0280z0029j.yaml)                               |
 | BC-303WP2BWQ1 / RL3B303SAWE | Refrigerator             | 026              | [1b0303z0009j](custom_components/connectlife/mappings/026-1b0303z0009j.yaml)                               |
 | BD/BC-310WP2BWF1           | Refrigerator             | 026              | [1b0310z0010j](custom_components/connectlife/mappings/026-1b0310z0010j.yaml)                               |
+| FT5K310GSFC / BD/BC-310WP2BWF1 | Refrigerator             | 026              | [1b0310z0081j](custom_components/connectlife/mappings/026-1b0310z0081j.yaml)                               |
 |                            | Refrigerator             | 026              | [1b0330z0079j](custom_components/connectlife/mappings/026-1b0330z0079j.yaml)                               |
 | HRCD483TBW                 | Refrigerator             | 026              | [1b0470z0012j](custom_components/connectlife/mappings/026-1b0470z0012j.yaml)                               |
 | RQ5P470SEIE                | Refrigerator             | 026              | [1b0470z0026j](custom_components/connectlife/mappings/026-1b0470z0026j.yaml)                               |
