@@ -150,3 +150,5 @@ properties:
   disable: true
 - property: Volume_setting
   disable: true
+- property: selected_program_steamfinish
+  disable: true
