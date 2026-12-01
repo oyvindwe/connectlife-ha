@@ -4,7 +4,9 @@
 # selector's idle/off position.
 properties:
 - property: Selected_program_ID
-  sensor:
+  translation_key: gorenje_dryer_program
+  unavailable: 255
+  select:
     options:
       0: eco
       1: cotton
@@ -20,9 +22,50 @@ properties:
       11: sportswear
       12: anti_allergy
       13: easy_care
-      15: none
       238: remote
-      255: none
+    unknown_value: 15
+    command:
+      name: Selected_program_id
+- property: SelectedProgramDryTarget
+  translation_key: gorenje_dryer_dry_target
+  icon: mdi:water-percent
+  unavailable: 0
+  select:
+    options:
+      1: iron
+      2: cupboard
+      3: extra_dry
+    command:
+      name: SelectedProgramDryTarget
+- property: SetAntiCrease
+  translation_key: gorenje_dryer_anti_crease
+  icon: mdi:tshirt-crew-outline
+  unavailable: 0
+  switch:
+    "off": 1
+    "on": 2
+    command:
+      name: SetAntiCrease
+- property: SelectedProgramHalfLoad
+  translation_key: gorenje_dryer_half_load
+  icon: mdi:scale-balance
+  unavailable: 0
+  switch:
+    "off": 1
+    "on": 2
+    command:
+      name: SelectedProgramHalfLoad
+- property: MuteSound
+  translation_key: gorenje_dryer_buzzer_sounds
+  icon: mdi:volume-off
+  unavailable: 0
+  entity_category: config
+  switch:
+    "off": 1
+    "on": 2
+    command:
+      name: MuteSound
+      adjust: 1
 
 # Features inherited from the generic 032 mapping but not advertised by this
 # feature. Keeping them disabled avoids showing permanently unusable controls.

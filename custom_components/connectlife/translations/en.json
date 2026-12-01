@@ -2486,6 +2486,34 @@
           "mute": "Mute"
         }
       },
+      "gorenje_dryer_dry_target": {
+        "name": "Drying level",
+        "state": {
+          "cupboard": "Cupboard",
+          "extra_dry": "Extra dry",
+          "iron": "Iron"
+        }
+      },
+      "gorenje_dryer_program": {
+        "name": "Selected program id",
+        "state": {
+          "anti_allergy": "Anti allergy",
+          "baby_clothes": "Baby clothes",
+          "bedding": "Bedding",
+          "cotton": "Cotton",
+          "delicates": "Delicates",
+          "easy_care": "Easy care",
+          "eco": "Eco",
+          "mix": "Mix",
+          "power_49": "Power 49",
+          "remote": "Remote",
+          "shirts": "Shirts",
+          "sportswear": "Sportswear",
+          "time": "Time",
+          "towels": "Towels",
+          "wool": "Wool"
+        }
+      },
       "greasefilterresetcounter": {
         "name": "Reset grease filter counter",
         "state": {
@@ -5908,20 +5936,15 @@
         "name": "Selected program",
         "state": {
           "allergy_care": "Allergy care",
-          "anti_allergy": "Anti allergy",
           "auto": "Auto",
           "baby_care": "Baby care",
-          "baby_clothes": "Baby clothes",
           "bedding": "Bedding",
           "cotton": "Cotton",
           "cotton_dry": "Cotton dry",
           "cotton_storage": "Cotton storage",
           "daily_wash": "Daily wash",
-          "delicates": "Delicates",
           "down": "Down",
           "drum_clean": "Drum clean",
-          "easy_care": "Easy care",
-          "eco": "Eco",
           "eco_40_60": "Eco 40-60",
           "extra_hygiene": "Extra hygiene",
           "fast89": "Fast89",
@@ -5946,7 +5969,6 @@
           "synthetic": "Synthetics",
           "synthetic_dry": "Synthetic dry",
           "time": "Time",
-          "towels": "Towels",
           "wool": "Wool"
         }
       },
@@ -8905,6 +8927,15 @@
       },
       "gentle": {
         "name": "Gentle"
+      },
+      "gorenje_dryer_anti_crease": {
+        "name": "Anti-crease"
+      },
+      "gorenje_dryer_buzzer_sounds": {
+        "name": "Buzzer sounds"
+      },
+      "gorenje_dryer_half_load": {
+        "name": "Half load"
       },
       "greasefilterstatus": {
         "name": "Grease filter timer"

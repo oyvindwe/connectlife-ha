@@ -2483,6 +2483,34 @@
           "mute": "Stumm"
         }
       },
+      "gorenje_dryer_dry_target": {
+        "name": "Trocknungsgrad",
+        "state": {
+          "cupboard": "Schranktrocken",
+          "extra_dry": "Extra trocken",
+          "iron": "B\u00fcgeltrocken"
+        }
+      },
+      "gorenje_dryer_program": {
+        "name": "Programm",
+        "state": {
+          "anti_allergy": "Anti-Allergie",
+          "baby_clothes": "Babykleidung",
+          "bedding": "Bettw\u00e4sche",
+          "cotton": "Baumwolle",
+          "delicates": "Feinw\u00e4sche",
+          "easy_care": "Pflegeleicht",
+          "eco": "Eco",
+          "mix": "Mischw\u00e4sche",
+          "power_49": "Power 49'",
+          "remote": "Fernsteuerung",
+          "shirts": "Hemden",
+          "sportswear": "Sportkleidung",
+          "time": "Zeitprogramm",
+          "towels": "Handt\u00fccher",
+          "wool": "Wolle"
+        }
+      },
       "greasefilterresetcounter": {
         "name": "Fettfilter-Z\u00e4hler zur\u00fccksetzen",
         "state": {
@@ -5905,20 +5933,15 @@
         "name": "Programm",
         "state": {
           "allergy_care": "Allergiepflege",
-          "anti_allergy": "Anti-Allergie",
           "auto": "Automatisch",
           "baby_care": "Babyprogramm",
-          "baby_clothes": "Babykleidung",
           "bedding": "Bettw\u00e4sche",
           "cotton": "Baumwolle",
           "cotton_dry": "Baumwolle trocken",
           "cotton_storage": "Baumwolle schranktrocken",
           "daily_wash": "T\u00e4gliche W\u00e4sche",
-          "delicates": "Feinw\u00e4sche",
           "down": "Daunen",
           "drum_clean": "Trommelreinigung",
-          "easy_care": "Pflegeleicht",
-          "eco": "Eco",
           "eco_40_60": "Eco 40-60",
           "extra_hygiene": "Extra Hygiene",
           "fast89": "Schnell 89",
@@ -5943,7 +5966,6 @@
           "synthetic": "Synthetik",
           "synthetic_dry": "Synthetik trocken",
           "time": "Zeitprogramm",
-          "towels": "Handt\u00fccher",
           "wool": "Wolle"
         }
       },
@@ -8902,6 +8924,15 @@
       },
       "gentle": {
         "name": "Schonend"
+      },
+      "gorenje_dryer_anti_crease": {
+        "name": "Knitterschutz"
+      },
+      "gorenje_dryer_buzzer_sounds": {
+        "name": "Buzzer Sounds"
+      },
+      "gorenje_dryer_half_load": {
+        "name": "Halbe Ladung"
       },
       "greasefilterstatus": {
         "name": "Fettfilter-Timer"
