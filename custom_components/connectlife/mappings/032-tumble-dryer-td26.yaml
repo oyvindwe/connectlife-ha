@@ -2,6 +2,9 @@
 # The selected program ID is the selector position in system_data, not the
 # cloud's Program_name_id_staus. Program 238 is remote control, and 15 is the
 # selector's idle/off position.
+statistics:
+  source: energy_consumption_curve
+  daily_energy_kwh: false
 properties:
 - property: Selected_program_ID
   translation_key: gorenje_dryer_program
@@ -22,8 +25,8 @@ properties:
       11: sportswear
       12: anti_allergy
       13: easy_care
+      15: idle
       238: remote
-    unknown_value: 15
     command:
       name: Selected_program_id
 - property: SelectedProgramDryTarget
@@ -69,6 +72,68 @@ properties:
 
 # Features inherited from the generic 032 mapping but not advertised by this
 # feature. Keeping them disabled avoids showing permanently unusable controls.
+- property: Alarm_13
+  disable: true
+- property: Alarm_14
+  disable: true
+- property: Alarm_15
+  disable: true
+- property: ChildLockSetting
+  disable: true
+- property: DrySyncAlertsSetting
+  disable: true
+- property: Error1_1
+  disable: true
+- property: Error1_2
+  disable: true
+- property: Error1_3
+  disable: true
+- property: Error20
+  disable: true
+- property: Error21
+  disable: true
+- property: Error22
+  disable: true
+- property: Error23
+  disable: true
+- property: Error24
+  disable: true
+- property: Error25
+  disable: true
+- property: Error26
+  disable: true
+- property: Error27
+  disable: true
+- property: Error28
+  disable: true
+- property: Error29
+  disable: true
+- property: Error91
+  disable: true
+- property: Error92
+  disable: true
+- property: Error93
+  disable: true
+- property: Error_17
+  disable: true
+- property: Error_18
+  disable: true
+- property: InteractionsSoundSetting
+  disable: true
+- property: NightModeStatus
+  disable: true
+- property: NotificationsSoundSetting
+  disable: true
+- property: Reset_program_to_default_status
+  disable: true
+- property: WasherToDryerDisinfection
+  disable: true
+- property: WasherToDryerDryTarget
+  disable: true
+- property: WasherToDryerHalfLoad
+  disable: true
+- property: WasherToDryerNatureDry
+  disable: true
 - property: AntiCrease_setting
   disable: true
 - property: Buzzer_setting
