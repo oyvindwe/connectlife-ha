@@ -170,3 +170,5 @@ properties:
   disable: true
 - property: Drum_illumination
   disable: true
+- property: Washer_to_Dryer_available_for_hours_v
+  disable: true
