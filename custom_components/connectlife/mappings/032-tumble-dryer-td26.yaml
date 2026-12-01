@@ -162,3 +162,11 @@ properties:
   disable: true
 - property: Washer_to_Dryer_program_ID
   disable: true
+- property: Drum_illumination
+  disable: true
+- property: Water_level_switch
+  disable: true
+- property: Door_status
+  disable: true
+- property: Drum_illumination
+  disable: true
