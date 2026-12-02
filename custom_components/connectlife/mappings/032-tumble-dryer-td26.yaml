@@ -46,6 +46,17 @@ properties:
       3: extra_dry
     command:
       name: SelectedProgramDryTarget
+- property: Selected_program_mode_status
+  # Example value: 1
+  unavailable: 0
+  select:
+    options:
+      1: normal
+      2: nature_dry
+      7: hygiene
+    command:
+      name: Selected_program_mode
+      adjust: 1
 - property: SetAntiCrease
   translation_key: tumble_dryer_td26_anti_crease
   icon: mdi:tshirt-crew-outline
