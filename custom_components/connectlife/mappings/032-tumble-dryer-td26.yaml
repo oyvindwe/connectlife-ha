@@ -7,8 +7,6 @@ statistics:
 properties:
 - property: Selected_program_ID
   translation_key: tumble_dryer_td26_program
-  available_when:
-    Appliance_status: 6
   unavailable: 255
   select:
     options:
@@ -35,8 +33,6 @@ properties:
       name: Selected_program_id
 - property: SelectedProgramDryTarget
   translation_key: tumble_dryer_td26_dry_target
-  available_when:
-    Appliance_status: 6
   icon: mdi:water-percent
   unavailable: 0
   select:
@@ -60,8 +56,6 @@ properties:
 - property: SetAntiCrease
   translation_key: tumble_dryer_td26_anti_crease
   icon: mdi:tshirt-crew-outline
-  available_when:
-    Appliance_status: 6
   unavailable: 0
   switch:
     "off": 1
@@ -71,8 +65,6 @@ properties:
 - property: SelectedProgramHalfLoad
   translation_key: tumble_dryer_td26_half_load
   icon: mdi:scale-balance
-  available_when:
-    Appliance_status: 6
   unavailable: 0
   switch:
     "off": 1
