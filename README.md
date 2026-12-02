@@ -1,33 +1,36 @@
 # ConnectLife
 
-ConnectLife integration for Home Assistant
+ConnectLife integration for Home Assistant: monitor and control Hisense, Gorenje, ASKO and other appliances that you
+use with the ConnectLife app. Supported appliance types include air conditioners, heat pumps, dehumidifiers, washing
+machines, tumble dryers, dishwashers, refrigerators, wine coolers, ovens, induction hobs and hoods. See
+[Supported ConnectLife devices](#supported-connectlife-devices).
 
 [![BuyMeCoffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/oyvindwev)
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
-
-### Marketplace (Home Assistant 2026.11 and later)
 
 Use the button below, or go to **Settings** → **Marketplace** and search for "ConnectLife":
 
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=oyvindwe&repository=connectlife-ha&category=integration)
 
-The first time you use the Marketplace, Home Assistant explains the risks of installing community-made items. Check
-**I understand the risks and agree** and select **Continue**. The install dialog also notes that ConnectLife is not
-reviewed or supported by the Home Assistant project: this is a community integration, so please report problems
-[here](https://github.com/oyvindwe/connectlife-ha/issues).
+> [!NOTE]
+> The first time you use the Marketplace, Home Assistant explains the risks of installing community-made items. Check
+> **I understand the risks and agree** and select **Continue**. The install dialog also notes that ConnectLife is not
+> reviewed or supported by the Home Assistant project: this is a community integration, so please report problems
+> [here](https://github.com/oyvindwe/connectlife-ha/issues).
 
-### Older Home Assistant versions
-
-With HACS installed, use the button below:
-
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=oyvindwe&repository=connectlife-ha&category=integration)
-
-Without HACS, download the `connectlife` directory and place it in your `<config>/custom_components/`.
+> [!TIP]
+> On Home Assistant versions before 2026.11, the button opens the repository in HACS, if you have it installed.
+> Otherwise, upgrade Home Assistant, or download the `connectlife` directory and place it in your
+> `<config>/custom_components/` (you won't be notified of updates).
 
 After installing, you need to restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
-Finally, add "ConnectLife" as an integration in the UI, and choose how to sign in (see [Login](#login)):
+## Setup
+
+Add "ConnectLife" as an integration in the UI, and choose how to sign in (see [Login](#login)):
 - **Sign in on the ConnectLife website**, also with a Google, Apple, Facebook or Microsoft account.
 - **Enter username and password** of your ConnectLife account. Users in Russia/CIS who sign in with the
   ConnectLife.TRIR app must use this option and enable the "TRIR" option.
@@ -44,7 +47,8 @@ fully functional until a feature-specific mapping file is provided.
 Any unmapped properties will show up as sensors with names based on their properties. As there are a lot of exposed
 properties, all unknown entities are disabled by default. Access the device or entity list to view sensors and enable.
 
-Please contribute PRs with [mapping files](custom_components/connectlife/mappings) for your devices!
+> [!TIP]
+> Please contribute PRs with [mapping files](custom_components/connectlife/mappings) for your devices!
 
 ## Disable beeping
 
@@ -98,8 +102,10 @@ the regular status entities — they stay available even while the appliance is 
 
 ## Action to set property values on sensors
 
-Entity action `connectlife.set_value` can be used to set values. Use with caution, as there is **no** validation
-if property is writeable or that the value is legal to set.
+Entity action `connectlife.set_value` can be used to set values.
+
+> [!WARNING]
+> Use with caution, as there is **no** validation if property is writeable or that the value is legal to set.
 
 1. The action can be accessed from [Settings → Tools → Actions](https://my.home-assistant.io/redirect/developer_services/).
 2. Search for action name "ConnectLife: Set value"
@@ -155,9 +161,11 @@ There are two ways to sign in:
   So far this has only been tested with accounts in Europe; please report how it works for you elsewhere.
 - **Enter username and password** of a ConnectLife account. The password is stored in Home Assistant.
 
-Users in China can't sign in using this integration. Users in Russia/CIS who use the ConnectLife.TRIR app must
-enter username and password and enable the "TRIR" option (see
-https://github.com/oyvindwe/connectlife-ha/issues/267). See also the earlier discussion in
+> [!NOTE]
+> Users in Russia/CIS who use the ConnectLife.TRIR app must enter username and password and enable the
+> "TRIR" option (see https://github.com/oyvindwe/connectlife-ha/issues/267).
+
+Users in China can't sign in using this integration. See also the earlier discussion in
 https://github.com/bilan/connectlife-api-connector/issues/25
 
 Each ConnectLife account can only be added once. To change how an existing entry signs in, open it and select
@@ -193,8 +201,9 @@ The language change is needed because updated Terms & Conditions are often only 
 The app skips the acceptance prompt if the translated version for your language doesn't exist yet, but the
 backend still requires acceptance.
 
-Signing in once on the ConnectLife website (**⋮** → **Reconfigure** → **Sign in on the ConnectLife website**) may also
-fix it.
+> [!TIP]
+> Reauthenticating on the ConnectLife website (**⋮** → **Reconfigure** → **Sign in on the ConnectLife website**) may
+> also fix it.
 
 ## Contributing
 
