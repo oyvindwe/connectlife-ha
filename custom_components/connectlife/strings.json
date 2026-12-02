@@ -2486,35 +2486,6 @@
           "mute": "Mute"
         }
       },
-      "gorenje_dryer_dry_target": {
-        "name": "Drying level",
-        "state": {
-          "cupboard": "Cupboard",
-          "extra_dry": "Extra dry",
-          "iron": "Iron"
-        }
-      },
-      "gorenje_dryer_program": {
-        "name": "Selected program id",
-        "state": {
-          "anti_allergy": "Anti allergy",
-          "baby_clothes": "Baby clothes",
-          "bedding": "Bedding",
-          "cotton": "Cotton",
-          "delicates": "Delicates",
-          "easy_care": "Easy care",
-          "eco": "Eco",
-          "idle": "Idle",
-          "mix": "Mix",
-          "power_49": "Power 49",
-          "remote": "Remote",
-          "shirts": "Shirts",
-          "sportswear": "Sportswear",
-          "time": "Time",
-          "towels": "Towels",
-          "wool": "Wool"
-        }
-      },
       "greasefilterresetcounter": {
         "name": "Reset grease filter counter",
         "state": {
@@ -3128,6 +3099,35 @@
           "pause": "Pause",
           "start": "Start",
           "stop": "Stop"
+        }
+      },
+      "tumble_dryer_td26_dry_target": {
+        "name": "Drying level",
+        "state": {
+          "cupboard": "Cupboard",
+          "extra_dry": "Extra dry",
+          "iron": "Iron"
+        }
+      },
+      "tumble_dryer_td26_program": {
+        "name": "Selected program",
+        "state": {
+          "anti_allergy": "Anti allergy",
+          "baby_clothes": "Baby clothes",
+          "bedding": "Bedding",
+          "cotton": "Cotton",
+          "delicates": "Delicates",
+          "easy_care": "Easy care",
+          "eco": "Eco",
+          "idle": "Idle",
+          "mix": "Mix",
+          "power_49": "Power 49",
+          "remote": "Remote",
+          "shirts": "Shirts",
+          "sportswear": "Sportswear",
+          "time": "Time",
+          "towels": "Towels",
+          "wool": "Wool"
         }
       },
       "units_setting_status": {
@@ -8929,15 +8929,6 @@
       "gentle": {
         "name": "Gentle"
       },
-      "gorenje_dryer_anti_crease": {
-        "name": "Anti-crease"
-      },
-      "gorenje_dryer_buzzer_sounds": {
-        "name": "Buzzer sounds"
-      },
-      "gorenje_dryer_half_load": {
-        "name": "Half load"
-      },
       "greasefilterstatus": {
         "name": "Grease filter timer"
       },
@@ -9135,6 +9126,15 @@
       },
       "time_save_status": {
         "name": "Time save"
+      },
+      "tumble_dryer_td26_anti_crease": {
+        "name": "Anti-crease"
+      },
+      "tumble_dryer_td26_buzzer_sounds": {
+        "name": "Buzzer sounds"
+      },
+      "tumble_dryer_td26_half_load": {
+        "name": "Half load"
       },
       "turbidity_sensor_setting_status": {
         "name": "Turbidity sensor"

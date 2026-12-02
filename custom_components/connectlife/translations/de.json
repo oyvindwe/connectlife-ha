@@ -2483,35 +2483,6 @@
           "mute": "Stumm"
         }
       },
-      "gorenje_dryer_dry_target": {
-        "name": "Trocknungsgrad",
-        "state": {
-          "cupboard": "Schranktrocken",
-          "extra_dry": "Extra trocken",
-          "iron": "B\u00fcgeltrocken"
-        }
-      },
-      "gorenje_dryer_program": {
-        "name": "Programm",
-        "state": {
-          "anti_allergy": "Anti-Allergie",
-          "baby_clothes": "Babykleidung",
-          "bedding": "Bettw\u00e4sche",
-          "cotton": "Baumwolle",
-          "delicates": "Feinw\u00e4sche",
-          "easy_care": "Pflegeleicht",
-          "eco": "Eco",
-          "idle": "Betriebsbereit",
-          "mix": "Mischw\u00e4sche",
-          "power_49": "Power 49'",
-          "remote": "Fernsteuerung",
-          "shirts": "Hemden",
-          "sportswear": "Sportkleidung",
-          "time": "Zeitprogramm",
-          "towels": "Handt\u00fccher",
-          "wool": "Wolle"
-        }
-      },
       "greasefilterresetcounter": {
         "name": "Fettfilter-Z\u00e4hler zur\u00fccksetzen",
         "state": {
@@ -3125,6 +3096,35 @@
           "pause": "Pause",
           "start": "Start",
           "stop": "Stopp"
+        }
+      },
+      "tumble_dryer_td26_dry_target": {
+        "name": "Trocknungsgrad",
+        "state": {
+          "cupboard": "Schranktrocken",
+          "extra_dry": "Extra trocken",
+          "iron": "B\u00fcgeltrocken"
+        }
+      },
+      "tumble_dryer_td26_program": {
+        "name": "Programm",
+        "state": {
+          "anti_allergy": "Anti-Allergie",
+          "baby_clothes": "Babykleidung",
+          "bedding": "Bettw\u00e4sche",
+          "cotton": "Baumwolle",
+          "delicates": "Feinw\u00e4sche",
+          "easy_care": "Pflegeleicht",
+          "eco": "Eco",
+          "idle": "Betriebsbereit",
+          "mix": "Mischw\u00e4sche",
+          "power_49": "Power 49'",
+          "remote": "Fernsteuerung",
+          "shirts": "Hemden",
+          "sportswear": "Sportkleidung",
+          "time": "Zeitprogramm",
+          "towels": "Handt\u00fccher",
+          "wool": "Wolle"
         }
       },
       "units_setting_status": {
@@ -8926,15 +8926,6 @@
       "gentle": {
         "name": "Schonend"
       },
-      "gorenje_dryer_anti_crease": {
-        "name": "Knitterschutz"
-      },
-      "gorenje_dryer_buzzer_sounds": {
-        "name": "Buzzer Sounds"
-      },
-      "gorenje_dryer_half_load": {
-        "name": "Halbe Ladung"
-      },
       "greasefilterstatus": {
         "name": "Fettfilter-Timer"
       },
@@ -9132,6 +9123,15 @@
       },
       "time_save_status": {
         "name": "Zeitsparen"
+      },
+      "tumble_dryer_td26_anti_crease": {
+        "name": "Knitterschutz"
+      },
+      "tumble_dryer_td26_buzzer_sounds": {
+        "name": "Buzzer Sounds"
+      },
+      "tumble_dryer_td26_half_load": {
+        "name": "Halbe Ladung"
       },
       "turbidity_sensor_setting_status": {
         "name": "Tr\u00fcbungssensor"

@@ -7,7 +7,7 @@ statistics:
   daily_energy_kwh: false
 properties:
 - property: Selected_program_ID
-  translation_key: gorenje_dryer_program
+  translation_key: tumble_dryer_td26_program
   available_when:
     Appliance_status: 6
   unavailable: 255
@@ -32,7 +32,7 @@ properties:
     command:
       name: Selected_program_id
 - property: SelectedProgramDryTarget
-  translation_key: gorenje_dryer_dry_target
+  translation_key: tumble_dryer_td26_dry_target
   available_when:
     Appliance_status: 6
   icon: mdi:water-percent
@@ -45,7 +45,7 @@ properties:
     command:
       name: SelectedProgramDryTarget
 - property: SetAntiCrease
-  translation_key: gorenje_dryer_anti_crease
+  translation_key: tumble_dryer_td26_anti_crease
   icon: mdi:tshirt-crew-outline
   available_when:
     Appliance_status: 6
@@ -56,7 +56,7 @@ properties:
     command:
       name: SetAntiCrease
 - property: SelectedProgramHalfLoad
-  translation_key: gorenje_dryer_half_load
+  translation_key: tumble_dryer_td26_half_load
   icon: mdi:scale-balance
   available_when:
     Appliance_status: 6
@@ -67,7 +67,7 @@ properties:
     command:
       name: SelectedProgramHalfLoad
 - property: MuteSound
-  translation_key: gorenje_dryer_buzzer_sounds
+  translation_key: tumble_dryer_td26_buzzer_sounds
   icon: mdi:volume-off
   unavailable: 0
   entity_category: config
