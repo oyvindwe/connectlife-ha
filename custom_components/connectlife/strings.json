@@ -3119,14 +3119,17 @@
           "delicates": "Delicates",
           "easy_care": "Easy care",
           "eco": "Eco",
-          "idle": "Idle",
+          "jackets_coats": "Jackets coats",
+          "jeans": "Jeans",
           "mix": "Mix",
           "power_49": "Power 49",
+          "refresh": "Refresh",
           "remote": "Remote",
           "shirts": "Shirts",
           "sportswear": "Sportswear",
           "time": "Time",
           "towels": "Towels",
+          "underwear": "Underwear",
           "wool": "Wool"
         }
       },

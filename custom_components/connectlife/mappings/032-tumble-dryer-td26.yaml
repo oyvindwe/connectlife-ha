@@ -1,7 +1,6 @@
 # Gorenje D5G48D (TD 26 platform) tumble dryer.
 # The selected program ID is the selector position in system_data, not the
-# cloud's Program_name_id_staus. Program 238 is remote control, and 15 is the
-# selector's idle/off position.
+# cloud's Program_name_id_staus. Program 238 is remote control.
 statistics:
   source: energy_consumption_curve
   daily_energy_kwh: false
@@ -27,7 +26,10 @@ properties:
       11: sportswear
       12: anti_allergy
       13: easy_care
-      15: idle
+      14: refresh
+      15: jackets_coats
+      16: underwear
+      17: jeans
       238: remote
     command:
       name: Selected_program_id

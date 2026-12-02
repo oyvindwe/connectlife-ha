@@ -3116,14 +3116,17 @@
           "delicates": "Feinw\u00e4sche",
           "easy_care": "Pflegeleicht",
           "eco": "Eco",
-          "idle": "Betriebsbereit",
+          "jackets_coats": "Jacken / M\u00e4ntel",
+          "jeans": "Jeans",
           "mix": "Mischw\u00e4sche",
           "power_49": "Power 49'",
+          "refresh": "Auffrischen",
           "remote": "Fernsteuerung",
           "shirts": "Hemden",
           "sportswear": "Sportkleidung",
           "time": "Zeitprogramm",
           "towels": "Handt\u00fccher",
+          "underwear": "Unterw\u00e4sche",
           "wool": "Wolle"
         }
       },
