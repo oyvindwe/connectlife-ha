@@ -4050,6 +4050,39 @@
       "dry_time": {
         "name": "Trocknungszeit"
       },
+      "dryer_error_code": {
+        "name": "Fehlercode",
+        "state": {
+          "error_1": "Fehler T\u00fcrschloss (1)",
+          "error_10": "Dampferzeuger: Wasser nachf\u00fcllen (10)",
+          "error_11": "Fehler Feuchtigkeitssensor (11)",
+          "error_12": "Wasserbeh\u00e4lter voll (12)",
+          "error_14": "Fehler Kommunikation zwischen Modulen (14)",
+          "error_15": "Fehler Motor (15)",
+          "error_16": "Fehler IPM-Temperatur (16)",
+          "error_17": "Fehler Motor (17)",
+          "error_18": "Fehler Netzspannung (18)",
+          "error_19": "Fehler Motor (19)",
+          "error_2": "Fehler Kompressor (2)",
+          "error_20": "Fehler Frequenzumrichter (20)",
+          "error_21": "Fehler Frequenzumrichter (21)",
+          "error_22": "Fehler L\u00fcfter (22)",
+          "error_23": "Fehler L\u00fcfter (23)",
+          "error_24": "Fehler L\u00fcfter (24)",
+          "error_25": "Fehler L\u00fcfter (25)",
+          "error_26": "Fehler L\u00fcfter (26)",
+          "error_27": "Fehler Kommunikation zwischen Modulen (27)",
+          "error_28": "Fehler Zusatz-Temperatursensor (28)",
+          "error_3": "Fehler Ablaufpumpe (3)",
+          "error_4": "Fehler Kompressor-Abgassensor (4)",
+          "error_5": "Fehler R\u00fcckluft-Temperatursensor (5)",
+          "error_6": "Fehler Kommunikation zwischen Modulen (6)",
+          "error_7": "Fehler Hauptsteuerung (EEPROM) (7)",
+          "error_8": "Wasserbeh\u00e4lter voll (8)",
+          "error_9": "Dampferzeuger: Wasser nachf\u00fcllen (9)",
+          "none": "Kein Fehler"
+        }
+      },
       "dryfilterremindflag": {
         "name": "Kennzeichen Erinnerung Trocknungsfilter"
       },
