@@ -51,7 +51,7 @@ properties:
       2: nature_dry
       7: hygiene
     command:
-      name: Selected_program_mode
+      name: Selected_program_mode_status
       adjust: 1
 - property: SetAntiCrease
   translation_key: tumble_dryer_td26_anti_crease
