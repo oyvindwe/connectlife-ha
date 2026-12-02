@@ -4053,6 +4053,39 @@
       "dry_time": {
         "name": "Dry time"
       },
+      "dryer_error_code": {
+        "name": "Error code",
+        "state": {
+          "error_1": "Door lock fault (1)",
+          "error_10": "Steam generator: add water (10)",
+          "error_11": "Humidity sensor fault (11)",
+          "error_12": "Water container full (12)",
+          "error_14": "Module communication fault (14)",
+          "error_15": "Motor fault (15)",
+          "error_16": "IPM temperature fault (16)",
+          "error_17": "Motor fault (17)",
+          "error_18": "Supply voltage fault (18)",
+          "error_19": "Motor fault (19)",
+          "error_2": "Compressor fault (2)",
+          "error_20": "Frequency converter fault (20)",
+          "error_21": "Frequency converter fault (21)",
+          "error_22": "Fan fault (22)",
+          "error_23": "Fan fault (23)",
+          "error_24": "Fan fault (24)",
+          "error_25": "Fan fault (25)",
+          "error_26": "Fan fault (26)",
+          "error_27": "Module communication fault (27)",
+          "error_28": "Auxiliary temperature sensor fault (28)",
+          "error_3": "Drain pump fault (3)",
+          "error_4": "Compressor exhaust sensor fault (4)",
+          "error_5": "Return air temperature sensor fault (5)",
+          "error_6": "Module communication fault (6)",
+          "error_7": "Main control EEPROM fault (7)",
+          "error_8": "Water container full (8)",
+          "error_9": "Steam generator: add water (9)",
+          "none": "None"
+        }
+      },
       "dryfilterremindflag": {
         "name": "Dry filter remind flag"
       },
