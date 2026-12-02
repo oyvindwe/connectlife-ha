@@ -2765,6 +2765,7 @@
       "selected_program_mode_status": {
         "name": "Program mode",
         "state": {
+          "hygiene": "Hygiene",
           "intensive": "Intensive",
           "nature_dry": "NatureDry",
           "normal": "Normal",
