@@ -8236,7 +8236,7 @@
         "name": "Temperatur 9 Standard-Hauptwaschzeit"
       },
       "temperature_default_defaultmainwashtime": {
-        "name": "Standardtemperatur f\u00fcr Hauptwaschzeit"
+        "name": "Hauptwaschzeit bei Standardtemperatur"
       },
       "temperature_reached_notification_setting": {
         "name": "Einstellung Benachrichtigung bei erreichter Temperatur"

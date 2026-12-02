@@ -8239,7 +8239,7 @@
         "name": "Temperature 9 default main wash time"
       },
       "temperature_default_defaultmainwashtime": {
-        "name": "Temperature default main wash time"
+        "name": "Main wash time at default temperature"
       },
       "temperature_reached_notification_setting": {
         "name": "Temperature reached notification setting"
