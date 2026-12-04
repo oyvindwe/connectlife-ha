@@ -22,8 +22,9 @@ Use the button below, or go to **Settings** → **Marketplace** and search for "
 
 > [!TIP]
 > On Home Assistant versions before 2026.11, the button opens the repository in HACS, if you have it installed.
-> Otherwise, upgrade Home Assistant, or download the `connectlife` directory and place it in your
-> `<config>/custom_components/` (you won't be notified of updates).
+> Otherwise, upgrade Home Assistant, or download `connectlife.zip` from the
+> [latest release](https://github.com/oyvindwe/connectlife-ha/releases/latest) and unzip it into
+> `<config>/custom_components/connectlife/` (you won't be notified of updates).
 
 After installing, you need to restart Home Assistant.
 <!-- ha-marketplace:exclude-end -->
