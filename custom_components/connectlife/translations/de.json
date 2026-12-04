@@ -2762,6 +2762,7 @@
       "selected_program_mode_status": {
         "name": "Programm Modus",
         "state": {
+          "hygiene": "Hygiene",
           "intensive": "Intensiv",
           "nature_dry": "NatureDry",
           "normal": "Normal",
@@ -3096,6 +3097,38 @@
           "pause": "Pause",
           "start": "Start",
           "stop": "Stopp"
+        }
+      },
+      "tumble_dryer_td26_dry_target": {
+        "name": "Trocknungsgrad",
+        "state": {
+          "cupboard": "Schranktrocken",
+          "extra_dry": "Extra trocken",
+          "iron": "B\u00fcgeltrocken"
+        }
+      },
+      "tumble_dryer_td26_program": {
+        "name": "Programm",
+        "state": {
+          "anti_allergy": "Anti-Allergie",
+          "baby_clothes": "Babykleidung",
+          "bedding": "Bettw\u00e4sche",
+          "cotton": "Baumwolle",
+          "delicates": "Feinw\u00e4sche",
+          "easy_care": "Pflegeleicht",
+          "eco": "Eco",
+          "jackets_coats": "Jacken / M\u00e4ntel",
+          "jeans": "Jeans",
+          "mix": "Mischw\u00e4sche",
+          "power_49": "Power 49'",
+          "refresh": "Auffrischen",
+          "remote": "Fernsteuerung",
+          "shirts": "Hemden",
+          "sportswear": "Sportkleidung",
+          "time": "Zeitprogramm",
+          "towels": "Handt\u00fccher",
+          "underwear": "Unterw\u00e4sche",
+          "wool": "Wolle"
         }
       },
       "units_setting_status": {
@@ -5967,7 +6000,7 @@
           "full_load_49": "Volle Beladung 49'",
           "iron": "B\u00fcgeln",
           "jeans": "Jeans",
-          "mix": "Mischprogramm",
+          "mix": "Mischw\u00e4sche",
           "none": "Kein Programm",
           "pets": "Haustiere",
           "power_30": "Power 30'",
@@ -5977,7 +6010,7 @@
           "remote": "Fernsteuerung",
           "rinse_spin": "Sp\u00fclen & Schleudern",
           "sensitive": "Sensitiv",
-          "shirts": "Hemdprogramm",
+          "shirts": "Hemden",
           "silk_delicate": "Feinw\u00e4sche",
           "spin": "Schleudern",
           "sportswear": "Sportkleidung",
@@ -9141,6 +9174,15 @@
       },
       "time_save_status": {
         "name": "Zeitsparen"
+      },
+      "tumble_dryer_td26_anti_crease": {
+        "name": "Knitterschutz"
+      },
+      "tumble_dryer_td26_buzzer_sounds": {
+        "name": "Buzzer Sounds"
+      },
+      "tumble_dryer_td26_half_load": {
+        "name": "Halbe Ladung"
       },
       "turbidity_sensor_setting_status": {
         "name": "Tr\u00fcbungssensor"
