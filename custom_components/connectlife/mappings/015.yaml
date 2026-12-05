@@ -561,9 +561,16 @@ properties:
   - property: Selected_program_Upper_wash_function
     optional: true
   - property: Selected_program_auto_door_open_function
-    binary_sensor:
-      device_class: door
-    icon: mdi:door
+    # Readback 1 = off, 2 = on; command 0 = off, 1 = on.
+    entity_category: config
+    unavailable: 0
+    switch:
+      "off": 1
+      "on": 2
+      command:
+        name: Auto_door_open_function
+        adjust: 1
+    icon: mdi:door-open
     optional: true
   - property: Selected_program_dry_function
     optional: true

@@ -1436,9 +1436,6 @@
       "selected_program_anticrease_status": {
         "name": "Programmoption Knitterschutz"
       },
-      "selected_program_auto_door_open_function": {
-        "name": "Automatische T\u00fcr\u00f6ffnung"
-      },
       "selected_program_disinfection": {
         "name": "Programmoption Desinfektion"
       },
@@ -9019,6 +9016,9 @@
       },
       "selected_program_anticrease_status": {
         "name": "Programmoption Knitterschutz"
+      },
+      "selected_program_auto_door_open_function": {
+        "name": "Automatische T\u00fcr\u00f6ffnung"
       },
       "selected_program_entry_steam_status": {
         "name": "Programmoption Dampf"
