@@ -1436,9 +1436,6 @@
       "selected_program_anticrease_status": {
         "name": "Antipiega"
       },
-      "selected_program_auto_door_open_function": {
-        "name": "Apertura automatica porta programma selezionato"
-      },
       "selected_program_disinfection": {
         "name": "Disinfezione"
       },
@@ -8972,6 +8969,9 @@
       },
       "selected_program_anticrease_status": {
         "name": "Antipiega"
+      },
+      "selected_program_auto_door_open_function": {
+        "name": "Apertura automatica porta"
       },
       "selected_program_entry_steam_status": {
         "name": "Vapore iniziale"

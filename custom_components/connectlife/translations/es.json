@@ -1436,9 +1436,6 @@
       "selected_program_anticrease_status": {
         "name": "Antiarrgas "
       },
-      "selected_program_auto_door_open_function": {
-        "name": "Apertura autom\u00e1tica de puerta del programa seleccionado"
-      },
       "selected_program_disinfection": {
         "name": "Desinfecci\u00f3n"
       },
@@ -8972,6 +8969,9 @@
       },
       "selected_program_anticrease_status": {
         "name": "Antiarrgas "
+      },
+      "selected_program_auto_door_open_function": {
+        "name": "Apertura autom\u00e1tica de la puerta"
       },
       "selected_program_entry_steam_status": {
         "name": "Vapor inicial"

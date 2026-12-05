@@ -1436,9 +1436,6 @@
       "selected_program_anticrease_status": {
         "name": "Proti zma\u010dk\u00e1n\u00ed"
       },
-      "selected_program_auto_door_open_function": {
-        "name": "Funkce automatick\u00e9ho otev\u0159en\u00ed dve\u0159\u00ed vybran\u00e9ho programu"
-      },
       "selected_program_disinfection": {
         "name": "Dezinfekce"
       },
@@ -8972,6 +8969,9 @@
       },
       "selected_program_anticrease_status": {
         "name": "Proti zma\u010dk\u00e1n\u00ed"
+      },
+      "selected_program_auto_door_open_function": {
+        "name": "Automatick\u00e9 otev\u00edr\u00e1n\u00ed dve\u0159\u00ed"
       },
       "selected_program_entry_steam_status": {
         "name": "Vstup p\u00e1ry"

@@ -1436,9 +1436,6 @@
       "selected_program_anticrease_status": {
         "name": "Anti-crease"
       },
-      "selected_program_auto_door_open_function": {
-        "name": "Selected program auto door open"
-      },
       "selected_program_disinfection": {
         "name": "Disinfection"
       },
@@ -9022,6 +9019,9 @@
       },
       "selected_program_anticrease_status": {
         "name": "Anti-crease"
+      },
+      "selected_program_auto_door_open_function": {
+        "name": "Auto door open"
       },
       "selected_program_entry_steam_status": {
         "name": "Entry steam"

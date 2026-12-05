@@ -1436,9 +1436,6 @@
       "selected_program_anticrease_status": {
         "name": "Protiv gu\u017evanja"
       },
-      "selected_program_auto_door_open_function": {
-        "name": "Izabrani program \u2013 automatsko otvaranje vrata"
-      },
       "selected_program_disinfection": {
         "name": "Dezinfekcija"
       },
@@ -8975,6 +8972,9 @@
       },
       "selected_program_anticrease_status": {
         "name": "Protiv gu\u017evanja"
+      },
+      "selected_program_auto_door_open_function": {
+        "name": "Automatsko otvaranje vrata"
       },
       "selected_program_entry_steam_status": {
         "name": "Ulazna para"
