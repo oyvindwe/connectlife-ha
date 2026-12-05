@@ -1,0 +1,119 @@
+# Hisense RQ760N4IFE (026-1b0522z0331j, BCD-522WP1BSF1S3A/HC4(H))
+#
+# ConnectLife returns an all-zero energy curve for this model.
+statistics:
+  source: energy_consumption_curve
+  daily_energy_kwh: false
+
+properties:
+  # Setpoint ranges per manual & 21" display UI
+  - property: refrigerator_temperature
+    number:
+      min_value: 2
+      max_value: 8
+
+  - property: freeze_temperature
+    number:
+      min_value: -24
+      max_value: -14
+
+  # MyFreshChoice variable-temperature compartment
+  - property: variation_temperature
+    hide: false
+    entity_category: null
+    number:
+      min_value: -20
+      max_value: 5
+
+  - property: variation_real_temperature
+    entity_category: null
+
+  # Evaporator sensor for MyFreshChoice (tracks cooling/defrost swings like
+  # freeze_sensor_real_temperature, e.g. -9 C vs -23 C in logs)
+  - property: variation_sensor_real_temperature
+    hide: true
+
+  # Water filter remaining life (99% new, warning at 15%, blink at 10%;
+  # reported as 54% in diagnostics)
+  - property: filter_state
+    optional: false
+
+  # ice_making_state follows the ice maker (with SET_ICE_SWITCH);
+  # automatic_ice_making is read-only and stays hidden like on sibling 026-1b0522z0308j.
+  - property: automatic_ice_making
+    hide: true
+
+  # Writes are rejected on this family (026-1b0522z0308j).
+  - property: ice_making_b_switch_status
+    disable: true
+
+  # Not a valid temperature reading (reports 206)
+  - property: refrigerator_sensor_real_temperature
+    disable: true
+
+  # Unsupported modes (manual lists only Eco, Super Cool and Super Freeze;
+  # existing_* capability flags are 0 in diagnostics).
+  - property: holiday_mode
+    disable: true
+  - property: existing_holiday_mode
+    disable: true
+  - property: existing_fuzzy_mode
+    disable: true
+  - property: existing_lock_fresh_mode
+    disable: true
+
+  # No humidity sensors exposed (always 0)
+  - property: environment_humidity
+    disable: true
+  - property: real_humidity
+    disable: true
+
+  # No separate fruit/vegetable temperature sensor (always 0)
+  - property: fruit_vegetables_temperature
+    disable: true
+
+  # No replaceable charcoal filter on this model
+  - property: charcoal_filter_expiration_alarm
+    disable: true
+  - property: charcoal_filter_surplus_time
+    disable: true
+  - property: charcoal_filter_time_reset
+    disable: true
+
+  # Child lock is local to the panel/dispenser only (child_lock_switch_exist is 0)
+  - property: child_lock_open_alarm
+    disable: true
+  - property: child_lock_open_door_sound_alarm
+    disable: true
+  - property: child_lock_switch_exist
+    disable: true
+  - property: child_lock_switch_status
+    disable: true
+
+  # No wine zones on this model
+  - property: low_wine_area_c_evaporator_fault
+    disable: true
+  - property: low_wine_area_c_fan_fault
+    disable: true
+  - property: low_wine_area_c_humdy_fault
+    disable: true
+  - property: low_wine_area_c_temp_fault
+    disable: true
+  - property: mid_wine_area_b_evaporator_fault
+    disable: true
+  - property: mid_wine_area_b_fan_fault
+    disable: true
+  - property: mid_wine_area_b_humdy_fault
+    disable: true
+  - property: mid_wine_area_b_temp_fault
+    disable: true
+  - property: up_wine_area_a_evaporator_fault
+    disable: true
+  - property: up_wine_area_a_fan_fault
+    disable: true
+  - property: up_wine_area_a_humdy_fault
+    disable: true
+  - property: up_wine_area_a_temp_fault
+    disable: true
+  - property: wine_sensor_failure_flag
+    disable: true
