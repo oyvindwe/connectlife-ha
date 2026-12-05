@@ -40,7 +40,8 @@ Your devices and all their properties should show up.
 
 ## Supported ConnectLife devices
 
-See [DEVICES.md](DEVICES.md) for the full list of supported devices.
+See [DEVICES.md](DEVICES.md) for the full list of supported devices. Not sure about yours? Ask in
+[Discussions](https://github.com/oyvindwe/connectlife-ha/discussions/categories/q-a).
 
 Devices without a feature-specific mapping file use the default mapping file for their device type, but may not be
 fully functional until a feature-specific mapping file is provided.
