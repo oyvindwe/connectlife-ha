@@ -142,6 +142,7 @@ have a feature-specific mapping file.
 | WF3S1014-SVW002            | Washing machine          | 025              | [1wj100404v0w](custom_components/connectlife/mappings/025-1wj100404v0w.yaml)                               |
 | WFQR1014                   | Washing machine          | 025              | [1wj100649v0t](custom_components/connectlife/mappings/025-1wj100649v0t.yaml)                               |
 | WF3S1043BW3                | Washing machine          | 025              | [1wj100722v0w](custom_components/connectlife/mappings/025-1wj100722v0w.yaml)                               |
+| WFQA1014                   | Washing machine          | 025              | [1wj100781v0t](custom_components/connectlife/mappings/025-1wj100781v0t.yaml)                               |
 | HWFS1015AB                 | Washing machine          | 025              | [1wj100923v0f](custom_components/connectlife/mappings/025-1wj100923v0f.yaml)                               |
 |                            | Washing machine          | 025              | [1wj105050v0w](custom_components/connectlife/mappings/025-1wj105050v0w.yaml)                               |
 | WF5S1045BW                 | Washing machine          | 025              | [1wj105051v0w](custom_components/connectlife/mappings/025-1wj105051v0w.yaml)                               |
