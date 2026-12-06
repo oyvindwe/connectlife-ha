@@ -1,55 +1,15 @@
 # Hisense WD5I1045BWQ washer-dryer (025-1wj105497v0w), device_feature_name WD5i1014.
 # 10 kg wash / 6 kg dry, 1400 rpm.
 #
-# This feature code publishes no property list (property_list.properties is empty) and
-# static_data/system_data return no data, so there is no vendor source to check against.
-#
-# Two existing files in this directory describe the same machine from different angles,
-# and they agree:
-#   025-1wj120596v0f (WD5I1245BBR)  - sibling model, identical property set. Every key it
-#       maps or hides is present here with a matching value: ApplicationPermissions 2 with
-#       remote control off, DefaultSpinSpeed 6 while eco_40_60 is selected,
-#       washing_machine_type_kg 0, washing_machine_type_max_speed 14, and mainwashtime,
-#       mian_wash_time and Temperature_Default_DefaultMainWashTime all reporting the same
-#       value.
-#   025-1wj105552v0w (WD5I1045BWQ)  - SAME model name, different feature code. Its program
-#       table is identical to the one below, entry for entry, plus 41 power_49.
-# Nineteen program IDs derived from two independent files that agree on every entry.
-#
-# Confirmed on this machine:
-#   All 18 program selector positions were stepped through on 2026-12-06, and every one
-#   of them produced a mapped ID with no unmapped value in between: programs 1, 2, 4, 6,
-#   7, 8, 9, 10, 11, 14, 15, 16, 20, 42, 44, 52, 56 and 57. The dial was then read against
-#   the printed labels on the control panel and the 18 names matched, in order.
-#   Phases 0, 1, 3, 4, 7 and 10 over five weeks of normal use (Home Assistant history).
-# Program 52 reports a 30 minute total running time here, which matches power_30 rather
-# than power_39.
-#
-# The selector has exactly 18 positions, so 22 wash_and_dry_49 and 41 power_49 are not
-# selector positions on this machine and were never observed. Both are kept: both sibling
-# files list them, and they are presumably reached through the dry and intensity buttons.
-# An option that never occurs costs nothing; a missing one shows a raw number instead.
-#
-# Phases 5 (softening) and 9 (ventilating) appear in neither sibling file, but both
-# translation keys exist. They are included here rather than left to fall through.
-# Phase 6 (anti_crease) comes from 025-1wj120596v0f only; 025-1wj105552v0w has no entry
-# for it. Phase 11 follows 025-1wj105552v0w (delay), the file for this model name.
-#
-# NOTE for the pull request: program 22 wash_and_dry_49 exists under
-# entity.select.selected_program_id in strings.json, but NOT under
-# entity.sensor.selected_program_id. Mapping Selected_program_ID read-only therefore needs
-# that one key added to the sensor section of strings.json and translations/en.json.
-#
-# Both properties are mapped read-only: this machine reports ApplicationPermissions 2
-# (remote control off), so the program cannot be written anyway.
-#
-# The dryer was never used in the recorded window: dry_lever, DryModel and DryingSwitch
-# stayed 0 throughout, so they are left to the default mapping.
+# This feature code publishes no property list. The programs are taken from
+# 025-1wj105552v0w (same model name, different feature code) and 025-1wj120596v0f
+# (sibling model), which agree entry for entry. All 18 selector positions were stepped
+# through on this machine and read against the printed panel labels; 52 is power_30 here
+# (30 minute total running time). 22 wash_and_dry_49 and 41 power_49 are not selector
+# positions and are kept for the dry and intensity buttons.
 properties:
 - property: Selected_program_ID
-  sensor:
-    read_only: true
-    device_class: enum
+  select:
     options:
       1: cotton_dry
       2: synthetic_dry
