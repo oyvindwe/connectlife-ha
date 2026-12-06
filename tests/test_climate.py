@@ -375,3 +375,53 @@ def test_add_target_temperature_sends_target_within_limits() -> None:
 def test_add_target_temperature_skips_target_outside_limits() -> None:
     assert _target_temperature_climate(0).add_target_temperature({"t_power": 1}) == {"t_power": 1}
     assert _target_temperature_climate(None).add_target_temperature({"t_power": 1}) == {"t_power": 1}
+
+
+def _fan_speed_climate(status_list: dict[str, int]) -> ConnectLifeClimate:
+    mapping = DeviceMapping(
+        climate=None,
+        properties={
+            "t_power": Property(
+                {"property": "t_power", "climate": {"target": "is_on"}}
+            ),
+            "t_fan_speed": Property(
+                {
+                    "property": "t_fan_speed",
+                    "climate": {
+                        "target": "fan_mode",
+                        "options": {2: "low", 3: "medium", 4: "high"},
+                        "unknown_value": 0,
+                    },
+                }
+            ),
+        },
+        buttons=[],
+    )
+    appliance = SimpleNamespace(
+        device_id="dev1",
+        device_nickname="Window AC",
+        device_feature_name="300",
+        device_type_code="008",
+        device_feature_code="300",
+        room_name="Bedroom",
+        status_list=status_list,
+    )
+    return ConnectLifeClimate(_coordinator(appliance), appliance, mapping)
+
+
+def test_fan_mode_maps_option() -> None:
+    assert _fan_speed_climate({"t_power": 1, "t_fan_speed": 3}).fan_mode == "medium"
+
+
+def test_fan_mode_unknown_value_is_unknown_without_warning(caplog) -> None:
+    climate = _fan_speed_climate({"t_power": 0, "t_fan_speed": 0})
+
+    assert climate.fan_mode is None
+    assert "unexpected value" not in caplog.text
+
+
+def test_fan_mode_unexpected_value_logs_warning(caplog) -> None:
+    climate = _fan_speed_climate({"t_power": 1, "t_fan_speed": 5})
+
+    assert climate.fan_mode is None
+    assert "Got unexpected value 5 for t_fan_speed (Window AC)" in caplog.text

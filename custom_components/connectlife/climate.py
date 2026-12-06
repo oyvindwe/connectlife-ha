@@ -298,23 +298,13 @@ class ConnectLifeClimate(ConnectLifeEntity, ClimateEntity):
                         # Map to None without warning as we cannot add custom HVAC actions.
                         self._attr_hvac_action = None
                 elif target == FAN_MODE:
-                    if value in self.fan_mode_map:
-                        self._attr_fan_mode = self.fan_mode_map[value]
-                    else:
-                        self._attr_fan_mode = None
-                        _LOGGER.warning("Got unexpected value %d for %s (%s)", value, status, self.nickname)
+                    self._attr_fan_mode = self._map_option(self.fan_mode_map, status, value)
                 elif target == SWING_MODE:
-                    if value in self.swing_mode_map:
-                        self._attr_swing_mode = self.swing_mode_map[value]
-                    else:
-                        self._attr_swing_mode = None
-                        _LOGGER.warning("Got unexpected value %d for %s (%s)", value, status, self.nickname)
+                    self._attr_swing_mode = self._map_option(self.swing_mode_map, status, value)
                 elif target == SWING_HORIZONTAL_MODE:
-                    if value in self.swing_horizontal_mode_map:
-                        self._attr_swing_horizontal_mode = self.swing_horizontal_mode_map[value]
-                    else:
-                        self._attr_swing_horizontal_mode = None
-                        _LOGGER.warning("Got unexpected value %d for %s (%s)", value, status, self.nickname)
+                    self._attr_swing_horizontal_mode = self._map_option(
+                        self.swing_horizontal_mode_map, status, value
+                    )
                 elif target == TEMPERATURE_UNIT:
                     if value in self.temperature_unit_map:
                         setattr(self, TEMPERATURE_UNIT_ATTR, self.temperature_unit_map[value])
@@ -349,6 +339,13 @@ class ConnectLifeClimate(ConnectLifeEntity, ClimateEntity):
                 self._attr_preset_mode = preset_mode
 
         self._attr_hvac_mode = hvac_mode if is_on else HVACMode.OFF
+
+    def _map_option(self, options: dict[int, str], status: str, value: int) -> str | None:
+        if value in options:
+            return options[value]
+        if value != self.unknown_values[status]:
+            _LOGGER.warning("Got unexpected value %d for %s (%s)", value, status, self.nickname)
+        return None
 
     def get_temperature_limit(self, temperature_map: dict[str, int]) -> int | None:
         unit = getattr(self, TEMPERATURE_UNIT_ATTR)
