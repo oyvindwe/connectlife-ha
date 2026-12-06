@@ -1,0 +1,187 @@
+# Gorenje D5G48D (TD 26 platform) tumble dryer.
+# The selected program ID is the selector position in system_data, not the
+# cloud's Program_name_id_staus. Program 238 is remote control.
+statistics:
+  source: energy_consumption_curve
+  daily_energy_kwh: false
+properties:
+- property: Selected_program_ID
+  translation_key: tumble_dryer_td26_program
+  unavailable: 255
+  select:
+    options:
+      0: eco
+      1: cotton
+      2: mix
+      3: delicates
+      4: wool
+      5: power_49
+      6: time
+      7: baby_clothes
+      8: towels
+      9: shirts
+      10: bedding
+      11: sportswear
+      12: anti_allergy
+      13: easy_care
+      14: refresh
+      15: jackets_coats
+      16: underwear
+      17: jeans
+      238: remote
+    command:
+      name: Selected_program_id
+- property: SelectedProgramDryTarget
+  translation_key: tumble_dryer_td26_dry_target
+  icon: mdi:water-percent
+  unavailable: 0
+  select:
+    options:
+      1: iron
+      2: cupboard
+      3: extra_dry
+    command:
+      name: SelectedProgramDryTarget
+- property: Selected_program_mode_status
+  # Example value: 1
+  unavailable: 0
+  select:
+    options:
+      1: normal
+      2: nature_dry
+      7: hygiene
+    command:
+      name: Selected_program_mode_status
+      adjust: 1
+- property: SetAntiCrease
+  translation_key: tumble_dryer_td26_anti_crease
+  icon: mdi:tshirt-crew-outline
+  unavailable: 0
+  switch:
+    "off": 1
+    "on": 2
+    command:
+      name: SetAntiCrease
+- property: SelectedProgramHalfLoad
+  translation_key: tumble_dryer_td26_half_load
+  icon: mdi:scale-balance
+  unavailable: 0
+  switch:
+    "off": 1
+    "on": 2
+    command:
+      name: SelectedProgramHalfLoad
+- property: MuteSound
+  translation_key: tumble_dryer_td26_buzzer_sounds
+  icon: mdi:volume-off
+  unavailable: 0
+  entity_category: config
+  switch:
+    "off": 1
+    "on": 2
+    command:
+      name: MuteSound
+      adjust: 1
+
+# Features inherited from the generic 032 mapping but not advertised by this
+# feature. Keeping them disabled avoids showing permanently unusable controls.
+- property: Alarm_13
+  disable: true
+- property: Alarm_14
+  disable: true
+- property: Alarm_15
+  disable: true
+- property: ChildLockSetting
+  disable: true
+- property: DrySyncAlertsSetting
+  disable: true
+- property: Error1_1
+  disable: true
+- property: Error1_2
+  disable: true
+- property: Error1_3
+  disable: true
+- property: Error20
+  disable: true
+- property: Error21
+  disable: true
+- property: Error22
+  disable: true
+- property: Error23
+  disable: true
+- property: Error24
+  disable: true
+- property: Error25
+  disable: true
+- property: Error26
+  disable: true
+- property: Error27
+  disable: true
+- property: Error28
+  disable: true
+- property: Error29
+  disable: true
+- property: Error91
+  disable: true
+- property: Error92
+  disable: true
+- property: Error93
+  disable: true
+- property: Error_17
+  disable: true
+- property: Error_18
+  disable: true
+- property: InteractionsSoundSetting
+  disable: true
+- property: NightModeStatus
+  disable: true
+- property: NotificationsSoundSetting
+  disable: true
+- property: Reset_program_to_default_status
+  disable: true
+- property: WasherToDryerDisinfection
+  disable: true
+- property: WasherToDryerDryTarget
+  disable: true
+- property: WasherToDryerHalfLoad
+  disable: true
+- property: WasherToDryerNatureDry
+  disable: true
+- property: AntiCrease_setting
+  disable: true
+- property: Buzzer_setting
+  disable: true
+- property: Cleaning_reminder_setting
+  disable: true
+- property: ExtraDry_setting
+  disable: true
+- property: Heating_power_setting
+  disable: true
+- property: Selected_program_Load
+  disable: true
+- property: Selected_program_mode2
+  disable: true
+- property: Volume_setting
+  disable: true
+- property: selected_program_steamfinish
+  disable: true
+- property: Bundling_Humidity
+  disable: true
+- property: Bundling_Temperature
+  disable: true
+- property: Selected_program_SteamFinish
+  disable: true
+- property: AdaptTech_setting
+  disable: true
+- property: Washer_to_Dryer_program_ID
+  disable: true
+- property: Drum_illumination
+  disable: true
+- property: Water_level_switch
+  disable: true
+- property: Door_status
+  disable: true
+- property: Drum_illumination
+  disable: true
+- property: Washer_to_Dryer_available_for_hours_v
+  disable: true

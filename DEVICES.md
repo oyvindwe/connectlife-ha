@@ -213,6 +213,7 @@ have a feature-specific mapping file.
 |                            | Tumble dryer             | 030              | [1wk100163v0w](custom_components/connectlife/mappings/030-1wk100163v0w.yaml)                               |
 |                            | Tumble dryer             | 030              | [1wk100248v0f](custom_components/connectlife/mappings/030-1wk100248v0f.yaml)                               |
 | DPNA83W                    | Tumble dryer             | 032              | [000](custom_components/connectlife/mappings/032-000.yaml)                                                 |
+| Gorenje D5G48D             | Tumble dryer             | 032              | [tumble-dryer-td26](custom_components/connectlife/mappings/032-tumble-dryer-td26.yaml)                     |
 | Hisense RW3N122GSLF        | Wine cooler              | 034              | [1j0122z0035j](custom_components/connectlife/mappings/034-1j0122z0035j.yaml)                               |
 |                            | Induction hob            | 036              | [hob-midi-gmi24-better](custom_components/connectlife/mappings/036-hob-midi-gmi24-better.yaml)             |
 | Hisense Hi-Therma II       | Heat pump                | 044              | [000](custom_components/connectlife/mappings/044-000.yaml)                                                 |
