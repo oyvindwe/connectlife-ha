@@ -74,6 +74,8 @@ properties:
   - property: windFeflectorPosition_1
     climate:
       target: swing_mode
+      # Some units report 8, meaning unknown (#954).
+      unknown_value: 8
       options:
         0: "off"
         1: position_1
