@@ -141,6 +141,9 @@ def normalize_temperature_unit(unit: str) -> UnitOfTemperature | str:
 def to_temperature_map(items: int | dict[str, int] | None) -> dict[str, int]:
     if isinstance(items, dict):
         return {normalize_temperature_unit(k): v for k, v in items.items()}
+    # A plain number is in Celsius, the default temperature unit.
+    if isinstance(items, (int, float)) and not isinstance(items, bool):
+        return {UnitOfTemperature.CELSIUS: items}
     return {}
 
 

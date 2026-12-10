@@ -823,7 +823,8 @@ Not yet supported target properties:
 
 ## Type `IntegerOrTemperature`
 
-Either just a numeric value or values in Celsius and/or Fahrenheit.
+Either just a numeric value or values in Celsius and/or Fahrenheit. For _Climate_ and _Water heater_, a plain number
+is in Celsius, so it doesn't apply when the device uses Fahrenheit.
 
 ```yaml
 min_value: 10

@@ -10,6 +10,7 @@ from homeassistant.components.climate import (
     PRESET_NONE,
 )
 
+from homeassistant.const import UnitOfTemperature
 from custom_components.connectlife.climate import (
     TARGET_TEMPERATURE_ATTR,
     ConnectLifeClimate,
@@ -28,6 +29,7 @@ from custom_components.connectlife.device_mappings import DeviceMapping, Propert
 from custom_components.connectlife.utils import (
     climate_bound_properties,
     contested_climate_targets,
+    to_temperature_map,
 )
 
 
@@ -375,6 +377,15 @@ def test_add_target_temperature_sends_target_within_limits() -> None:
 def test_add_target_temperature_skips_target_outside_limits() -> None:
     assert _target_temperature_climate(0).add_target_temperature({"t_power": 1}) == {"t_power": 1}
     assert _target_temperature_climate(None).add_target_temperature({"t_power": 1}) == {"t_power": 1}
+
+
+def test_temperature_map_plain_number_is_celsius() -> None:
+    assert to_temperature_map(16) == {UnitOfTemperature.CELSIUS: 16}
+    assert to_temperature_map({"celsius": 16, "fahrenheit": 61}) == {
+        UnitOfTemperature.CELSIUS: 16,
+        UnitOfTemperature.FAHRENHEIT: 61,
+    }
+    assert to_temperature_map(None) == {}
 
 
 def _fan_speed_climate(status_list: dict[str, int]) -> ConnectLifeClimate:
