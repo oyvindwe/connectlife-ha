@@ -2766,6 +2766,7 @@
       "selected_program_mode_status": {
         "name": "Program mode",
         "state": {
+          "hygiene": "Hygiene",
           "intensive": "Intensive",
           "nature_dry": "NatureDry",
           "normal": "Normal",
@@ -3100,6 +3101,38 @@
           "pause": "Pause",
           "start": "Start",
           "stop": "Stop"
+        }
+      },
+      "tumble_dryer_td26_dry_target": {
+        "name": "Drying level",
+        "state": {
+          "cupboard": "Cupboard",
+          "extra_dry": "Extra dry",
+          "iron": "Iron"
+        }
+      },
+      "tumble_dryer_td26_program": {
+        "name": "Selected program",
+        "state": {
+          "anti_allergy": "Anti allergy",
+          "baby_clothes": "Baby clothes",
+          "bedding": "Bedding",
+          "cotton": "Cotton",
+          "delicates": "Delicates",
+          "easy_care": "Easy care",
+          "eco": "Eco",
+          "jackets_coats": "Jackets coats",
+          "jeans": "Jeans",
+          "mix": "Mix",
+          "power_49": "Power 49",
+          "refresh": "Refresh",
+          "remote": "Remote",
+          "shirts": "Shirts",
+          "sportswear": "Sportswear",
+          "time": "Time",
+          "towels": "Towels",
+          "underwear": "Underwear",
+          "wool": "Wool"
         }
       },
       "units_setting_status": {
@@ -9145,6 +9178,15 @@
       },
       "time_save_status": {
         "name": "Time save"
+      },
+      "tumble_dryer_td26_anti_crease": {
+        "name": "Anti-crease"
+      },
+      "tumble_dryer_td26_buzzer_sounds": {
+        "name": "Buzzer sounds"
+      },
+      "tumble_dryer_td26_half_load": {
+        "name": "Half load"
       },
       "turbidity_sensor_setting_status": {
         "name": "Turbidity sensor"
