@@ -157,6 +157,7 @@ have a feature-specific mapping file.
 |                            | Washing machine          | 025              | [1wj105418v0t](custom_components/connectlife/mappings/025-1wj105418v0t.yaml)                               |
 | WD5I1045BWQ                | Washing machine          | 025              | [1wj105497v0w](custom_components/connectlife/mappings/025-1wj105497v0w.yaml)                               |
 | WD5I1045BWQ                | Washing machine          | 025              | [1wj105552v0w](custom_components/connectlife/mappings/025-1wj105552v0w.yaml)                               |
+| WF5S1245BW                 | Washing machine          | 025              | [1wj120165v0w](custom_components/connectlife/mappings/025-1wj120165v0w.yaml)                               |
 | WF5S1245BB                 | Washing machine          | 025              | [1wj120238v0b](custom_components/connectlife/mappings/025-1wj120238v0b.yaml)                               |
 | WDSE1214-EVAJMW            | Washing machine          | 025              | [1wj120261v0w](custom_components/connectlife/mappings/025-1wj120261v0w.yaml)                               |
 | WDSE1214-EVAJMW            | Washing machine          | 025              | [1wj120274v0w](custom_components/connectlife/mappings/025-1wj120274v0w.yaml)                               |
