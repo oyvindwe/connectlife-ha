@@ -42,10 +42,10 @@ async def test_delete_unsupported_beep_issue_uses_ha_device_id(hass: HomeAssista
         translation_key="unsupported_beep",
     )
 
-    delete_unsupported_beep_issue(hass, "device-1")
+    delete_unsupported_beep_issue(hass, entry.entry_id, "device-1")
 
     assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None
 
 
 async def test_delete_unsupported_beep_issue_without_device(hass: HomeAssistant) -> None:
-    delete_unsupported_beep_issue(hass, "unknown-device")
+    delete_unsupported_beep_issue(hass, "unknown-entry", "unknown-device")

@@ -15,11 +15,11 @@ def unsupported_beep_issue_id(ha_device_id: str) -> str:
     return f"unsupported_beep.{ha_device_id}"
 
 
-def delete_unsupported_beep_issue(hass: HomeAssistant, device_id: str) -> None:
+def delete_unsupported_beep_issue(hass: HomeAssistant, entry_id: str, device_id: str) -> None:
     """Delete the unsupported beep repair of the device with ConnectLife device ID ``device_id``."""
-    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, device_id)})
-    if device is not None:
-        ir.async_delete_issue(hass, DOMAIN, unsupported_beep_issue_id(device.id))
+    for device in dr.async_entries_for_config_entry(dr.async_get(hass), entry_id):
+        if (DOMAIN, device_id) in device.identifiers:
+            ir.async_delete_issue(hass, DOMAIN, unsupported_beep_issue_id(device.id))
 
 
 def has_platform(platform: Platform, property: Property):

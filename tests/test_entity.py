@@ -33,6 +33,7 @@ def _coordinator(commands: list[dict], status_list: dict | None = None) -> Simpl
     )
     return SimpleNamespace(
         async_update_device=async_update_device,
+        config_entry=SimpleNamespace(entry_id="entry"),
         data={"device": appliance},
         hass=None,
         local_values={},

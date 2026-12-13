@@ -491,7 +491,7 @@ class OptionsFlowHandler(OptionsFlowWithReload):
                 device_options[CONF_TARGET_OVERRIDES] = overrides
             data[CONF_DEVICES][self._device_id] = device_options
             if not disable_beep and self._device_id:
-                delete_unsupported_beep_issue(self.hass, self._device_id)
+                delete_unsupported_beep_issue(self.hass, self.config_entry.entry_id, self._device_id)
             return self.async_create_entry(title="", data=data)
 
         devices = self.config_entry.options.get(CONF_DEVICES, {})
