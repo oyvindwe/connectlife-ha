@@ -22,7 +22,6 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import (
     config_entry_oauth2_flow,
     device_registry as dr,
-    issue_registry as ir,
 )
 from connectlife.api import (
     LifeConnectAuthError,
@@ -51,7 +50,7 @@ from .const import (
 from .device_mappings import DeviceMappings
 from .oauth import ConnectLifeOAuth2Implementation
 from .terms import clear_terms_retry_throttle
-from .utils import contested_climate_targets
+from .utils import contested_climate_targets, delete_unsupported_beep_issue
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -491,8 +490,8 @@ class OptionsFlowHandler(OptionsFlowWithReload):
             if overrides:
                 device_options[CONF_TARGET_OVERRIDES] = overrides
             data[CONF_DEVICES][self._device_id] = device_options
-            if not disable_beep:
-                ir.async_delete_issue(self.hass, DOMAIN, f"unsupported_beep.{self._device_id}")
+            if not disable_beep and self._device_id:
+                delete_unsupported_beep_issue(self.hass, self._device_id)
             return self.async_create_entry(title="", data=data)
 
         devices = self.config_entry.options.get(CONF_DEVICES, {})

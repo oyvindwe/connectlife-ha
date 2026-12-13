@@ -48,7 +48,7 @@ async def test_disable_beep_does_not_change_preset(build_mapping) -> None:
     commands: list[dict] = []
     climate.coordinator = _coordinator(commands)
 
-    with patch("custom_components.connectlife.entity.ir.async_delete_issue"):
+    with patch("custom_components.connectlife.entity.delete_unsupported_beep_issue"):
         await climate.async_set_preset_mode("eco")
 
     assert [c["command"] for c in commands] == [{"t_eco": 1, "t_power": 1, "t_beep": 0}]
