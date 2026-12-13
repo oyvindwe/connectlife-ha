@@ -60,7 +60,7 @@
         "description": "Znova zadajte svoje prihlasovacie \u00fadaje do ConnectLife."
       },
       "reauth_oauth": {
-        "description": "Platnos\u0165 v\u00e1\u0161ho prihl\u00e1senia do ConnectLife uplynula. Prihl\u00e1ste sa znova na webe ConnectLife, kde m\u00f4\u017eete prija\u0165 aj aktualizovan\u00e9 obchodn\u00e9 podmienky.",
+        "description": "Platnos\u0165 v\u00e1\u0161ho prihl\u00e1senia do ConnectLife uplynula. Prihl\u00e1ste sa znova na webe ConnectLife, kde m\u00f4\u017eete prija\u0165 aj aktualizovan\u00e9 obchodn\u00e9 podmienky. Ak prihl\u00e1senie na webe nefunguje, zatvorte toto okno a pri polo\u017eke ConnectLife pou\u017eite **\u22ee \u2192 Rekonfigur\u00e1cia \u2192 Zada\u0165 pou\u017e\u00edvate\u013esk\u00e9 meno a heslo**.",
         "title": "Znova sa prihl\u00e1si\u0165"
       },
       "reconfigure": {

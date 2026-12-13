@@ -60,7 +60,7 @@
         "description": "Vuelve a introducir tus credenciales de ConnectLife."
       },
       "reauth_oauth": {
-        "description": "Tu sesi\u00f3n de ConnectLife ha caducado. Vuelve a iniciar sesi\u00f3n en el sitio web de ConnectLife, donde tambi\u00e9n puedes aceptar los T\u00e9rminos y Condiciones actualizados.",
+        "description": "Tu sesi\u00f3n de ConnectLife ha caducado. Vuelve a iniciar sesi\u00f3n en el sitio web de ConnectLife, donde tambi\u00e9n puedes aceptar los T\u00e9rminos y Condiciones actualizados. Si el inicio de sesi\u00f3n en el sitio web no funciona, cierra esto y usa **\u22ee \u2192 Reconfigurar \u2192 Introducir usuario y contrase\u00f1a** en la entrada de ConnectLife.",
         "title": "Volver a iniciar sesi\u00f3n"
       },
       "reconfigure": {

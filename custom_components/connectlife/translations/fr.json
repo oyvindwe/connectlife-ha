@@ -60,7 +60,7 @@
         "description": "Veuillez saisir \u00e0 nouveau vos identifiants ConnectLife."
       },
       "reauth_oauth": {
-        "description": "Votre connexion \u00e0 ConnectLife a expir\u00e9. Reconnectez-vous sur le site ConnectLife, o\u00f9 vous pouvez aussi accepter les Conditions g\u00e9n\u00e9rales mises \u00e0 jour.",
+        "description": "Votre connexion \u00e0 ConnectLife a expir\u00e9. Reconnectez-vous sur le site ConnectLife, o\u00f9 vous pouvez aussi accepter les Conditions g\u00e9n\u00e9rales mises \u00e0 jour. Si la connexion sur le site ne fonctionne pas, fermez ceci et utilisez plut\u00f4t **\u22ee \u2192 Reconfigurer \u2192 Saisir l'identifiant et le mot de passe** sur l'entr\u00e9e ConnectLife.",
         "title": "Se reconnecter"
       },
       "reconfigure": {

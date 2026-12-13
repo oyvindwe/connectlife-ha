@@ -60,7 +60,7 @@
         "description": "Wprowad\u017a ponownie dane logowania do ConnectLife."
       },
       "reauth_oauth": {
-        "description": "Sesja logowania do ConnectLife wygas\u0142a. Zaloguj si\u0119 ponownie w witrynie ConnectLife. Mo\u017cesz tam r\u00f3wnie\u017c zaakceptowa\u0107 zaktualizowany regulamin.",
+        "description": "Sesja logowania do ConnectLife wygas\u0142a. Zaloguj si\u0119 ponownie w witrynie ConnectLife. Mo\u017cesz tam r\u00f3wnie\u017c zaakceptowa\u0107 zaktualizowany regulamin. Je\u015bli logowanie w witrynie nie dzia\u0142a, zamknij to okno i u\u017cyj **\u22ee \u2192 Rekonfiguracja \u2192 Wprowad\u017a nazw\u0119 u\u017cytkownika i has\u0142o** przy wpisie ConnectLife.",
         "title": "Zaloguj si\u0119 ponownie"
       },
       "reconfigure": {

@@ -60,7 +60,7 @@
         "description": "Please re-enter your ConnectLife credentials."
       },
       "reauth_oauth": {
-        "description": "Your ConnectLife sign-in has expired. Sign in again on the ConnectLife website, where you can also accept updated Terms & Conditions.",
+        "description": "Your ConnectLife sign-in has expired. Sign in again on the ConnectLife website, where you can also accept updated Terms & Conditions. If website sign-in doesn't work, close this and use **\u22ee \u2192 Reconfigure \u2192 Enter username and password** on the ConnectLife entry instead.",
         "title": "Sign in again"
       },
       "reconfigure": {

@@ -60,7 +60,7 @@
         "description": "Bitte gib deine ConnectLife-Anmeldedaten erneut ein."
       },
       "reauth_oauth": {
-        "description": "Deine ConnectLife-Anmeldung ist abgelaufen. Melde dich erneut auf der ConnectLife-Website an. Dort kannst du auch aktualisierten Nutzungsbedingungen zustimmen.",
+        "description": "Deine ConnectLife-Anmeldung ist abgelaufen. Melde dich erneut auf der ConnectLife-Website an. Dort kannst du auch aktualisierten Nutzungsbedingungen zustimmen. Wenn die Anmeldung auf der Website nicht funktioniert, schlie\u00dfe dies und w\u00e4hle beim ConnectLife-Eintrag stattdessen **\u22ee \u2192 Neu konfigurieren \u2192 Benutzername und Passwort eingeben**.",
         "title": "Erneut anmelden"
       },
       "reconfigure": {
