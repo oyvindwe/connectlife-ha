@@ -2,10 +2,24 @@ from collections.abc import Mapping
 
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.const import Platform, UnitOfTemperature
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr, issue_registry as ir
 
 from connectlife.appliance import ConnectLifeAppliance
-from .const import CONF_DEVICES, CONF_TARGET_OVERRIDES, TEMPERATURE_UNIT
+from .const import CONF_DEVICES, CONF_TARGET_OVERRIDES, DOMAIN, TEMPERATURE_UNIT
 from .device_mappings import Property, DeviceMapping
+
+
+def unsupported_beep_issue_id(ha_device_id: str) -> str:
+    """Issue ID of the unsupported beep repair: the HA device ID, as issue IDs show up in diagnostics."""
+    return f"unsupported_beep.{ha_device_id}"
+
+
+def delete_unsupported_beep_issue(hass: HomeAssistant, entry_id: str, device_id: str) -> None:
+    """Delete the unsupported beep repair of the device with ConnectLife device ID ``device_id``."""
+    for device in dr.async_entries_for_config_entry(dr.async_get(hass), entry_id):
+        if (DOMAIN, device_id) in device.identifiers:
+            ir.async_delete_issue(hass, DOMAIN, unsupported_beep_issue_id(device.id))
 
 
 def has_platform(platform: Platform, property: Property):

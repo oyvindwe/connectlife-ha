@@ -23,6 +23,7 @@ from .const import (
 )
 from .coordinator import ConnectLifeCoordinator
 from .device_mappings import DeviceMappings, available_when_met
+from .utils import delete_unsupported_beep_issue, unsupported_beep_issue_id
 
 _LOGGER = logging.getLogger(__name__)
 DISABLE_BEEP_FAILURE_THRESHOLD = 3
@@ -99,10 +100,8 @@ class ConnectLifeEntity(CoordinatorEntity[ConnectLifeCoordinator]):
         self._expose_offline_state = device.get(CONF_EXPOSE_OFFLINE_STATE, False)
         self._disable_beep = device.get(CONF_DISABLE_BEEP, False)
         if self._disable_beep:
-            ir.async_delete_issue(
-                self.coordinator.hass,
-                DOMAIN,
-                f"unsupported_beep.{self.device_id}",
+            delete_unsupported_beep_issue(
+                self.coordinator.hass, self.coordinator.config_entry.entry_id, self.device_id
             )
 
     @property
@@ -191,10 +190,8 @@ class ConnectLifeEntity(CoordinatorEntity[ConnectLifeCoordinator]):
                 try:
                     await self.coordinator.async_update_device(self.device_id, command, properties)
                     self._disable_beep_failure_count = 0
-                    ir.async_delete_issue(
-                        self.coordinator.hass,
-                        DOMAIN,
-                        f"unsupported_beep.{self.device_id}",
+                    delete_unsupported_beep_issue(
+                        self.coordinator.hass, self.coordinator.config_entry.entry_id, self.device_id
                     )
                 except LifeConnectError as err:
                     if _is_command_rejected(err):
@@ -219,7 +216,7 @@ class ConnectLifeEntity(CoordinatorEntity[ConnectLifeCoordinator]):
                             ir.async_create_issue(
                                 self.coordinator.hass,
                                 DOMAIN,
-                                f"unsupported_beep.{ha_device_id}",
+                                unsupported_beep_issue_id(ha_device_id),
                                 is_fixable=True,
                                 severity=ir.IssueSeverity.WARNING,
                                 translation_key="unsupported_beep",

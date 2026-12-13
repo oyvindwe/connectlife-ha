@@ -33,6 +33,7 @@ def _coordinator(commands: list[dict], status_list: dict | None = None) -> Simpl
     )
     return SimpleNamespace(
         async_update_device=async_update_device,
+        config_entry=SimpleNamespace(entry_id="entry"),
         data={"device": appliance},
         hass=None,
         local_values={},
@@ -48,7 +49,7 @@ async def test_disable_beep_does_not_change_preset(build_mapping) -> None:
     commands: list[dict] = []
     climate.coordinator = _coordinator(commands)
 
-    with patch("custom_components.connectlife.entity.ir.async_delete_issue"):
+    with patch("custom_components.connectlife.entity.delete_unsupported_beep_issue"):
         await climate.async_set_preset_mode("eco")
 
     assert [c["command"] for c in commands] == [{"t_eco": 1, "t_power": 1, "t_beep": 0}]
