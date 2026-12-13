@@ -60,7 +60,7 @@
         "description": "Voer je ConnectLife inloggegevens opnieuw in."
       },
       "reauth_oauth": {
-        "description": "Je ConnectLife-sessie is verlopen. Log opnieuw in op de ConnectLife-website, waar je ook de bijgewerkte algemene voorwaarden kunt accepteren.",
+        "description": "Je ConnectLife-sessie is verlopen. Log opnieuw in op de ConnectLife-website, waar je ook de bijgewerkte algemene voorwaarden kunt accepteren. Als inloggen op de website niet werkt, sluit dit dan en gebruik **\u22ee \u2192 Herconfigureer \u2192 Gebruikersnaam en wachtwoord invoeren** bij de ConnectLife-vermelding.",
         "title": "Opnieuw inloggen"
       },
       "reconfigure": {

@@ -60,7 +60,7 @@
         "description": "Skriv inn ConnectLife-p\u00e5loggingsinformasjonen din p\u00e5 nytt."
       },
       "reauth_oauth": {
-        "description": "ConnectLife-p\u00e5loggingen din har utl\u00f8pt. Logg inn p\u00e5 nytt p\u00e5 ConnectLife-nettstedet, der du ogs\u00e5 kan godta oppdaterte vilk\u00e5r.",
+        "description": "ConnectLife-p\u00e5loggingen din har utl\u00f8pt. Logg inn p\u00e5 nytt p\u00e5 ConnectLife-nettstedet, der du ogs\u00e5 kan godta oppdaterte vilk\u00e5r. Hvis p\u00e5logging p\u00e5 nettstedet ikke fungerer, lukk dette og bruk **\u22ee \u2192 Rekonfigurer \u2192 Skriv inn brukernavn og passord** p\u00e5 ConnectLife-oppf\u00f8ringen i stedet.",
         "title": "Logg inn p\u00e5 nytt"
       },
       "reconfigure": {

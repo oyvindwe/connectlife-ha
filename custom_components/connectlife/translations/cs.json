@@ -60,7 +60,7 @@
         "description": "Znovu zadejte sv\u00e9 p\u0159ihla\u0161ovac\u00ed \u00fadaje k ConnectLife."
       },
       "reauth_oauth": {
-        "description": "Va\u0161e p\u0159ihl\u00e1\u0161en\u00ed ke ConnectLife vypr\u0161elo. P\u0159ihlaste se znovu na webu ConnectLife, kde m\u016f\u017eete tak\u00e9 p\u0159ijmout aktualizovan\u00e9 obchodn\u00ed podm\u00ednky.",
+        "description": "Va\u0161e p\u0159ihl\u00e1\u0161en\u00ed ke ConnectLife vypr\u0161elo. P\u0159ihlaste se znovu na webu ConnectLife, kde m\u016f\u017eete tak\u00e9 p\u0159ijmout aktualizovan\u00e9 obchodn\u00ed podm\u00ednky. Pokud p\u0159ihl\u00e1\u0161en\u00ed na webu nefunguje, zav\u0159ete toto okno a u polo\u017eky ConnectLife pou\u017eijte **\u22ee \u2192 P\u0159enastavit \u2192 Zadat u\u017eivatelsk\u00e9 jm\u00e9no a heslo**.",
         "title": "P\u0159ihl\u00e1sit se znovu"
       },
       "reconfigure": {

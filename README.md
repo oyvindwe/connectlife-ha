@@ -173,6 +173,11 @@ https://github.com/bilan/connectlife-api-connector/issues/25
 Each ConnectLife account can only be added once. To change how an existing entry signs in, open it and select
 **⋮** → **Reconfigure**.
 
+> [!TIP]
+> If website sign-in stops working, switch the entry to username and password: **⋮** → **Reconfigure** →
+> **Enter username and password**. Devices and entities are kept. This needs an account with a ConnectLife password,
+> not only a Google, Apple, Facebook or Microsoft sign-in.
+
 ### Password works in the app but not in Home Assistant
 
 If login fails with "Invalid authentication" and the log shows `Code: 403042 … invalid loginID or password`, although

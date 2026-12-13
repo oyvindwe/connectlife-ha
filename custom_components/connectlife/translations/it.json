@@ -60,7 +60,7 @@
         "description": "Reinserisci le tue credenziali ConnectLife."
       },
       "reauth_oauth": {
-        "description": "Il tuo accesso a ConnectLife \u00e8 scaduto. Accedi di nuovo sul sito web di ConnectLife, dove puoi anche accettare i Termini e Condizioni aggiornati.",
+        "description": "Il tuo accesso a ConnectLife \u00e8 scaduto. Accedi di nuovo sul sito web di ConnectLife, dove puoi anche accettare i Termini e Condizioni aggiornati. Se l'accesso sul sito web non funziona, chiudi questa finestra e usa **\u22ee \u2192 Riconfigura \u2192 Inserisci nome utente e password** sulla voce ConnectLife.",
         "title": "Accedi di nuovo"
       },
       "reconfigure": {

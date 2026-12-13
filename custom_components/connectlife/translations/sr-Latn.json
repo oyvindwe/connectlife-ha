@@ -60,7 +60,7 @@
         "description": "Ponovo unesite svoje ConnectLife akreditive."
       },
       "reauth_oauth": {
-        "description": "Va\u0161a ConnectLife prijava je istekla. Ponovo se prijavite na ConnectLife veb-sajtu, gde mo\u017eete i da prihvatite a\u017eurirane Uslove kori\u0161\u0107enja.",
+        "description": "Va\u0161a ConnectLife prijava je istekla. Ponovo se prijavite na ConnectLife veb-sajtu, gde mo\u017eete i da prihvatite a\u017eurirane Uslove kori\u0161\u0107enja. Ako prijava na veb-sajtu ne radi, zatvorite ovo i umesto toga za ConnectLife unos koristite **\u22ee \u2192 Ponovo konfiguri\u0161i \u2192 Unesite korisni\u010dko ime i lozinku**.",
         "title": "Ponovna prijava"
       },
       "reconfigure": {
