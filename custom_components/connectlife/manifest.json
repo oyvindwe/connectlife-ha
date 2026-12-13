@@ -5,6 +5,7 @@
   "categories": ["appliances_cleaning", "climate"],
   "codeowners": ["@oyvindwe"],
   "config_flow": true,
+  "connectivity": ["cloud"],
   "documentation": "https://github.com/oyvindwe/connectlife-ha",
   "integration_type": "hub",
   "iot_class": "cloud_push",
