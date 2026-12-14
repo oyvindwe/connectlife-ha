@@ -488,6 +488,11 @@
             "10"
           ],
           "default": 1
+        },
+        "finish_time": {
+          "type": "boolean",
+          "description": "The property is a remaining time: show when the program finishes (now + remaining time) as a timestamp instead. Requires unit s, min or h. Implies device class timestamp; no state_class.",
+          "default": false
         }
       }
     },

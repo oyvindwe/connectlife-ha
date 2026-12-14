@@ -545,8 +545,33 @@ the `sensor.connectlife` entities, unless the sensor is set to `read_only: true`
 | `multiplier`    | number, e.g. `0.1` or `10`                      | Required if the unit in the API is not supported in Home Assistant, e.g. hWh can be multiplied by 0.1 to get kWh.                                                                                                                                                                                                                          |
 | `options`       | dictionary of integer to string                 | Required if `device_class` is set to `enum`.                                                                                                                                                                                                                                                                                               |
 | `unknown_value` | integer                                         | The value used by the API to signal unknown value.                                                                                                                                                                                                                                                                                         |
+| `finish_time`   | `true`, `false`                                 | The property is a remaining time: show when the program finishes (now + remaining time) instead. See [Finish time](#finish-time).                                                                                                                                                                                                          |
 
 For device class `enum`, remember to add [translation strings](#translation-strings) for the options.
+
+### Finish time
+
+With `finish_time: true`, a remaining-time property is shown as the time the program finishes, like the finish time
+of other appliance integrations, instead of a countdown. The entity is a timestamp sensor; `unit` gives the unit of
+the remaining time (`s`, `min` or `h`), and `multiplier` and `unknown_value` apply to the remaining time as usual.
+Leave out `device_class` and `state_class`.
+
+```yaml
+  - property: Selected_program_remaining_time_in_minutes
+    icon: mdi:clock-end
+    sensor:
+      unit: min
+      read_only: true
+      finish_time: true
+```
+
+- The finish time is now + remaining time, rounded to whole minutes (`min`, `h`) or seconds (`s`). It keeps its value
+  while a new estimate is within a minute of it, so it doesn't change on every update while the time counts down, but
+  follows when the remaining time stands still or the appliance changes its estimate.
+- It is unknown when the remaining time is 0 or unknown, or the appliance is offline.
+- Switching an existing property to `finish_time` changes its state from a number to a time, which breaks automations
+  using the number (e.g. "remaining time below 5 minutes"). Use it for new mappings; existing ones switch in a major
+  version.
 
 ## Type `Switch`
 

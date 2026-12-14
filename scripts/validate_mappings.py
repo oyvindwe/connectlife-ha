@@ -16,7 +16,7 @@ from homeassistant.components.sensor.const import (
 )
 
 from custom_components.connectlife.climate import HVAC_MODE_ALIASES, HVAC_MODE_VALUES
-from custom_components.connectlife.device_mappings import _merge_buttons, _merge_property
+from custom_components.connectlife.device_mappings import FINISH_TIME_UNITS, _merge_buttons, _merge_property
 from custom_components.connectlife.utils import normalize_temperature_unit
 
 PLATFORMS = ('binary_sensor', 'climate', 'humidifier', 'number', 'select',
@@ -165,6 +165,28 @@ def _check_device_class_units(filename, merged_entry):
     )
 
 
+def _check_finish_time(filename, merged_entry):
+    """A ``finish_time`` sensor needs the unit of its remaining time, and can't have a
+    state class (a timestamp has none). At runtime either is only a warning, and a
+    wrong unit leaves the sensor showing the remaining time."""
+    block = merged_entry.get('sensor')
+    if not isinstance(block, dict) or not block.get('finish_time'):
+        return None
+    errors = []
+    if block.get('unit') not in FINISH_TIME_UNITS:
+        errors.append(
+            f"has finish_time, but unit '{block.get('unit')}' is not one of "
+            f"{sorted(FINISH_TIME_UNITS)}"
+        )
+    if block.get('state_class'):
+        errors.append("has finish_time, so it can't have a state_class")
+    if not errors:
+        return None
+    return "\n".join(
+        f"{filename}: property '{merged_entry['property']}' {error}" for error in errors
+    )
+
+
 def _check_local(filename, merged_entry):
     """``local`` is only supported on number entities; elsewhere it's ignored with a warning at runtime."""
     if not merged_entry.get('local') or 'number' in merged_entry:
@@ -178,6 +200,7 @@ CHECKS = (
     _check_hvac_option_values,
     _check_device_platform_pairing,
     _check_device_class_units,
+    _check_finish_time,
 )
 
 WRITABLE_PLATFORMS = ('climate', 'number', 'select', 'switch')
