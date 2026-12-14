@@ -745,7 +745,7 @@ class DeviceMappings:
         raw_entries: dict[str, dict] = {}
         raw_buttons: list[dict] = []
 
-        _, base_data = _load_yaml(
+        base_found, base_data = _load_yaml(
             f"mappings/{appliance.device_type_code}.yaml"
         )
         if base_data is not None:
@@ -760,11 +760,18 @@ class DeviceMappings:
                 raw_buttons = list(base_data[BUTTONS])
 
         sub_found, sub_data = _load_yaml(f"mappings/{key}.yaml")
-        if not sub_found:
+        if not sub_found and not base_found:
             _LOGGER.warning(
                 "No mapping found for %s (%s)",
                 appliance.device_nickname,
                 key,
+            )
+        elif not sub_found:
+            _LOGGER.info(
+                "No mapping for the model of %s (%s), using the %s mapping",
+                appliance.device_nickname,
+                key,
+                appliance.device_type_code,
             )
         if sub_data is not None:
             device_type_name = _val(sub_data, DEVICE_TYPE_NAME, device_type_name)
