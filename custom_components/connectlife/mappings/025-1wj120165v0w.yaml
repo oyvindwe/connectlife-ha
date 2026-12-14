@@ -7,8 +7,9 @@
 # behind the dial's "Additional cycles" position and are chosen in the ConnectLife app.
 # Selecting a programme from Home Assistant was tested and is accepted by the machine.
 #
-# Program phases as in 025-1wj120238v0b. 0, 3, 4, 7 and 10 were seen in order during real
-# cycles (wash ~38 min, rinsing ~5 min, spinning ~7 min, finished); 1 and 2 were not seen.
+# Program phases as in 025-1wj120238v0b, plus 5, 6, 8, 9 and 11 from the property list.
+# 0, 3, 4, 7 and 10 were seen in order during real cycles (wash ~38 min, rinsing ~5 min,
+# spinning ~7 min, finished); the others were not seen.
 properties:
   - property: Selected_program_ID
     select:
@@ -41,5 +42,10 @@ properties:
         2: prewash
         3: wash
         4: rinsing
+        5: softening
+        6: anti_crease
         7: spinning
+        8: drying
+        9: ventilating
         10: finished
+        11: delay
