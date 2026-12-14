@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+
 from types import SimpleNamespace
 
 from homeassistant.const import UnitOfTemperature
@@ -716,3 +718,25 @@ def test_default_mapping_files_carry_device_type_name():
         assert isinstance(value, str) and value.strip(), (
             name + ": missing non-empty top-level device_type_name"
         )
+
+
+def test_missing_model_mapping_logs_info_with_type_mapping(build_mapping, caplog) -> None:
+    caplog.set_level(logging.INFO, logger="custom_components.connectlife.device_mappings")
+    build_mapping(base={"properties": []})
+    [record] = [r for r in caplog.records if "No mapping" in r.getMessage()]
+    assert record.levelno == logging.INFO
+    assert record.getMessage() == "No mapping for the model of test (999-000), using the 999 mapping"
+
+
+def test_missing_type_and_model_mapping_logs_warning(build_mapping, caplog) -> None:
+    caplog.set_level(logging.INFO, logger="custom_components.connectlife.device_mappings")
+    build_mapping()
+    [record] = [r for r in caplog.records if "No mapping" in r.getMessage()]
+    assert record.levelno == logging.WARNING
+    assert record.getMessage() == "No mapping found for test (999-000)"
+
+
+def test_model_mapping_logs_nothing(build_mapping, caplog) -> None:
+    caplog.set_level(logging.INFO, logger="custom_components.connectlife.device_mappings")
+    build_mapping(base={"properties": []}, sub={"properties": []})
+    assert not [r for r in caplog.records if "No mapping" in r.getMessage()]
