@@ -6,26 +6,46 @@
 # through every position and matched to the panel labels. 12, 19, 20, 21, 44 and 45 sit
 # behind the dial's "Additional cycles" position and are chosen in the ConnectLife app.
 # Selecting a programme from Home Assistant was tested and is accepted by the machine.
+#
+# Program phases as in 025-1wj120238v0b, plus 5, 6, 8, 9 and 11 from the property list.
+# 0, 3, 4, 7 and 10 were seen in order during real cycles (wash ~38 min, rinsing ~5 min,
+# spinning ~7 min, finished); the others were not seen.
 properties:
-- property: Selected_program_ID
-  select:
-    options:
-      6: drum_clean
-      7: cotton
-      8: synthetic
-      9: eco_40_60
-      10: wool
-      11: quick_15
-      12: mix
-      14: spin
-      15: allergy_care
-      16: baby_care
-      18: sportswear
-      19: down
-      20: rinse_spin
-      21: silk_delicate
-      24: shirts
-      41: power_49
-      42: auto
-      44: bedding
-      45: jeans
+  - property: Selected_program_ID
+    select:
+      options:
+        6: drum_clean
+        7: cotton
+        8: synthetic
+        9: eco_40_60
+        10: wool
+        11: quick_15
+        12: mix
+        14: spin
+        15: allergy_care
+        16: baby_care
+        18: sportswear
+        19: down
+        20: rinse_spin
+        21: silk_delicate
+        24: shirts
+        41: power_49
+        42: auto
+        44: bedding
+        45: jeans
+  - property: Current_program_phase
+    sensor:
+      device_class: enum
+      options:
+        0: not_available
+        1: weigh
+        2: prewash
+        3: wash
+        4: rinsing
+        5: softening
+        6: anti_crease
+        7: spinning
+        8: drying
+        9: ventilating
+        10: finished
+        11: delay
