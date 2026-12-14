@@ -491,7 +491,7 @@
         },
         "finish_time": {
           "type": "boolean",
-          "description": "The property is a remaining time: show when the program finishes (now + remaining time) as a timestamp instead. Requires unit s, min or h. Implies device class timestamp; no state_class.",
+          "description": "The property is a remaining time: show when the program finishes (now + remaining time) as a timestamp instead. Requires unit s, min or h. Implies device class timestamp and read_only; no state_class.",
           "default": false
         }
       }

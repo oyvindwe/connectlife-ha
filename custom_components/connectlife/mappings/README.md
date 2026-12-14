@@ -554,14 +554,15 @@ For device class `enum`, remember to add [translation strings](#translation-stri
 With `finish_time: true`, a remaining-time property is shown as the time the program finishes, like the finish time
 of other appliance integrations, instead of a countdown. The entity is a timestamp sensor; `unit` gives the unit of
 the remaining time (`s`, `min` or `h`), and `multiplier` and `unknown_value` apply to the remaining time as usual.
-Leave out `device_class` and `state_class`.
+Leave out `device_class` and `state_class`. The sensor is always read-only (`read_only: true` is implied). Set
+`translation_key: finish_time` to name the entity "Finish time" instead of after the property.
 
 ```yaml
   - property: Selected_program_remaining_time_in_minutes
+    translation_key: finish_time
     icon: mdi:clock-end
     sensor:
       unit: min
-      read_only: true
       finish_time: true
 ```
 

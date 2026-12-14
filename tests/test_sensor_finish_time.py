@@ -21,6 +21,11 @@ def test_finish_time_is_a_timestamp_without_unit():
     assert sensor.unit is None
 
 
+def test_finish_time_is_read_only():
+    assert Sensor("remaining", {"unit": "min", "finish_time": True}).read_only is True
+    assert Sensor("remaining", {"unit": "min", "read_only": False, "finish_time": True}).read_only is True
+
+
 def test_finish_time_drops_device_and_state_class():
     sensor = Sensor(
         "remaining",

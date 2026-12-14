@@ -317,6 +317,8 @@ class Sensor:
                     _LOGGER.warning("%s has finish_time, but has state_class", name)
                     self.state_class = None
                 self.device_class = SensorDeviceClass.TIMESTAMP
+                # The integration computes the value, so it can't be written to the appliance.
+                self.read_only = True
                 return
             _LOGGER.warning(
                 "%s has finish_time, but unit %s is not one of %s",
