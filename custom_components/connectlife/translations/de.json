@@ -2243,6 +2243,9 @@
       "selected_program_timedry_set_duration": {
         "name": "Zeitprogramm-Dauer"
       },
+      "set_delaystart_delayend_remaining_time_in_minutes": {
+        "name": "Start-/Endverz\u00f6gerung"
+      },
       "t_fanspeedcv": {
         "name": "Variable L\u00fcftergeschwindigkeit"
       },
