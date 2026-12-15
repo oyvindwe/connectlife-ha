@@ -2211,7 +2211,7 @@
         "name": "Startverz\u00f6gerung"
       },
       "delayendtime": {
-        "name": "Startverz\u00f6gerung Endzeit"
+        "name": "Endzeitvorwahl"
       },
       "delayendtime_hour": {
         "name": "Endzeitvorwahl Stunde"
@@ -2356,7 +2356,7 @@
         "name": "Kochintensit\u00e4t"
       },
       "delayendtime": {
-        "name": "Startverz\u00f6gerung Endzeit",
+        "name": "Endzeitvorwahl",
         "state": {
           "10_hours": "10 Stunden",
           "11_hours": "11 Stunden",
