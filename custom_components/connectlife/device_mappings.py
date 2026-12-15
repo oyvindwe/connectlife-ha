@@ -70,9 +70,13 @@ SWITCH = "switch"
 COMBINE = "combine"
 UNAVAILABLE = "unavailable"
 ENTITY_CATEGORY = "entity_category"
+FINISH_TIME = "finish_time"
 TRANSLATION_KEY = "translation_key"
 UNKNOWN_VALUE = "unknown_value"
 UNIT = "unit"
+
+# Seconds per unit of a remaining time that a ``finish_time`` sensor converts to a timestamp.
+FINISH_TIME_UNITS = {"s": 1, "min": 60, "h": 3600}
 WRITE = "write"
 
 _LOGGER = logging.getLogger(__name__)
@@ -288,6 +292,8 @@ class Sensor:
     device_class: SensorDeviceClass | None
     unit: str | None
     options: dict[int, str] | None
+    finish_time_unit: str | None
+    """Unit of the remaining time when the sensor shows the finish time instead, else None."""
 
     def __init__(self, name: str, sensor: dict | None):
         if sensor is None:
@@ -300,6 +306,26 @@ class Sensor:
         self.state_class = (
             SensorStateClass(state_class_value) if state_class_value is not None else None
         )
+        self.finish_time_unit = None
+        if _val(sensor, FINISH_TIME, False):
+            if self.unit in FINISH_TIME_UNITS:
+                # The value is a remaining time in `unit`; the entity shows now + remaining
+                # as a timestamp, so it has no unit, state class or other device class.
+                self.finish_time_unit = self.unit
+                self.unit = None
+                if self.state_class:
+                    _LOGGER.warning("%s has finish_time, but has state_class", name)
+                    self.state_class = None
+                self.device_class = SensorDeviceClass.TIMESTAMP
+                # The integration computes the value, so it can't be written to the appliance.
+                self.read_only = True
+                return
+            _LOGGER.warning(
+                "%s has finish_time, but unit %s is not one of %s",
+                name,
+                self.unit,
+                ", ".join(FINISH_TIME_UNITS),
+            )
 
         device_class = None
         device_class_value = _val(sensor, DEVICE_CLASS)
