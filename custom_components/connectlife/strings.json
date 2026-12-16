@@ -4497,6 +4497,7 @@
       "error_code": {
         "name": "Error code",
         "state": {
+          "clean_lint_filter": "Clean lint filter",
           "detergent_drawer_open": "Detergent drawer open",
           "error_f01": "F01 - Water inflow fault",
           "error_f03": "F03 - Water drain fault",
