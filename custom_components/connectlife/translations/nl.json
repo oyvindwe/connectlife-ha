@@ -4461,6 +4461,7 @@
       "error_code": {
         "name": "Foutmelding",
         "state": {
+          "clean_lint_filter": "Pluizenfilter reinigen",
           "error_f01": "F01 - Watertoevoer fout",
           "error_f03": "F03 - Waterafvoer fout",
           "error_f04": "F04 - Fout elektrische module",

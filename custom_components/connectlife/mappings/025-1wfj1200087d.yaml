@@ -67,56 +67,9 @@ properties:
 - property: mainwashtime
   # Same value as mian_wash_time.
   hide: true
-- property: Temperature_Default_DefaultMainWashTime
-  # Same value as mian_wash_time.
-  hide: true
 - property: Selected_program_total_running_time_in_minutes
   # Same value as Selected_program_total_time_in_minutes.
   hide: true
 - property: washing_machine_type_kg
   # Always 0 on this machine.
   hide: true
-- property: error_code
-  # The base options plus 29 (options replace as a whole).
-  # 29 is not in the self-check catalog in the diagnostics. Observed on this machine during drying:
-  # machine_status went to alarm, the app asked to clean the lint filter, and the code cleared
-  # once the filter was cleaned and the program resumed. Not every lint prompt sets it.
-  # Codes 8-12, 21, 22, 99 and 180-185 are from the ConnectLife self-check catalog
-  # for device type 025 (featureCode "All"), as reported in the device diagnostics.
-  icon: mdi:alert-circle-outline
-  entity_category: diagnostic
-  sensor:
-    device_class: enum
-    read_only: true
-    options:
-      0: none
-      1: error_f01
-      3: error_f03
-      4: error_f04
-      5: error_f05
-      6: error_f06
-      7: error_f07
-      8: error_f08
-      9: error_f09
-      10: error_f10
-      11: error_f11
-      12: error_f12
-      13: error_f13
-      14: error_f14
-      15: error_f15
-      16: error_f16
-      17: error_f17
-      18: error_f18
-      21: error_f21
-      22: error_f22
-      23: error_f23
-      24: error_f24
-      29: clean_lint_filter
-      99: detergent_drawer_open
-      100: unbalance_alarm
-      180: fan_fault_180
-      181: fan_fault_181
-      182: fan_fault_182
-      183: fan_fault_183
-      184: fan_fault_184
-      185: fan_fault_185

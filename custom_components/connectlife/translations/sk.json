@@ -4461,6 +4461,7 @@
       "error_code": {
         "name": "K\u00f3d chyby",
         "state": {
+          "clean_lint_filter": "Vy\u010distite filter na vl\u00e1kna",
           "error_f01": "F01 \u2013 Porucha pr\u00edvodu vody",
           "error_f03": "F03 \u2013 Porucha vyp\u00fa\u0161\u0165ania vody",
           "error_f04": "F04 \u2013 Porucha elektronick\u00e9ho modulu",

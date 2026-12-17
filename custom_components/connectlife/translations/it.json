@@ -4461,6 +4461,7 @@
       "error_code": {
         "name": "Codice di errore",
         "state": {
+          "clean_lint_filter": "Pulire il filtro per lanugine",
           "error_f01": "F01 - Guasto entrata acqua",
           "error_f03": "F03 - Guasto scarico acqua",
           "error_f04": "F04 - Guasto del modulo elettronico",

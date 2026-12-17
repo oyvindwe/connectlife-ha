@@ -4464,6 +4464,7 @@
       "error_code": {
         "name": "Kod gre\u0161ke",
         "state": {
+          "clean_lint_filter": "O\u010distite filter za dla\u010dice",
           "error_f01": "F01 - Gre\u0161ka dotoka vode",
           "error_f03": "F03 - Gre\u0161ka odvodnje vode",
           "error_f04": "F04 - Gre\u0161ka elektronskog modula",

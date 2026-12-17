@@ -4461,6 +4461,7 @@
       "error_code": {
         "name": "Code erreur",
         "state": {
+          "clean_lint_filter": "Nettoyer le filtre \u00e0 peluches",
           "error_f01": "F01 - D\u00e9faut d'arriv\u00e9e d'eau",
           "error_f03": "F03 - D\u00e9faut de vidange d'eau",
           "error_f04": "F04 - D\u00e9faut du module \u00e9lectronique",

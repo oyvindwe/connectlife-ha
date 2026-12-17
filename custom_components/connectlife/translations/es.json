@@ -4461,6 +4461,7 @@
       "error_code": {
         "name": "C\u00f3digo error",
         "state": {
+          "clean_lint_filter": "Limpiar el filtro de pelusas",
           "error_f01": "F01 - Fallo de entrada de agua",
           "error_f03": "F03 - Fallo de desag\u00fce de agua",
           "error_f04": "F04 - Fallo del m\u00f3dulo electr\u00f3nico",

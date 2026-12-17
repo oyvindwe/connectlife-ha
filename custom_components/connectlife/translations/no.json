@@ -4461,6 +4461,7 @@
       "error_code": {
         "name": "Feilkode",
         "state": {
+          "clean_lint_filter": "Rengj\u00f8r lofilteret",
           "error_f01": "F01 \u2013 Feil ved vanninntak",
           "error_f03": "F03 \u2013 Feil ved vannavl\u00f8p",
           "error_f04": "F04 \u2013 Feil i elektronisk modul",
