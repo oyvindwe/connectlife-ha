@@ -2609,6 +2609,7 @@
       "selected_program_id": {
         "name": "Selected program",
         "state": {
+          "ai_super_wash": "AI super wash",
           "allergy_care": "Allergy care",
           "auto": "Auto",
           "baby_care": "Baby care",
@@ -2649,6 +2650,7 @@
           "towels": "Towels",
           "wash_and_dry_49": "Wash and dry 49",
           "wash_and_dry_60": "Wash and dry 60",
+          "wash_and_dry_96": "Wash and dry 96",
           "wool": "Wool"
         }
       },
