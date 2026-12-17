@@ -2611,6 +2611,7 @@
           "baby_care": "Bambino",
           "bedding": "Lenzuola",
           "clean_dry_60": "Pulito e asciutto 60",
+          "cool_air": "Aria fredda",
           "cotton": "Cotone",
           "cotton_dry": "Cotone asciutto",
           "delicates": "Delicati",
@@ -2632,6 +2633,7 @@
           "power_49": "Power 49",
           "quick_15": "Rapido 15",
           "quick_30": "Rapido 30",
+          "quick_79": "Rapido 79",
           "rack_dry": "Asciugatura su griglia",
           "refresh": "Rinfresca",
           "rinse_spin": "Risciacquo + centrifuga",
@@ -2644,6 +2646,7 @@
           "time": "Tempo",
           "time_dry": "Asciugatura a tempo",
           "towels": "Asciugamani",
+          "warm_dry": "Asciugatura calda",
           "wash_and_dry_49": "Lavaggio e asciugatura 49",
           "wash_and_dry_60": "Lavaggio e asciugatura 60",
           "wool": "Lana"

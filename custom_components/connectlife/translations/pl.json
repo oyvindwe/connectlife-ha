@@ -142,6 +142,7 @@
           "allergy_care": "Program antyalergiczny",
           "auto": "Automatyczny",
           "baby_care": "Ubranka dzieci\u0119ce",
+          "cool_air": "Ch\u0142odne powietrze",
           "cotton": "Bawe\u0142na",
           "cotton_dry": "Suszenie bawe\u0142ny",
           "drum_clean": "Czyszczenie b\u0119bna",
@@ -149,11 +150,13 @@
           "full_load": "Pe\u0142ny wsad",
           "power_49": "Power 49",
           "quick_15": "Szybki 15 min",
+          "quick_79": "Szybki 79",
           "refresh": "Od\u015bwie\u017canie",
           "rinse_spin": "P\u0142ukanie i wirowanie",
           "spin": "Wirowanie",
           "synthetic": "Syntetyki",
           "synthetic_dry": "Suszenie syntetyk\u00f3w",
+          "warm_dry": "Suszenie ciep\u0142e",
           "wash_and_dry_60": "Pranie i suszenie 60 min",
           "wool": "We\u0142na"
         }

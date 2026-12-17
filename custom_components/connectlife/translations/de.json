@@ -2614,6 +2614,7 @@
           "baby_care": "Babyprogramm",
           "bedding": "Bettw\u00e4sche",
           "clean_dry_60": "Sauber & Trocken 60'",
+          "cool_air": "Kaltluft",
           "cotton": "Baumwolle",
           "cotton_dry": "Baumwolle trocken",
           "delicates": "Feinw\u00e4sche",
@@ -2635,6 +2636,7 @@
           "power_49": "Power 49'",
           "quick_15": "Schnell 15'",
           "quick_30": "Schnell 30'",
+          "quick_79": "Schnell 79'",
           "rack_dry": "Wollkorb",
           "refresh": "Auffrischen",
           "rinse_spin": "Sp\u00fclen & Schleudern",
@@ -2647,6 +2649,7 @@
           "time": "Zeitprogramm",
           "time_dry": "Zeittrocknung",
           "towels": "Handt\u00fccher",
+          "warm_dry": "Warmtrocknen",
           "wash_and_dry_49": "Waschen und Trocknen 49'",
           "wash_and_dry_60": "Waschen und Trocknen 60'",
           "wool": "Wolle"
