@@ -21,7 +21,7 @@ properties:
     entity_category: null
     number:
       min_value: -20
-      max_value: 5
+      max_value: 6
 
   # Show current MyFreshChoice zone temperature
   - property: variation_real_temperature
