@@ -2606,6 +2606,7 @@
       "selected_program_id": {
         "name": "Vybran\u00fd program",
         "state": {
+          "ai_super_wash": "AI super pran\u00ed",
           "allergy_care": "P\u00e9\u010de o alergiky",
           "auto": "Auto",
           "baby_care": "P\u00e9\u010de o miminko",
@@ -2649,6 +2650,7 @@
           "warm_dry": "Tepl\u00e9 su\u0161en\u00ed",
           "wash_and_dry_49": "Pran\u00ed a su\u0161en\u00ed 49",
           "wash_and_dry_60": "Pran\u00ed a su\u0161en\u00ed 60",
+          "wash_and_dry_96": "Pran\u00ed a su\u0161en\u00ed 96",
           "wool": "Vlna"
         }
       },
@@ -4464,6 +4466,7 @@
       "error_code": {
         "name": "K\u00f3d chyby",
         "state": {
+          "clean_lint_filter": "Vy\u010dist\u011bte filtr na vl\u00e1kna",
           "error_f01": "F01 \u2013 Porucha p\u0159\u00edvodu vody",
           "error_f03": "F03 \u2013 Porucha vypou\u0161t\u011bn\u00ed vody",
           "error_f04": "F04 \u2013 Porucha elektronick\u00e9ho modulu",

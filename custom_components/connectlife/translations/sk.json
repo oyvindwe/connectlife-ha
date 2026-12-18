@@ -2606,6 +2606,7 @@
       "selected_program_id": {
         "name": "Zvolen\u00fd program",
         "state": {
+          "ai_super_wash": "AI super pranie",
           "allergy_care": "Antialergick\u00fd",
           "auto": "Auto",
           "baby_care": "Detsk\u00e1 bielize\u0148",
@@ -2649,6 +2650,7 @@
           "warm_dry": "Tepl\u00e9 su\u0161enie",
           "wash_and_dry_49": "Pranie a su\u0161enie 49",
           "wash_and_dry_60": "Pranie a su\u0161enie 60",
+          "wash_and_dry_96": "Pranie a su\u0161enie 96",
           "wool": "Vlna"
         }
       },
@@ -4464,6 +4466,7 @@
       "error_code": {
         "name": "K\u00f3d chyby",
         "state": {
+          "clean_lint_filter": "Vy\u010distite filter na vl\u00e1kna",
           "error_f01": "F01 \u2013 Porucha pr\u00edvodu vody",
           "error_f03": "F03 \u2013 Porucha vyp\u00fa\u0161\u0165ania vody",
           "error_f04": "F04 \u2013 Porucha elektronick\u00e9ho modulu",

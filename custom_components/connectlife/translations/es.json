@@ -2606,6 +2606,7 @@
       "selected_program_id": {
         "name": "Programa seleccionado",
         "state": {
+          "ai_super_wash": "Superlavado IA",
           "allergy_care": "Antialergias",
           "auto": "Auto",
           "baby_care": "Ropa beb\u00e9",
@@ -2649,6 +2650,7 @@
           "warm_dry": "Secado con calor",
           "wash_and_dry_49": "Lavado y secado 49",
           "wash_and_dry_60": "Lavado y secado 60",
+          "wash_and_dry_96": "Lavado y secado 96",
           "wool": "Lana"
         }
       },
@@ -4464,6 +4466,7 @@
       "error_code": {
         "name": "C\u00f3digo error",
         "state": {
+          "clean_lint_filter": "Limpiar el filtro de pelusas",
           "error_f01": "F01 - Fallo de entrada de agua",
           "error_f03": "F03 - Fallo de desag\u00fce de agua",
           "error_f04": "F04 - Fallo del m\u00f3dulo electr\u00f3nico",

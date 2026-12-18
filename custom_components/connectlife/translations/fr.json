@@ -2606,6 +2606,7 @@
       "selected_program_id": {
         "name": "Programme",
         "state": {
+          "ai_super_wash": "Super lavage IA",
           "allergy_care": "Anti-Allergies",
           "auto": "Auto",
           "baby_care": "Soin b\u00e9b\u00e9",
@@ -2649,6 +2650,7 @@
           "warm_dry": "S\u00e9chage \u00e0 chaud",
           "wash_and_dry_49": "Lavage et s\u00e9chage 49",
           "wash_and_dry_60": "Lavage et s\u00e9chage 60",
+          "wash_and_dry_96": "Lavage et s\u00e9chage 96",
           "wool": "Laine"
         }
       },
@@ -4464,6 +4466,7 @@
       "error_code": {
         "name": "Code erreur",
         "state": {
+          "clean_lint_filter": "Nettoyer le filtre \u00e0 peluches",
           "error_f01": "F01 - D\u00e9faut d'arriv\u00e9e d'eau",
           "error_f03": "F03 - D\u00e9faut de vidange d'eau",
           "error_f04": "F04 - D\u00e9faut du module \u00e9lectronique",

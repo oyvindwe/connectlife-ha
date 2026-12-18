@@ -1,0 +1,83 @@
+# Hisense WD5I1245BWRH washer-dryer (025-1wfj1200087d), API model WD5i1214-RDW001.
+# Same 12/8 kg series as the WD5I1245BBR (025-1wj120596v0f); the phase options follow that
+# mapping. Program options checked against the panel by turning the dial through every
+# position (Wash, Wash & Dry and Dry where available). Observed on this machine: phases
+# 0, 3, 4, 6, 7, 8, 10 in a cotton wash-and-dry run; washing_machine_type_max_speed 14,
+# DefaultSpinSpeed 6, washing_machine_type_kg 0.
+properties:
+- property: Selected_program_ID
+  select:
+    # All 25 programs on the dial; the Dry button changes Dry_time, not the program.
+    options:
+      1: cotton_dry
+      2: synthetic_dry
+      4: refresh
+      6: drum_clean
+      7: cotton
+      8: synthetic
+      9: eco_40_60
+      10: wool
+      11: quick_15
+      12: mix
+      14: spin
+      15: allergy_care
+      16: baby_care
+      18: sportswear
+      19: down
+      20: rinse_spin
+      21: delicates
+      22: wash_and_dry_49
+      24: shirts
+      44: bedding
+      51: ai_super_wash
+      52: power_39
+      56: pets
+      85: time_dry
+      86: wash_and_dry_96
+- property: Current_program_phase
+  sensor:
+    device_class: enum
+    options:
+      0: not_available
+      1: weigh
+      2: prewash
+      3: wash
+      4: rinsing
+      6: anti_crease
+      7: spinning
+      8: drying
+      10: finished
+      11: delay_start_waiting
+- property: ApplicationPermissions
+  # As on the WD5I1245BBR: 2 with remote control off, 3 with it on.
+  optional: false
+  sensor:
+    device_class: enum
+    options:
+      2: disabled
+      3: enabled
+    read_only: true
+- property: washing_machine_type_max_speed
+  # 14 = 1400 rpm, same encoding as the Spin_speed_rpm select.
+  sensor:
+    multiplier: 100
+- property: DefaultSpinSpeed
+  # As on the WD5I1245BBR, the program's starting spin: 3 quick_15 (800), 4 bedding (1000), 5 full_load_49 (1200), 6 eco_40_60 (1400), 0 drying.
+  sensor:
+    device_class: enum
+    unit: null
+    options:
+      0: none
+      3: "800"
+      4: "1000"
+      5: "1200"
+      6: "1400"
+- property: mainwashtime
+  # Same value as mian_wash_time.
+  hide: true
+- property: Selected_program_total_running_time_in_minutes
+  # Same value as Selected_program_total_time_in_minutes.
+  hide: true
+- property: washing_machine_type_kg
+  # Always 0 on this machine.
+  hide: true

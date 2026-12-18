@@ -2609,6 +2609,7 @@
       "selected_program_id": {
         "name": "Selected program",
         "state": {
+          "ai_super_wash": "AI super wash",
           "allergy_care": "Allergy care",
           "auto": "Auto",
           "baby_care": "Baby care",
@@ -2652,6 +2653,7 @@
           "warm_dry": "Warm dry",
           "wash_and_dry_49": "Wash and dry 49",
           "wash_and_dry_60": "Wash and dry 60",
+          "wash_and_dry_96": "Wash and dry 96",
           "wool": "Wool"
         }
       },
@@ -4500,6 +4502,7 @@
       "error_code": {
         "name": "Error code",
         "state": {
+          "clean_lint_filter": "Clean lint filter",
           "detergent_drawer_open": "Detergent drawer open",
           "error_f01": "F01 - Water inflow fault",
           "error_f03": "F03 - Water drain fault",

@@ -2606,6 +2606,7 @@
       "selected_program_id": {
         "name": "Seleziona programma",
         "state": {
+          "ai_super_wash": "Super lavaggio IA",
           "allergy_care": "Anti-allergie",
           "auto": "Auto",
           "baby_care": "Bambino",
@@ -2649,6 +2650,7 @@
           "warm_dry": "Asciugatura calda",
           "wash_and_dry_49": "Lavaggio e asciugatura 49",
           "wash_and_dry_60": "Lavaggio e asciugatura 60",
+          "wash_and_dry_96": "Lavaggio e asciugatura 96",
           "wool": "Lana"
         }
       },
@@ -4464,6 +4466,7 @@
       "error_code": {
         "name": "Codice di errore",
         "state": {
+          "clean_lint_filter": "Pulire il filtro per lanugine",
           "error_f01": "F01 - Guasto entrata acqua",
           "error_f03": "F03 - Guasto scarico acqua",
           "error_f04": "F04 - Guasto del modulo elettronico",

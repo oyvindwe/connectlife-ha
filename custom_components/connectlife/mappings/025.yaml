@@ -856,6 +856,9 @@ properties:
   - property: error_code
     # Codes 8-12, 21, 22, 99 and 180-185 are from the ConnectLife self-check catalog
     # for device type 025 (featureCode "All"), as reported in the device diagnostics.
+    # 29 is not in the catalog. Observed on 025-1wfj1200087d during drying: machine_status went to alarm, the app asked
+    # to clean the lint filter, and the code cleared once the filter was cleaned and the program resumed. Not every lint
+    # prompt sets it.
     icon: mdi:alert-circle-outline
     entity_category: diagnostic
     sensor:
@@ -884,6 +887,7 @@ properties:
         22: error_f22
         23: error_f23
         24: error_f24
+        29: clean_lint_filter
         99: detergent_drawer_open
         100: unbalance_alarm
         180: fan_fault_180

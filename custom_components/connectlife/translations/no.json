@@ -2606,6 +2606,7 @@
       "selected_program_id": {
         "name": "Valgt program",
         "state": {
+          "ai_super_wash": "AI supervask",
           "allergy_care": "Allergipleie",
           "auto": "Auto",
           "baby_care": "Babypleie",
@@ -2649,6 +2650,7 @@
           "warm_dry": "Varmt\u00f8rk",
           "wash_and_dry_49": "Vask og t\u00f8rk 49",
           "wash_and_dry_60": "Vask og t\u00f8rk 60",
+          "wash_and_dry_96": "Vask og t\u00f8rk 96",
           "wool": "Ull"
         }
       },
@@ -4464,6 +4466,7 @@
       "error_code": {
         "name": "Feilkode",
         "state": {
+          "clean_lint_filter": "Rengj\u00f8r lofilteret",
           "error_f01": "F01 \u2013 Feil ved vanninntak",
           "error_f03": "F03 \u2013 Feil ved vannavl\u00f8p",
           "error_f04": "F04 \u2013 Feil i elektronisk modul",

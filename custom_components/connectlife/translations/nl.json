@@ -2606,6 +2606,7 @@
       "selected_program_id": {
         "name": "Geselecteerd programma",
         "state": {
+          "ai_super_wash": "AI-superwas",
           "allergy_care": "Allergy Care",
           "auto": "Automatisch",
           "baby_care": "Baby Care",
@@ -2649,6 +2650,7 @@
           "warm_dry": "Warm drogen",
           "wash_and_dry_49": "Wassen en drogen 49'",
           "wash_and_dry_60": "Wassen en drogen 60'",
+          "wash_and_dry_96": "Wassen en drogen 96'",
           "wool": "Wol"
         }
       },
@@ -4464,6 +4466,7 @@
       "error_code": {
         "name": "Foutmelding",
         "state": {
+          "clean_lint_filter": "Pluizenfilter reinigen",
           "error_f01": "F01 - Watertoevoer fout",
           "error_f03": "F03 - Waterafvoer fout",
           "error_f04": "F04 - Fout elektrische module",
