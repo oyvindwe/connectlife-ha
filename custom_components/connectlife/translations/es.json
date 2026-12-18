@@ -2606,6 +2606,7 @@
       "selected_program_id": {
         "name": "Programa seleccionado",
         "state": {
+          "ai_super_wash": "Superlavado IA",
           "allergy_care": "Antialergias",
           "auto": "Auto",
           "baby_care": "Ropa beb\u00e9",
@@ -2646,6 +2647,7 @@
           "towels": "Toalas",
           "wash_and_dry_49": "Lavado y secado 49",
           "wash_and_dry_60": "Lavado y secado 60",
+          "wash_and_dry_96": "Lavado y secado 96",
           "wool": "Lana"
         }
       },

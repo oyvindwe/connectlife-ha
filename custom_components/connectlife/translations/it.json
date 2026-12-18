@@ -2606,6 +2606,7 @@
       "selected_program_id": {
         "name": "Seleziona programma",
         "state": {
+          "ai_super_wash": "Super lavaggio IA",
           "allergy_care": "Anti-allergie",
           "auto": "Auto",
           "baby_care": "Bambino",
@@ -2646,6 +2647,7 @@
           "towels": "Asciugamani",
           "wash_and_dry_49": "Lavaggio e asciugatura 49",
           "wash_and_dry_60": "Lavaggio e asciugatura 60",
+          "wash_and_dry_96": "Lavaggio e asciugatura 96",
           "wool": "Lana"
         }
       },

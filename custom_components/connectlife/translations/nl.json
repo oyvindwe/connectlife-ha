@@ -2606,6 +2606,7 @@
       "selected_program_id": {
         "name": "Geselecteerd programma",
         "state": {
+          "ai_super_wash": "AI-superwas",
           "allergy_care": "Allergy Care",
           "auto": "Automatisch",
           "baby_care": "Baby Care",
@@ -2646,6 +2647,7 @@
           "towels": "Handdoeken",
           "wash_and_dry_49": "Wassen en drogen 49'",
           "wash_and_dry_60": "Wassen en drogen 60'",
+          "wash_and_dry_96": "Wassen en drogen 96'",
           "wool": "Wol"
         }
       },

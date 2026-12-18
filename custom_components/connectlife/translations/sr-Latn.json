@@ -2609,6 +2609,7 @@
       "selected_program_id": {
         "name": "Izabrani program",
         "state": {
+          "ai_super_wash": "AI super pranje",
           "allergy_care": "Briga o alergijama",
           "auto": "Automatski",
           "baby_care": "Briga o bebama",
@@ -2649,6 +2650,7 @@
           "towels": "Pe\u0161kiri",
           "wash_and_dry_49": "Pranje i su\u0161enje 49",
           "wash_and_dry_60": "Pranje i su\u0161enje 60",
+          "wash_and_dry_96": "Pranje i su\u0161enje 96",
           "wool": "Vuna"
         }
       },

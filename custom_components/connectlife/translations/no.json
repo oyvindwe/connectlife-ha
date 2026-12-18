@@ -2606,6 +2606,7 @@
       "selected_program_id": {
         "name": "Valgt program",
         "state": {
+          "ai_super_wash": "AI supervask",
           "allergy_care": "Allergipleie",
           "auto": "Auto",
           "baby_care": "Babypleie",
@@ -2646,6 +2647,7 @@
           "towels": "H\u00e5ndkl\u00e6r",
           "wash_and_dry_49": "Vask og t\u00f8rk 49",
           "wash_and_dry_60": "Vask og t\u00f8rk 60",
+          "wash_and_dry_96": "Vask og t\u00f8rk 96",
           "wool": "Ull"
         }
       },

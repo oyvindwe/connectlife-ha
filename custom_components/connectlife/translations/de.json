@@ -2609,6 +2609,7 @@
       "selected_program_id": {
         "name": "Programm",
         "state": {
+          "ai_super_wash": "KI-Superw\u00e4sche",
           "allergy_care": "Allergiepflege",
           "auto": "Automatisch",
           "baby_care": "Babyprogramm",
@@ -2649,6 +2650,7 @@
           "towels": "Handt\u00fccher",
           "wash_and_dry_49": "Waschen und Trocknen 49'",
           "wash_and_dry_60": "Waschen und Trocknen 60'",
+          "wash_and_dry_96": "Waschen und Trocknen 96'",
           "wool": "Wolle"
         }
       },

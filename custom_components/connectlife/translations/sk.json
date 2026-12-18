@@ -2606,6 +2606,7 @@
       "selected_program_id": {
         "name": "Zvolen\u00fd program",
         "state": {
+          "ai_super_wash": "AI super pranie",
           "allergy_care": "Antialergick\u00fd",
           "auto": "Auto",
           "baby_care": "Detsk\u00e1 bielize\u0148",
@@ -2646,6 +2647,7 @@
           "towels": "Uter\u00e1ky",
           "wash_and_dry_49": "Pranie a su\u0161enie 49",
           "wash_and_dry_60": "Pranie a su\u0161enie 60",
+          "wash_and_dry_96": "Pranie a su\u0161enie 96",
           "wool": "Vlna"
         }
       },
