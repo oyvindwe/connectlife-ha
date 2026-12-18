@@ -4,7 +4,8 @@
 # Program ids from the machine's own program table in system_data (#977): ids 0-20 are on the
 # selector (Program_id_status = Program_selector_position), 21-26 are hidden entries. The names
 # follow the program name ids, which match the WM 86 style machines (027-washing-machine-wm86-style)
-# for 0-15; 16-20 match the dial readings in #898. #898 read Delicates as 25, but the table has it
+# for 0-15 (13 is down, not down_feathers as on the style machines, to avoid more use of that name);
+# 16-20 match the dial readings in #898. #898 read Delicates as 25, but the table has it
 # as 4 (25 is a hidden entry). Default durations from system_data are noted per program.
 #
 # The status keys are the same as on the WM 86 style machines, so the program phases and error
@@ -26,7 +27,7 @@ properties:
       10: jeans               # 67 min
       11: shirts              # 57 min
       12: bedding             # 171 min
-      13: down_feathers       # 82 min
+      13: down                # 82 min
       14: steam_refresh       # 20 min, no spin
       15: quick_intensive     # 45 min
       16: impregnation        # 24 min
