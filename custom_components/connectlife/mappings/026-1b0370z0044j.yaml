@@ -1,0 +1,272 @@
+# Hisense RL5K370GSFC / BC-370WP2BWF1/HC4(HAA), single-door refrigerator.
+# ConnectLife returns an empty property list for 1b0370z0044j. The limits
+# and status values below come from the device diagnostics in #979.
+
+# The energy curve in the original diagnostics contains only zeros.
+statistics:
+  source: energy_consumption_curve
+  daily_energy_kwh: false
+
+properties:
+  # refrigerator_min_temperature and refrigerator_max_temperature
+  - property: refrigerator_temperature
+    number:
+      min_value: 2
+      max_value: 8
+
+  # Both switches work on the appliance even though the corresponding
+  # capability flags report 0. Keep the commands from 026.yaml.
+  - property: save_mode
+    entity_category: null
+  - property: sr_mode
+    entity_category: null
+  - property: existing_save_mode
+    disable: true
+  - property: existing_sr_mode
+    disable: true
+
+  # This is the high temperature alarm listed in the device self-check.
+  - property: refr_room_over_temp_alarm
+    hide: false
+
+  # Keep the refrigerator-specific door alarm visible. The generic alarm
+  # and the drawer reading (0 °C in both samples) are unverified.
+  - property: open_the_door_alarm
+    hide: true
+  - property: fruit_vegetables_temperature
+    hide: true
+
+  # No freezer. The API still reports a -18 °C setpoint and -24/-14 °C limits.
+  - property: existing_sf_mode
+    disable: true
+  - property: free_defrosting_failure
+    disable: true
+  - property: free_evap_temp_sens_head_failure
+    disable: true
+  - property: free_fan_failure
+    disable: true
+  - property: free_key
+    disable: true
+  - property: free_room
+    disable: true
+  - property: free_room_open
+    disable: true
+  - property: free_room_open_2
+    disable: true
+  - property: free_room_over_temp_alarm_failure
+    disable: true
+  - property: free_temp_sens_head_failure
+    disable: true
+  - property: freeri_fan_speed
+    disable: true
+  - property: freeze_door_open_time
+    disable: true
+  - property: freeze_drawer_room_temp
+    disable: true
+  - property: freeze_fan_speed
+    disable: true
+  - property: freeze_max_temperature
+    disable: true
+  - property: freeze_min_temperature
+    disable: true
+  - property: freeze_poweroff_ad
+    disable: true
+  - property: freeze_poweron_ad
+    disable: true
+  - property: freeze_real_temperature
+    disable: true
+  - property: freeze_sensor_real_temperature
+    disable: true
+  - property: freeze_temperature
+    disable: true
+  - property: freezing_powerdown_temp_alarm
+    disable: true
+  - property: frize_temp_2_degree_above_starting_point
+    disable: true
+  - property: froze_convert_to_refri_switch_status
+    disable: true
+  - property: open_freeze_door_alarm
+    disable: true
+  - property: refrigerator_freeze_swith
+    disable: true
+  - property: refrigerator_freeze_swith_state
+    disable: true
+  - property: right_free_sensor_failure
+    disable: true
+  - property: sf_mode
+    disable: true
+
+  # The chill drawer has no independent setpoint. All variable-zone temperatures
+  # and both limits report -40 °C.
+  - property: open_variation_door_alarm
+    disable: true
+  - property: refr_var_room_sens_failure
+    disable: true
+  - property: var_room_open_2
+    disable: true
+  - property: var_room_over_temp_alarm
+    disable: true
+  - property: vari_evap_temp_sens_head_failure
+    disable: true
+  - property: vari_fan_speed
+    disable: true
+  - property: vari_key
+    disable: true
+  - property: vari_room
+    disable: true
+  - property: vari_room_open
+    disable: true
+  - property: vari_temp_2_degree_above_starting_point
+    disable: true
+  - property: vari_temp_sens_head_failure
+    disable: true
+  - property: variable_fan_failure_status
+    disable: true
+  - property: variable_heater_failure_status
+    disable: true
+  - property: variable_temperature_space
+    disable: true
+  - property: variation_door_open_time
+    disable: true
+  - property: variation_max_temperature
+    disable: true
+  - property: variation_min_temperature
+    disable: true
+  - property: variation_poweroff_ad
+    disable: true
+  - property: variation_poweron_ad
+    disable: true
+  - property: variation_real_temperature
+    disable: true
+  - property: variation_sensor_real_temperature
+    disable: true
+  - property: variation_temperature
+    disable: true
+
+  # No ice maker or water dispenser.
+  - property: automatic_ice_making
+    disable: true
+  - property: gold_water_supply_mode
+    disable: true
+  - property: ice_machine_actual_temp
+    disable: true
+  - property: ice_make_room_alarm
+    disable: true
+  - property: ice_make_room_switch
+    disable: true
+  - property: ice_maker_wash_state
+    disable: true
+  - property: ice_making_b_switch_status
+    disable: true
+  - property: ice_making_fast_status
+    disable: true
+  - property: ice_making_full_status
+    disable: true
+  - property: ice_making_machine_failure
+    disable: true
+  - property: ice_making_normal_status
+    disable: true
+  - property: ice_making_state
+    disable: true
+  - property: ice_making_stop_status
+    disable: true
+  - property: ice_room_actual_temp
+    disable: true
+  - property: ice_sensor_failure_flag
+    disable: true
+  - property: ice_temperature_sensor_header_failure_flag
+    disable: true
+  - property: inlet_pipe_temp_sens_head_failure
+    disable: true
+  - property: micro_water_supply_mode
+    disable: true
+  - property: second_ice_maker_full_status
+    disable: true
+  - property: second_ice_maker_init_fault
+    disable: true
+  - property: second_ice_maker_sensor_fault
+    disable: true
+  - property: super_water_supply_mode
+    disable: true
+  - property: water_box_alarm_switch_state
+    disable: true
+  - property: water_box_lack_status
+    disable: true
+  - property: water_box_mode_status
+    disable: true
+  - property: water_fill_actual_temp
+    disable: true
+  - property: water_filter_surplus_time
+    disable: true
+  - property: water_filter_time_reset
+    disable: true
+  - property: water_heat_switch
+    disable: true
+  - property: water_tank_install_state
+    disable: true
+
+  # No wine storage zones.
+  - property: low_wine_area_c_evaporator_fault
+    disable: true
+  - property: low_wine_area_c_fan_fault
+    disable: true
+  - property: low_wine_area_c_humdy_fault
+    disable: true
+  - property: low_wine_area_c_temp_fault
+    disable: true
+  - property: mid_wine_area_b_evaporator_fault
+    disable: true
+  - property: mid_wine_area_b_fan_fault
+    disable: true
+  - property: mid_wine_area_b_humdy_fault
+    disable: true
+  - property: mid_wine_area_b_temp_fault
+    disable: true
+  - property: up_wine_area_a_evaporator_fault
+    disable: true
+  - property: up_wine_area_a_fan_fault
+    disable: true
+  - property: up_wine_area_a_humdy_fault
+    disable: true
+  - property: up_wine_area_a_temp_fault
+    disable: true
+  - property: wine_b_switch__area
+    disable: true
+  - property: wine_light
+    disable: true
+  - property: wine_sensor_failure_flag
+    disable: true
+
+  # The appliance has no filter reset or child lock controls. The reported
+  # child_lock_switch_exist and charcoal_filter_surplus_time are both 0.
+  - property: charcoal_filter_expiration_alarm
+    disable: true
+  - property: charcoal_filter_surplus_time
+    disable: true
+  - property: charcoal_filter_time_reset
+    disable: true
+  - property: child_lock_open_alarm
+    disable: true
+  - property: child_lock_open_door_sound_alarm
+    disable: true
+  - property: child_lock_switch_exist
+    disable: true
+  - property: child_lock_switch_status
+    disable: true
+
+  # Both humidity readings report 0% in both samples.
+  - property: environment_humidity
+    disable: true
+  - property: real_humidity
+    disable: true
+
+  # The panel offers Eco and Super Cool. The generic Holiday switch and
+  # the remaining capability indicators have no matching controls.
+  - property: existing_fuzzy_mode
+    disable: true
+  - property: existing_holiday_mode
+    disable: true
+  - property: existing_lock_fresh_mode
+    disable: true
+  - property: holiday_mode
+    disable: true
