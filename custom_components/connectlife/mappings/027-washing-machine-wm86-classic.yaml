@@ -1,31 +1,206 @@
 # ASKO washing machine, feature code washing-machine-wm86-classic
-# ("Asko WM 86 classic - global markets"). Reported on ASKO W30964RW (#898).
+# ("Asko WM 86 classic - global markets"). Reported on ASKO W30964RW (#898) and W3096CW.UK (#977).
 #
-# Program ids observed by turning the dial (#898). Ids 0-15 match the WM 86 style machines
-# (027-washing-machine-wm86-style); this machine has fewer programs, so from 16 on they differ.
-# Delicates reported 25 and id 4 never appeared: to be confirmed with system_data.
+# Program ids from the machine's own program table in system_data (#977): ids 0-20 are on the
+# selector (Program_id_status = Program_selector_position), 21-26 are hidden entries. The names
+# follow the program name ids, which match the WM 86 style machines (027-washing-machine-wm86-style)
+# for 0-15; 16-20 match the dial readings in #898. #898 read Delicates as 25, but the table has it
+# as 4 (25 is a hidden entry). Default durations from system_data are noted per program.
+#
+# The status keys are the same as on the WM 86 style machines, so the program phases and error
+# flags follow that mapping.
 properties:
 - property: Selected_program_id_status
   select:
     options:
-      0: eco_40_60
-      1: white_cotton
-      2: color
-      3: mix_synthetic
-      5: wool_manual
-      6: cotton
-      7: sportswear
-      8: outerwear
-      9: time_program
-      10: jeans
-      11: shirts
-      12: bedding
-      13: down_feathers
-      14: steam_refresh
-      15: quick_intensive
-      16: impregnation
-      17: rinsing_softening
-      18: spinning
-      19: draining
-      20: drum_clean
-      25: delicates
+      0: eco_40_60            # 211 min
+      1: white_cotton         # 135 min
+      2: color                # 116 min
+      3: mix_synthetic        # 153 min
+      4: delicates            # 57 min
+      5: wool_manual          # 63 min
+      6: cotton               # 276 min
+      7: sportswear           # 80 min
+      8: outerwear            # 70 min
+      9: time_program         # 45 min
+      10: jeans               # 67 min
+      11: shirts              # 57 min
+      12: bedding             # 171 min
+      13: down_feathers       # 82 min
+      14: steam_refresh       # 20 min, no spin
+      15: quick_intensive     # 45 min
+      16: impregnation        # 24 min
+      17: rinsing_softening   # 36 min
+      18: spinning            # 17 min
+      19: draining            # 1 min, no spin
+      20: drum_clean          # 126 min, no spin
+- property: Current_washing_program_phase_status
+  icon: 'mdi:progress-clock'
+  sensor:
+    device_class: enum
+    read_only: true
+    options:
+      # 3, 9, 13 and 15 confirmed against the display (#876); 1, 4, 5 and 6 observed
+      # over several washes against temperature, remaining time and delay start (#881).
+      # Seen but not yet confirmed: 11 (right before the door unlocks when pausing).
+      1: delay         # delayed start countdown
+      3: wash          # main wash: water intake, heating, holding temperature
+      4: rinsing
+      5: spinning
+      6: anti_crease   # only with anti-crease on
+      9: cooling_down  # after cancelling a hot program
+      13: final_spin   # #881 saw it while remaining time reached 0
+      15: idle         # no program phase: finished, standby, or paused with the door open
+# Error codes from the manual (Fel: vad ska jag göra?). The flags report 1 when the
+# code exists and no error is active, and 0 for codes the machine doesn't use; an
+# active error is 2, the default for binary sensors (as for the Gorenje 027 machines).
+- property: Error_0
+  translation_key: asko_washer_error_e0
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_1
+  translation_key: asko_washer_error_e1
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_2
+  translation_key: asko_washer_error_e2
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_3
+  translation_key: asko_washer_error_e3
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_6
+  translation_key: asko_washer_error_e6
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_7
+  translation_key: asko_washer_error_e7
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_7_1
+  translation_key: asko_washer_error_e7_1
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_7_2
+  translation_key: asko_washer_error_e7_2
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_9
+  translation_key: asko_washer_error_e9
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_9_1
+  translation_key: asko_washer_error_e9_1
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_10
+  translation_key: asko_washer_error_e10
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error10_1
+  translation_key: asko_washer_error_e10_1
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_11
+  translation_key: asko_washer_error_e11
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_12
+  translation_key: asko_washer_error_e12
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_13
+  translation_key: asko_washer_error_e13
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_22
+  translation_key: asko_washer_error_e22
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error22_1
+  translation_key: asko_washer_error_e22_1
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_23
+  translation_key: asko_washer_error_e23
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error23_1
+  translation_key: asko_washer_error_e23_1
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_24
+  translation_key: asko_washer_error_e24
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_26
+  translation_key: asko_washer_error_e26
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_36
+  translation_key: asko_washer_error_e36
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_37
+  translation_key: asko_washer_error_e37
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_40
+  translation_key: asko_washer_error_e40
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
+- property: Error_48
+  translation_key: asko_washer_error_e48
+  binary_sensor:
+    device_class: problem
+  icon: 'mdi:washing-machine-alert'
+  entity_category: diagnostic
