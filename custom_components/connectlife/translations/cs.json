@@ -2611,6 +2611,7 @@
           "baby_care": "P\u00e9\u010de o miminko",
           "bedding": "Povle\u010den\u00ed",
           "clean_dry_60": "\u010cist\u00e9 su\u0161en\u00ed 60",
+          "cool_air": "Studen\u00fd vzduch",
           "cotton": "Bavlna",
           "cotton_dry": "Su\u0161en\u00ed bavlny",
           "delicates": "Jemn\u00e9",
@@ -2630,6 +2631,7 @@
           "power_30": "V\u00fdkon 30",
           "power_39": "V\u00fdkon 39",
           "power_49": "V\u00fdkon 49",
+          "power_speed_79": "Rychl\u00fd 79",
           "quick_15": "Rychl\u00fd 15",
           "quick_30": "Rychl\u00fd 30",
           "rack_dry": "Su\u0161en\u00ed na stojanu",
@@ -2644,6 +2646,7 @@
           "time": "\u010cas",
           "time_dry": "Su\u0161en\u00ed na \u010das",
           "towels": "Ru\u010dn\u00edky",
+          "warm_dry": "Tepl\u00e9 su\u0161en\u00ed",
           "wash_and_dry_49": "Pran\u00ed a su\u0161en\u00ed 49",
           "wash_and_dry_60": "Pran\u00ed a su\u0161en\u00ed 60",
           "wool": "Vlna"
