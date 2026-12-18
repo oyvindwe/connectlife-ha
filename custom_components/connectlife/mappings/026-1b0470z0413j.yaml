@@ -16,12 +16,13 @@ properties:
       max_value: -14
 
   # Enable MyFreshChoice variable zone control
+  # Fridge reports -20..6, but app only allows -18..5 (like the other zones)
   - property: variation_temperature
     hide: false
     entity_category: null
     number:
-      min_value: -20
-      max_value: 6
+      min_value: -18
+      max_value: 5
 
   # Show current MyFreshChoice zone temperature
   - property: variation_real_temperature
