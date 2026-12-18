@@ -1,0 +1,33 @@
+# Hisense BCD-470WP7CPZA-4(HAA)-0001 (026-1b0470z0413j)
+# Refrigerator with MyFreshChoice variable temperature zone
+
+properties:
+  # Override temperature ranges to match app limits
+  # (fridge reports max 9°C but doesn't accept it)
+  - property: refrigerator_temperature
+    number:
+      min_value: 2
+      max_value: 8
+
+  # (freezer reports max -13°C but doesn't accept it)
+  - property: freeze_temperature
+    number:
+      min_value: -24
+      max_value: -14
+
+  # Enable MyFreshChoice variable zone control
+  # Fridge reports -20..6, but app only allows -18..5 (like the other zones)
+  - property: variation_temperature
+    hide: false
+    entity_category: null
+    number:
+      min_value: -18
+      max_value: 5
+
+  # Show current MyFreshChoice zone temperature
+  - property: variation_real_temperature
+    entity_category: null
+
+  # Disable broken sensor (reports -40°C sentinel value)
+  - property: variation_sensor_real_temperature
+    disable: true
