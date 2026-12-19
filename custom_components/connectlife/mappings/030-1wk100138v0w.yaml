@@ -1,0 +1,44 @@
+# Tumble dryer
+# Values read on the dryer while changing settings in the ConnectLife app.
+properties:
+  - property: ApplicationPermissions
+    # 2 with remote start off, 3 with it on (the only values seen in a month of history).
+    icon: mdi:remote
+    optional: false
+    sensor:
+      device_class: enum
+      options:
+        2: disabled
+        3: enabled
+      read_only: true
+  - property: Current_program_phase
+    # 6 shows for 11-15 minutes right after start, with machine_status running, before the phase
+    # changes to running (drying); taken to be preheat. The rest as in 030.yaml.
+    sensor:
+      device_class: enum
+      options:
+        0: idle
+        1: delay_start_waiting
+        2: running
+        3: running
+        4: anti_crease
+        5: finished
+        6: preheat
+      read_only: true
+  - property: DownLight_LightTime
+    icon: mdi:lightbulb-on-outline
+    entity_category: config
+    optional: false
+    select:
+      options:
+        1: 1_min
+        2: 2_min
+        3: 3_min
+  - property: ScreenSaverTime
+    icon: mdi:timer-sand
+    entity_category: config
+    select:
+      options:
+        2: 2_min
+        4: 4_min
+        6: 6_min
