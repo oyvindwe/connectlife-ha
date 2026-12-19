@@ -221,6 +221,7 @@ have a feature-specific mapping file.
 | DHSE80-BEW001              | Tumble dryer             | 030              | [1wk080027e0w](custom_components/connectlife/mappings/030-1wk080027e0w.yaml)                               |
 |                            | Tumble dryer             | 030              | [1wk100163v0w](custom_components/connectlife/mappings/030-1wk100163v0w.yaml)                               |
 |                            | Tumble dryer             | 030              | [1wk100248v0f](custom_components/connectlife/mappings/030-1wk100248v0f.yaml)                               |
+|                            | Tumble dryer             | 030              | [1wk100138v0w](custom_components/connectlife/mappings/030-1wk100138v0w.yaml)                               |
 | DPNA83W                    | Tumble dryer             | 032              | [000](custom_components/connectlife/mappings/032-000.yaml)                                                 |
 | Hisense RW3N122GSLF        | Wine cooler              | 034              | [1j0122z0035j](custom_components/connectlife/mappings/034-1j0122z0035j.yaml)                               |
 |                            | Induction hob            | 036              | [hob-midi-gmi24-better](custom_components/connectlife/mappings/036-hob-midi-gmi24-better.yaml)             |
