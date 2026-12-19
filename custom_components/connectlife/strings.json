@@ -2425,12 +2425,23 @@
           "level_5": "Level 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Drum light duration",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Drain",
         "state": {
           "pump": "Pump",
           "valve": "Valve"
         }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "Drum clean reminder (washes)"
       },
       "dry_level": {
         "name": "Drying level",
@@ -2606,6 +2617,14 @@
           "stop": "Stop"
         }
       },
+      "screensavertime": {
+        "name": "Screen saver timeout",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Selected program",
         "state": {
@@ -2618,6 +2637,8 @@
           "cool_air": "Cool air",
           "cotton": "Cotton",
           "cotton_dry": "Cotton dry",
+          "daily_wash": "Daily wash",
+          "dark_wash": "Dark wash",
           "delicates": "Delicates",
           "down": "Down",
           "drum_clean": "Drum clean",
@@ -2879,6 +2900,20 @@
           "800": "800 RPM",
           "none": "None",
           "off": "Off"
+        }
+      },
+      "stain_removal": {
+        "name": "Stain removal",
+        "state": {
+          "blood": "Blood",
+          "coffee": "Coffee",
+          "grass": "Grass",
+          "juice": "Juice",
+          "milk": "Milk",
+          "oil": "Oil",
+          "soil": "Soil",
+          "sweat": "Sweat",
+          "wine": "Wine"
         }
       },
       "steam_123": {
@@ -8924,6 +8959,9 @@
       },
       "dose_assist_status": {
         "name": "Dose assist"
+      },
+      "downlight": {
+        "name": "Drum light"
       },
       "drum_illumination": {
         "name": "Drum light"
