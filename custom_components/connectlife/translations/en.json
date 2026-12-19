@@ -2425,6 +2425,14 @@
           "level_5": "Level 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Drum light duration",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Drain",
         "state": {
@@ -2604,6 +2612,14 @@
           "pause": "Pause",
           "start": "Start",
           "stop": "Stop"
+        }
+      },
+      "screensavertime": {
+        "name": "Screen saver timeout",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
         }
       },
       "selected_program_id": {
