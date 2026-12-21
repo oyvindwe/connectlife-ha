@@ -1,0 +1,75 @@
+# Hisense RL5K370GSFC (026-1b0370z0044j, BC-370WP2BWF1/HC4(HAA)) (#979)
+# Single-door refrigerator with a chill drawer: no freezer, ice maker or variable temperature zone. Tested by the owner:
+# setpoint, Eco and Super Cool. The property list is empty for this feature code.
+# Daily energy is off: the energy curve was 0.00 for a whole week.
+statistics:
+  source: energy_consumption_curve
+  daily_energy_kwh: false
+properties:
+  # Range as reported by refrigerator_min_temperature / refrigerator_max_temperature.
+  - property: refrigerator_temperature
+    number:
+      min_value: 2
+      max_value: 8
+  # Eco and Super Cool work, although existing_save_mode and existing_sr_mode report 0.
+  - property: save_mode
+    entity_category: null
+  - property: sr_mode
+    entity_category: null
+  # One of the faults in the fridge's self-check.
+  - property: refr_room_over_temp_alarm
+    hide: false
+  # Chill drawer; reads 0, not verified.
+  - property: fruit_vegetables_temperature
+    hide: true
+  # The existing_* flags are 0 even for modes that work, so they don't tell which modes the fridge has.
+  - property: existing_fuzzy_mode
+    disable: true
+  - property: existing_holiday_mode
+    disable: true
+  - property: existing_lock_fresh_mode
+    disable: true
+  - property: existing_save_mode
+    disable: true
+  - property: existing_sf_mode
+    disable: true
+  - property: existing_sr_mode
+    disable: true
+  # No freezer.
+  - property: freeze_door_open_time
+    disable: true
+  - property: freeze_real_temperature
+    disable: true
+  - property: freeze_temperature
+    disable: true
+  - property: free_room_open
+    disable: true
+  - property: open_freeze_door_alarm
+    disable: true
+  - property: sf_mode
+    disable: true
+  # No ice maker.
+  - property: automatic_ice_making
+    disable: true
+  - property: ice_making_b_switch_status
+    disable: true
+  - property: ice_making_state
+    disable: true
+  - property: ice_making_stop_status
+    disable: true
+  # No variable temperature zone (readings -40).
+  - property: open_variation_door_alarm
+    disable: true
+  - property: vari_room_open
+    disable: true
+  - property: variation_door_open_time
+    disable: true
+  - property: variation_real_temperature
+    disable: true
+  - property: variation_sensor_real_temperature
+    disable: true
+  - property: variation_temperature
+    disable: true
+  # No humidity sensor (reads 0).
+  - property: environment_humidity
+    disable: true
