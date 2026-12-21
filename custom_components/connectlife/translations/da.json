@@ -2448,7 +2448,8 @@
         "state": {
           "high": "H\u00f8j",
           "low": "Lav",
-          "medium": "Mellem"
+          "medium": "Mellem",
+          "none": "Ingen"
         }
       },
       "dry_time": {
@@ -2640,6 +2641,7 @@
           "daily_wash": "Daglig vask",
           "dark_wash": "M\u00f8rk vask",
           "delicates": "Finvask",
+          "denim": "Denim",
           "down": "Dun",
           "drum_clean": "Tromlerens",
           "duvet": "Dyne",
@@ -2671,6 +2673,7 @@
           "time": "Tid",
           "time_dry": "Tidst\u00f8rring",
           "towels": "H\u00e5ndkl\u00e6der",
+          "turbo_speed": "Turbohastighed",
           "warm_dry": "Varm t\u00f8rring",
           "wash_and_dry_49": "Vask og t\u00f8r 49",
           "wash_and_dry_60": "Vask og t\u00f8r 60",

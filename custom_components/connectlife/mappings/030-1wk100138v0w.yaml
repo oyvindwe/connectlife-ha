@@ -34,6 +34,40 @@ properties:
         1: 1_min
         2: 2_min
         3: 3_min
+  - property: Dry_Level
+    # The property list defines 0 as none; observed on several fixed-time programs.
+    select:
+      options:
+        0: none
+        1: low
+        2: medium
+        3: high
+  - property: Selected_program_ID
+    # Programs 6, 14 and 20-23 were observed on this dryer; the others come from 030.yaml.
+    select:
+      options:
+        1: auto
+        2: allergy_care
+        3: refresh
+        4: sportswear
+        5: towels
+        6: duvet
+        7: time
+        8: cotton
+        9: baby_care
+        10: synthetic
+        11: wool
+        12: delicates
+        13: quick_30
+        14: rack_dry
+        17: shirts
+        18: bedding
+        19: down
+        20: denim
+        21: warm_dry
+        22: cool_air
+        23: turbo_speed
+        28: eco
   - property: ScreenSaverTime
     icon: mdi:timer-sand
     entity_category: config
