@@ -16,6 +16,7 @@ from custom_components.connectlife.climate import ConnectLifeClimate
 from custom_components.connectlife.device_mappings import Button, DeviceMapping, DeviceMappings
 from custom_components.connectlife.entity import ConnectLifeEntity, _contains_cjk
 from custom_components.connectlife.number import ConnectLifeLocalNumberEntity
+from custom_components.connectlife.select import ConnectLifeLocalSelect
 from custom_components.connectlife.switch import ConnectLifeSwitch
 
 
@@ -157,6 +158,56 @@ async def test_local_value_is_sent_with_button_only(build_mapping) -> None:
     await button.async_press()
 
     assert commands == [{"command": {"Actions": 1, "Delay_minutes": 60}, "properties": {}}]
+
+
+async def test_local_select_kept_in_ha_and_sent_with_start(build_mapping) -> None:
+    build_mapping(base={"properties": [
+        {"property": "Program_status", "local": True, "local_when": {"Status": [0, 4]}, "select": {
+            "options": {0: "eco", 6: "cotton"},
+            "command": {"name": "Program"},
+        }},
+    ]})
+    commands: list[dict] = []
+    status_list = {"Status": 4, "Program_status": 0}
+    coordinator = _coordinator(commands, status_list)
+    select = ConnectLifeLocalSelect.__new__(ConnectLifeLocalSelect)
+    select.device_id = "device"
+    select.status = "Program_status"
+    select.coordinator = coordinator
+    select.nickname = "test"
+    select.unknown_value = None
+    select.options_map = {0: "eco", 6: "cotton"}
+    select.reverse_options_map = {"eco": 0, "cotton": 6}
+    select._attr_options = ["eco", "cotton"]
+    select._attr_current_option = None
+    select._local_when = {"Status": [0, 4]}
+    select.async_write_ha_state = lambda: None
+
+    # Starts with the device's value.
+    select.update_state()
+    assert select.current_option == "eco"
+
+    # Selecting writes nothing; the device going back to its default program doesn't change it.
+    await select.async_select_option("cotton")
+    status_list["Program_status"] = 0
+    select.update_state()
+    assert commands == []
+    assert select.current_option == "cotton"
+    assert coordinator.local_values == {"device": {"Program_status": 6}}
+
+    button = ConnectLifeButton.__new__(ConnectLifeButton)
+    button.device_id = "device"
+    button._disable_beep = False
+    button.button = Button({"key": "start", "include": ["Program_status"], "write": {"Actions": 1}})
+    button.coordinator = coordinator
+    await button.async_press()
+    assert commands == [{"command": {"Actions": 1, "Program": 6}, "properties": {}}]
+
+    # Outside local_when, it follows the device.
+    status_list.update({"Status": 6, "Program_status": 0})
+    select.update_state()
+    assert select.current_option == "eco"
+    assert coordinator.local_values == {"device": {"Program_status": 0}}
 
 
 MUTEX_ERROR = "Unexpected response from HijuConn gateway: code=160001 description='Command status mutex'"

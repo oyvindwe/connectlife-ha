@@ -46,6 +46,7 @@ ICON = "icon"
 INCLUDE = "include"
 KEY = "key"
 LOCAL = "local"
+LOCAL_WHEN = "local_when"
 NAME = "name"
 OFF = "off"
 ON = "on"
@@ -101,9 +102,9 @@ def _val(d: dict, key: str, default: Any = None) -> Any:
     return default
 
 
-def _available_when(entry: dict) -> dict[str, list[int]]:
-    """Parse an ``available_when`` map, normalizing single values to one-item lists."""
-    conditions = _val(entry, AVAILABLE_WHEN, {})
+def _available_when(entry: dict, key: str = AVAILABLE_WHEN) -> dict[str, list[int]]:
+    """Parse an ``available_when`` (or ``local_when``) map, normalizing single values to one-item lists."""
+    conditions = _val(entry, key, {})
     return {
         name: list(allowed) if isinstance(allowed, list) else [allowed]
         for name, allowed in conditions.items()
@@ -442,6 +443,8 @@ class Property:
     combine: list[CombineSource] | None
     include: list[str]
     local: bool
+    local_when: dict[str, list[int]]
+    """For a local select: the device states in which the value is kept in HA. Otherwise it follows the device."""
     binary_sensor: BinarySensor
     climate: Climate
     humidifier: Humidifier
@@ -467,6 +470,7 @@ class Property:
         self.translation_key = _val(entry, TRANSLATION_KEY)
         self.include = _include(entry, self.name)
         self.local = bool(entry[LOCAL]) if LOCAL in entry else False
+        self.local_when = _available_when(entry, LOCAL_WHEN)
 
         # A property may carry one device-level platform (climate / humidifier /
         # water_heater) AND one per-property platform (binary_sensor / number /
@@ -493,8 +497,8 @@ class Property:
         elif not any(p in entry for p in PLATFORM_KEYS):
             self.sensor = Sensor(self.name, {})
 
-        if self.local and not hasattr(self, Platform.NUMBER):
-            _LOGGER.warning("Ignoring local on %s, only supported on number", self.name)
+        if self.local and not hasattr(self, Platform.NUMBER) and not hasattr(self, Platform.SELECT):
+            _LOGGER.warning("Ignoring local on %s, only supported on number and select", self.name)
             self.local = False
 
     @property

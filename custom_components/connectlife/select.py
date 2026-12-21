@@ -7,10 +7,11 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.restore_state import RestoreEntity
 
 from .const import DOMAIN
 from .coordinator import ConnectLifeCoordinator
-from .device_mappings import DeviceMappings, Property
+from .device_mappings import DeviceMappings, Property, available_when_met
 from .entity import ConnectLifeEntity
 from connectlife.appliance import ConnectLifeAppliance
 from .utils import climate_bound_properties, device_target_overrides, has_platform
@@ -35,7 +36,14 @@ async def async_setup_entry(
             )
             for s in appliance.status_list
             if has_platform(Platform.SELECT, mapping.properties[s])
+            and not mapping.properties[s].local
             and s not in climate_bound
+        )
+        # Local properties: created from the mapping, the value kept in HA.
+        async_add_entities(
+            ConnectLifeLocalSelect(coordinator, appliance, prop.name, prop)
+            for prop in mapping.properties.values()
+            if prop.local and has_platform(Platform.SELECT, prop)
         )
 
 
@@ -134,3 +142,57 @@ class ConnectLifeSelect(ConnectLifeEntity, SelectEntity):
             {self.command_name: self.reverse_options_map[option] - self.command_adjust},
             {self.status: self.reverse_options_map[option]},
         )
+
+
+class ConnectLifeLocalSelect(ConnectLifeSelect, RestoreEntity):
+    """Select kept in HA for a local property.
+
+    Selecting an option writes nothing to the device: the value is only sent along with commands that include it,
+    e.g. the program sent with the start command. With ``local_when``, the value follows the device outside those
+    device states, e.g. the program that is running.
+    """
+
+    def __init__(
+        self,
+        coordinator: ConnectLifeCoordinator,
+        appliance: ConnectLifeAppliance,
+        status: str,
+        prop: Property,
+    ):
+        """Initialize the entity."""
+        self._local_when = prop.local_when
+        super().__init__(coordinator, appliance, status, prop)
+
+    async def async_added_to_hass(self) -> None:
+        """Restore the last option, and make it available to commands."""
+        await super().async_added_to_hass()
+        if (
+            self._kept_local()
+            and (last := await self.async_get_last_state()) is not None
+            and last.state in self.reverse_options_map
+        ):
+            self._attr_current_option = last.state
+        self._store()
+
+    def _kept_local(self) -> bool:
+        status_list = self.coordinator.data[self.device_id].status_list
+        return not self._local_when or available_when_met(status_list, self._local_when)
+
+    @callback
+    def update_state(self):
+        """Follow the device, unless the value is kept in HA in the device's current state."""
+        if self._attr_current_option is None or not self._kept_local():
+            super().update_state()
+            self._store()
+
+    async def async_select_option(self, option: str) -> None:
+        """Keep the option, without writing it to the device."""
+        self._attr_current_option = option
+        self._store()
+        self.async_write_ha_state()
+
+    def _store(self) -> None:
+        if self._attr_current_option is not None and self._attr_current_option in self.reverse_options_map:
+            self.coordinator.local_values.setdefault(self.device_id, {})[self.status] = self.reverse_options_map[
+                self._attr_current_option
+            ]

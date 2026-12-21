@@ -705,6 +705,28 @@ there's no status value to send along. With `local: true`, the entity is created
 device doesn't report the property) and keeps its value in Home Assistant across restarts. Setting it sends nothing
 to the device; the value is sent when a command that includes it is sent. It starts at `min_value` (or 0).
 
+A select can be local too. It starts with the value the device reports, if any. With `local_when`, the value is
+only kept in Home Assistant while the device is in the listed states, and follows the device otherwise. For example,
+a washing machine that returns to its default program a few seconds after a program is selected remotely, and only
+takes the program together with the start command:
+
+```yaml
+buttons:
+- key: start
+  available_when:
+    Status: [0, 4]  # Standby, program select
+  include:
+    - Selected_program_id_status
+properties:
+- property: Selected_program_id_status
+  local: true
+  local_when:
+    Status: [0, 4]  # Chosen in HA before start; the running program otherwise
+  select:
+    options:
+      0: eco_40_60
+```
+
 For example, a washing machine that only takes a start delay together with the start command:
 
 ```yaml

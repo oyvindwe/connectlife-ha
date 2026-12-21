@@ -9,8 +9,22 @@
 #
 # The status keys are the same as on the WM 86 style machines, so the program phases and error
 # flags follow that mapping.
+buttons:
+# The machine doesn't keep a program selected remotely on its own: it goes back to the default program after a few
+# seconds. It starts the program when it's sent together with the start command (#977), with remote start armed on the
+# dial. Temperature and spin aren't sent yet: their values on these machines aren't known, so the program's defaults
+# are used.
+- key: start
+  available_when:
+    Status: [0, 4]  # Standby, program select
+  include:
+    - Selected_program_id_status
 properties:
 - property: Selected_program_id_status
+  # Chosen in Home Assistant in standby and program select, sent with Start; the running program otherwise.
+  local: true
+  local_when:
+    Status: [0, 4]
   select:
     # Keyed by program name id; the device's program table gives the program id of each.
     options_from_system_data:

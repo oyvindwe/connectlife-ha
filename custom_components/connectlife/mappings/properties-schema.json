@@ -184,8 +184,12 @@
         },
         "local": {
           "type": "boolean",
-          "description": "Keep the value in Home Assistant instead of reading it from the device. The entity is created from the mapping, setting it sends nothing, and its value is sent along with commands that include it. Only on number.",
+          "description": "Keep the value in Home Assistant instead of reading it from the device. The entity is created from the mapping, setting it sends nothing, and its value is sent along with commands that include it. On number and select.",
           "default": false
+        },
+        "local_when": {
+          "$ref": "#/$defs/AvailableWhen",
+          "description": "For a local select: map of property name to allowed value or list of allowed values. The value is kept in Home Assistant while every listed property has an allowed value, and follows the device otherwise, e.g. a program chosen before start that shows the running program while running."
         },
         "disable": {
           "type": "boolean",

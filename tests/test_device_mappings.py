@@ -586,8 +586,14 @@ def test_local_parsed_on_number():
     assert Property({"property": "p", "number": {}}).local is False
 
 
-def test_local_ignored_without_number(caplog):
-    assert Property({"property": "p", "local": True, "select": {"options": {}}}).local is False
+def test_local_parsed_on_select():
+    prop = Property({"property": "p", "local": True, "local_when": {"Status": 4}, "select": {"options": {}}})
+    assert prop.local is True
+    assert prop.local_when == {"Status": [4]}
+
+
+def test_local_ignored_on_other_platforms(caplog):
+    assert Property({"property": "p", "local": True, "switch": {}}).local is False
     assert "Ignoring local" in caplog.text
 
 
