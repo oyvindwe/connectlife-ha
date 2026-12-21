@@ -13,10 +13,12 @@ buttons:
 # The machine doesn't keep a program selected remotely on its own: it goes back to the default program after a few
 # seconds. It starts the program when it's sent together with the start command (#977), with remote start armed on the
 # dial. Temperature and spin aren't sent yet: their values on these machines aren't known, so the program's defaults
-# are used.
+# are used. Gated on the remote control flag, as on the Gorenje WM22 B2 Plus (#910); not yet confirmed that it follows
+# remote start on these machines.
 - key: start
   available_when:
     Status: [0, 4]  # Standby, program select
+    Remote_control_monitoring_set_commands_actions: 1
   include:
     - Selected_program_id_status
 properties:
