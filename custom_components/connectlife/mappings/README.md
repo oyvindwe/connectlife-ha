@@ -149,7 +149,8 @@ ConnectLife properties can be mapped to any of these entity types:
   device, which helps narrow down a mapping for a feature code:
   - `static_data`: the settings and values the device supports (e.g. `Rinse_aid_setting_tab: 0` means no
     `tab` option), and its firmware versions.
-  - `system_data`: for dishwashers, the programs with their position, duration and which options each allows.
+  - `system_data`: for dishwashers, the programs with their position, duration and which options each allows. For
+    ASKO washers, the program table with each program's name id.
   - `self_check`: the faults the device can report, with a description.
   - `property_list`: the properties of the feature code, with value lists and ranges (empty for many devices).
     Use it to choose the entity type and options: `propertyRW` `RW` means it can be written (`switch`, `select`,
@@ -162,9 +163,13 @@ ConnectLife properties can be mapped to any of these entity types:
     list is empty, say so in the pull request.
 
     To check a mapping against the list, run `uv run python -m scripts.check_property_list <diagnostics.json>`.
+  - `function_list` (per feature code) and `device_function_list` (per device): names for property values, mostly
+    programs (`functionValue` and `functionValueName`). `function_list` is in English, `device_function_list` in the
+    language of the ConnectLife account. They help to name options, but the values may be
+    name ids rather than the values the device reports (as for ASKO, where `system_data` links them).
 
   Without Home Assistant, get the same data with `python -m connectlife.dump --query static` (or `system`,
-  `self-check`, `property-list`); see the [connectlife](https://pypi.org/project/connectlife/) README.
+  `self-check`, `property-list`, `function-list`); see the [connectlife](https://pypi.org/project/connectlife/) README.
 - Generate a skeleton file using the [connectlife](https://pypi.org/project/connectlife/) package:
 
   ```bash
