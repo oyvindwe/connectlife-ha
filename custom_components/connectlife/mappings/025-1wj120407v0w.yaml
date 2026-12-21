@@ -30,7 +30,7 @@ properties:
         14: spin
         15: allergy_care
         16: baby_care
-        17: dark_wash
+        17: dark_clothes
         18: sportswear
         20: rinse_spin
         21: silk_delicate
@@ -49,7 +49,8 @@ properties:
         2: prewash
         3: wash
         4: rinsing
-        5: preheat_finished
+        5: softening
+        6: anti_crease
         7: spinning
         10: finished
         11: delay_start_waiting
@@ -58,6 +59,7 @@ properties:
     optional: false
     entity_category: config
     select:
+      # Values 4-9 are not in the property list, but were observed in the ConnectLife app.
       options:
         0: "off"
         1: wine
