@@ -49,7 +49,10 @@ LOCAL = "local"
 NAME = "name"
 OFF = "off"
 ON = "on"
+ID = "id"
+NAME_ID = "name_id"
 OPTIONS = "options"
+OPTIONS_FROM_SYSTEM_DATA = "options_from_system_data"
 PRESET = "preset"
 PRESETS = "presets"
 FAN_MODES = "fan_modes"
@@ -261,6 +264,8 @@ class Number:
 
 class Select:
     options: dict
+    options_from_system_data: tuple[str, str] | None
+    """(id field, name id field) in the device's program table when ``options`` are keyed by name id, else None."""
     unknown_value: int | None
     command_name: str | None
     command_adjust: int = 0
@@ -275,6 +280,9 @@ class Select:
             self.options = {}
         else:
             self.options = options
+        self.options_from_system_data = None
+        if (from_system_data := _val(select, OPTIONS_FROM_SYSTEM_DATA)) is not None:
+            self.options_from_system_data = (from_system_data[ID], from_system_data[NAME_ID])
         self.unknown_value = _val(select, UNKNOWN_VALUE)
         command = _val(select, COMMAND, {})
         self.command_name = _val(command, NAME)
@@ -599,6 +607,14 @@ class DeviceMapping:
     # Generic English device type name (e.g. "Washing machine") from the mapping
     # files' top-level `device_type_name`, used as a readable model fallback.
     device_type_name: str | None = None
+
+    @property
+    def uses_system_data(self) -> bool:
+        """Whether a select takes its options from the device's program table (system data)."""
+        return any(
+            hasattr(prop, "select") and prop.select.options_from_system_data is not None
+            for prop in self.properties.values()
+        )
 
     def included_values(
             self,

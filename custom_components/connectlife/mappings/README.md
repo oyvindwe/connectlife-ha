@@ -528,8 +528,31 @@ Number entities can be set by the user.
 | `options`       | dictionary of integer to string | Required.                                                                                                         |
 | `unknown_value` | integer                         | The value used by the API to signal unknown value. The entity will be reported as unknown without a warning.      |
 | `command`       | [Command](#command)             | Send writes to a different property than the status property, and/or offset the value. See [Command](#command).   |
+| `options_from_system_data` | dictionary           | Key the `options` by program name id instead of by value. See [Options from system data](#options-from-system-data). |
 
 Remember to add [translation strings](#translation-strings) for the options.
+
+### Options from system data
+
+Some devices with the same feature code have different program tables: the same program can have a different value
+on another model. The device's own program table (`system_data` in the diagnostics) lists each program with its
+value and a name id, which stays the same across models. With `options_from_system_data`, the `options` are keyed by
+name id, and the integration looks up each program's value in the device's table:
+
+```yaml
+- property: Selected_program_id_status
+  select:
+    options_from_system_data:
+      id: Program_id_status          # field with the value the property reports
+      name_id: Program_name_id_staus # field with the program's name id
+    options:                         # name id: option
+      0: eco_40_60
+      2: cotton
+```
+
+The table is fetched when the integration is set up, and stored, so it's still used when the cloud is unreachable at
+a later setup. Only programs in the device's table get an option. Without a table, the select shows the values the
+device reports.
 
 ## Type `Sensor`
 

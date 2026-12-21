@@ -438,6 +438,22 @@
           },
           "description": "Map of integer to string."
         },
+        "options_from_system_data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "name_id"],
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Field in the device's program table with the value the property reports."
+            },
+            "name_id": {
+              "type": "string",
+              "description": "Field in the device's program table with the program's name id."
+            }
+          },
+          "description": "Key the options by name id instead of by value, and translate them with the device's own program table (system data)."
+        },
         "unknown_value": {
           "$ref": "#/$defs/UnknownValue"
         },

@@ -1,40 +1,43 @@
 # ASKO washing machine, feature code washing-machine-wm86-classic
-# ("Asko WM 86 classic - global markets"). Reported on ASKO W30964RW (#898) and W3096CW.UK (#977).
+# ("Asko WM 86 classic - global markets"). Reported on ASKO W30964RW (#898), W3096CW.UK (#977) and #978.
 #
-# Program ids from the machine's own program table in system_data (#977): ids 0-20 are on the
-# selector (Program_id_status = Program_selector_position), 21-26 are hidden entries. The names
-# follow the program name ids, which match the WM 86 style machines (027-washing-machine-wm86-style)
-# for 0-15 (13 is down, not down_feathers as on the style machines, to avoid more use of that name);
-# 16-20 match the dial readings in #898. #898 read Delicates as 25, but the table has it
-# as 4 (25 is a hidden entry). Default durations from system_data are noted per program.
+# Machines with this feature code have different program tables: 21 programs on the dial on #977's machine, 20 on
+# #978's (no quick intensive), so from impregnation on the ids differ by one. The program names are keyed by the
+# program name id from the machine's own program table (system_data), as on the WM 86 style machines
+# (027-washing-machine-wm86-style), whose name ids are the same. 16 is down, not down_feathers as on the style
+# machines, to avoid more use of that name. Default durations from system_data are noted per program.
 #
 # The status keys are the same as on the WM 86 style machines, so the program phases and error
 # flags follow that mapping.
 properties:
 - property: Selected_program_id_status
   select:
+    # Keyed by program name id; the device's program table gives the program id of each.
+    options_from_system_data:
+      id: Program_id_status
+      name_id: Program_name_id_staus
     options:
       0: eco_40_60            # 211 min
-      1: white_cotton         # 135 min
-      2: color                # 116 min
-      3: mix_synthetic        # 153 min
-      4: delicates            # 57 min
-      5: wool_manual          # 63 min
-      6: cotton               # 276 min
-      7: sportswear           # 80 min
-      8: outerwear            # 70 min
-      9: time_program         # 45 min
-      10: jeans               # 67 min
-      11: shirts              # 57 min
-      12: bedding             # 171 min
-      13: down                # 82 min
-      14: steam_refresh       # 20 min, no spin
-      15: quick_intensive     # 45 min
-      16: impregnation        # 24 min
-      17: rinsing_softening   # 36 min
-      18: spinning            # 17 min
-      19: draining            # 1 min, no spin
-      20: drum_clean          # 126 min, no spin
+      2: cotton
+      4: white_cotton
+      5: color
+      6: mix_synthetic
+      7: wool_manual          # 63 min
+      8: delicates            # 57-62 min
+      9: sportswear           # 80 min
+      10: outerwear           # 70 min
+      11: time_program        # 45 min
+      13: jeans
+      14: shirts              # 57-59 min
+      15: bedding
+      16: down                # 82 min
+      17: steam_refresh       # 20 min, no spin
+      18: quick_intensive     # 45 min
+      20: impregnation        # 24 min
+      23: rinsing_softening   # 36 min
+      24: spinning            # 17 min
+      25: draining            # 1 min
+      26: drum_clean          # 126 min
 - property: Current_washing_program_phase_status
   icon: 'mdi:progress-clock'
   sensor:

@@ -111,6 +111,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     terms_accepted(hass, entry)
     coordinator = ConnectLifeCoordinator(hass, api)
     await coordinator.async_config_entry_first_refresh()
+    await coordinator.async_load_system_data()
     hass.data[DOMAIN][entry.entry_id] = coordinator
 
     # Only create the statistics coordinator if some device opts into a statistics
