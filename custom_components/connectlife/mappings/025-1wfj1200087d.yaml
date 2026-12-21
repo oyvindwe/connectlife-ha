@@ -81,3 +81,11 @@ properties:
 - property: washing_machine_type_kg
   # Always 0 on this machine.
   hide: true
+- property: DryFilterRemindFlag
+  # 1 when the machine asks to clean the lint filter (#974).
+  entity_category: diagnostic
+  binary_sensor:
+    device_class: problem
+    options:
+      0: false
+      1: true

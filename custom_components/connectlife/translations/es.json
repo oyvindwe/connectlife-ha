@@ -659,6 +659,9 @@
       "doorstatus": {
         "name": "Puerta"
       },
+      "dryfilterremindflag": {
+        "name": "Limpiar el filtro de pelusas"
+      },
       "eco_mode": {
         "name": "Modo ECO"
       },
@@ -4467,7 +4470,6 @@
       "error_code": {
         "name": "C\u00f3digo error",
         "state": {
-          "clean_lint_filter": "Limpiar el filtro de pelusas",
           "error_f01": "F01 - Fallo de entrada de agua",
           "error_f03": "F03 - Fallo de desag\u00fce de agua",
           "error_f04": "F04 - Fallo del m\u00f3dulo electr\u00f3nico",
@@ -4482,6 +4484,7 @@
           "error_f18": "F18 - Secado anormal",
           "error_f23": "F23 - Fallo del m\u00f3dulo electr\u00f3nico",
           "error_f24": "F24 - Desbordamiento del nivel de agua",
+          "error_f29": "F29 - Alarma del filtro de pelusas",
           "none": "Ninguno",
           "unbalance_alarm": "Alarma de desequilibrio"
         }
