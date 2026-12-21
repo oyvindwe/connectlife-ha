@@ -659,6 +659,9 @@
       "doorstatus": {
         "name": "Deur"
       },
+      "dryfilterremindflag": {
+        "name": "Pluizenfilter reinigen"
+      },
       "eco_mode": {
         "name": "ECO-modus"
       },
@@ -4467,7 +4470,6 @@
       "error_code": {
         "name": "Foutmelding",
         "state": {
-          "clean_lint_filter": "Pluizenfilter reinigen",
           "error_f01": "F01 - Watertoevoer fout",
           "error_f03": "F03 - Waterafvoer fout",
           "error_f04": "F04 - Fout elektrische module",
@@ -4482,6 +4484,7 @@
           "error_f18": "F18 - Abnormaal drogen",
           "error_f23": "F23 - Fout elektrische module",
           "error_f24": "F24 - Wateroverlooppeil bereikt",
+          "error_f29": "F29 - Pluizenfilteralarm",
           "none": "Geen",
           "unbalance_alarm": "Onbalansalarm"
         }

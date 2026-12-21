@@ -659,6 +659,9 @@
       "doorstatus": {
         "name": "\u00c9tat hublot"
       },
+      "dryfilterremindflag": {
+        "name": "Nettoyer le filtre \u00e0 peluches"
+      },
       "eco_mode": {
         "name": "Mode ECO"
       },
@@ -4467,7 +4470,6 @@
       "error_code": {
         "name": "Code erreur",
         "state": {
-          "clean_lint_filter": "Nettoyer le filtre \u00e0 peluches",
           "error_f01": "F01 - D\u00e9faut d'arriv\u00e9e d'eau",
           "error_f03": "F03 - D\u00e9faut de vidange d'eau",
           "error_f04": "F04 - D\u00e9faut du module \u00e9lectronique",
@@ -4482,6 +4484,7 @@
           "error_f18": "F18 - S\u00e9chage anormal",
           "error_f23": "F23 - D\u00e9faut du module \u00e9lectronique",
           "error_f24": "F24 - D\u00e9bordement du niveau d'eau",
+          "error_f29": "F29 - Alarme du filtre \u00e0 peluches",
           "none": "Aucun",
           "unbalance_alarm": "Alarme d\u00e9s\u00e9quilibre"
         }

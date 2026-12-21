@@ -95,6 +95,9 @@
       "detergent_state": {
         "name": "Stan \u015brodka pior\u0105cego"
       },
+      "dryfilterremindflag": {
+        "name": "Wyczy\u015b\u0107 filtr k\u0142aczk\u00f3w"
+      },
       "softener_state": {
         "name": "Stan p\u0142ynu do p\u0142ukania"
       },
@@ -288,7 +291,6 @@
       "error_code": {
         "name": "Kod b\u0142\u0119du",
         "state": {
-          "clean_lint_filter": "Wyczy\u015b\u0107 filtr k\u0142aczk\u00f3w",
           "error_f01": "F01 \u2013 b\u0142\u0105d dop\u0142ywu wody",
           "error_f03": "F03 \u2013 b\u0142\u0105d odp\u0142ywu wody",
           "error_f04": "F04 \u2013 b\u0142\u0105d modu\u0142u elektronicznego",
@@ -303,6 +305,7 @@
           "error_f18": "F18 \u2013 b\u0142\u0105d suszenia",
           "error_f23": "F23 \u2013 b\u0142\u0105d modu\u0142u elektronicznego",
           "error_f24": "F24 \u2013 zbyt wysoki poziom wody",
+          "error_f29": "F29 \u2013 alarm filtra k\u0142aczk\u00f3w",
           "none": "Brak b\u0142\u0119du",
           "unbalance_alarm": "Alarm niewywa\u017cenia wsadu"
         }

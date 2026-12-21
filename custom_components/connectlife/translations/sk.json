@@ -659,6 +659,9 @@
       "doorstatus": {
         "name": "Dvierka"
       },
+      "dryfilterremindflag": {
+        "name": "Vy\u010distite filter na vl\u00e1kna"
+      },
       "eco_mode": {
         "name": "EKO re\u017eim"
       },
@@ -4467,7 +4470,6 @@
       "error_code": {
         "name": "K\u00f3d chyby",
         "state": {
-          "clean_lint_filter": "Vy\u010distite filter na vl\u00e1kna",
           "error_f01": "F01 \u2013 Porucha pr\u00edvodu vody",
           "error_f03": "F03 \u2013 Porucha vyp\u00fa\u0161\u0165ania vody",
           "error_f04": "F04 \u2013 Porucha elektronick\u00e9ho modulu",
@@ -4482,6 +4484,7 @@
           "error_f18": "F18 \u2013 Abnorm\u00e1lne su\u0161enie",
           "error_f23": "F23 \u2013 Porucha elektronick\u00e9ho modulu",
           "error_f24": "F24 \u2013 Prete\u010denie hladiny vody",
+          "error_f29": "F29 \u2013 Alarm filtra na vl\u00e1kna",
           "none": "\u017diadny",
           "unbalance_alarm": "Alarm nevyv\u00e1\u017eenia"
         }

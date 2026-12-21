@@ -659,6 +659,9 @@
       "doorstatus": {
         "name": "T\u00fcr"
       },
+      "dryfilterremindflag": {
+        "name": "Flusensieb reinigen"
+      },
       "eco_mode": {
         "name": "ECO-Modus"
       },
@@ -4503,7 +4506,6 @@
       "error_code": {
         "name": "Fehlercode",
         "state": {
-          "clean_lint_filter": "Flusensieb reinigen",
           "detergent_drawer_open": "Waschmittelschublade offen",
           "error_f01": "F01 - Fehler Wasserzulauf",
           "error_f03": "F03 - Fehler Abpumpen",
@@ -4526,6 +4528,7 @@
           "error_f22": "F22 - Fehler Kommunikation zwischen Modulen",
           "error_f23": "F23 - Fehler Elektronikmodul",
           "error_f24": "F24 - Wasserstand-\u00dcberlauf",
+          "error_f29": "F29 - Flusensieb-Alarm",
           "fan_fault_180": "L\u00fcfterfehler (180)",
           "fan_fault_181": "L\u00fcfterfehler (181)",
           "fan_fault_182": "L\u00fcfterfehler (182)",

@@ -659,6 +659,9 @@
       "doorstatus": {
         "name": "Door"
       },
+      "dryfilterremindflag": {
+        "name": "Clean lint filter"
+      },
       "eco_mode": {
         "name": "ECO mode"
       },
@@ -4503,7 +4506,6 @@
       "error_code": {
         "name": "Error code",
         "state": {
-          "clean_lint_filter": "Clean lint filter",
           "detergent_drawer_open": "Detergent drawer open",
           "error_f01": "F01 - Water inflow fault",
           "error_f03": "F03 - Water drain fault",
@@ -4526,6 +4528,7 @@
           "error_f22": "F22 - Module communication fault",
           "error_f23": "F23 - Electronic module fault",
           "error_f24": "F24 - Water level overflow",
+          "error_f29": "F29 - Lint filter alarm",
           "fan_fault_180": "Fan fault (180)",
           "fan_fault_181": "Fan fault (181)",
           "fan_fault_182": "Fan fault (182)",
