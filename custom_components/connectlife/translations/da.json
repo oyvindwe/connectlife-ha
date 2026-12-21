@@ -659,6 +659,9 @@
       "doorstatus": {
         "name": "D\u00f8r"
       },
+      "dryfilterremindflag": {
+        "name": "Rens fnugfilter"
+      },
       "eco_mode": {
         "name": "ECO-tilstand"
       },
@@ -4503,7 +4506,6 @@
       "error_code": {
         "name": "Fejlkode",
         "state": {
-          "clean_lint_filter": "Reng\u00f8r fnugfilter",
           "detergent_drawer_open": "Vaskemiddelskuffe \u00e5ben",
           "error_f01": "F01 \u2013 fejl ved vandindl\u00f8b",
           "error_f03": "F03 \u2013 fejl ved udpumpning",
@@ -4526,6 +4528,7 @@
           "error_f22": "F22 \u2013 kommunikationsfejl i modul",
           "error_f23": "F23 \u2013 fejl i elektronikmodul",
           "error_f24": "F24 \u2013 overl\u00f8b af vandniveau",
+          "error_f29": "F29 - Fnugfilteralarm",
           "fan_fault_180": "Bl\u00e6serfejl (180)",
           "fan_fault_181": "Bl\u00e6serfejl (181)",
           "fan_fault_182": "Bl\u00e6serfejl (182)",
