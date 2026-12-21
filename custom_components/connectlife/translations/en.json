@@ -2445,7 +2445,8 @@
         "state": {
           "high": "High",
           "low": "Low",
-          "medium": "Medium"
+          "medium": "Medium",
+          "none": "None"
         }
       },
       "dry_time": {
@@ -2635,6 +2636,7 @@
           "cotton": "Cotton",
           "cotton_dry": "Cotton dry",
           "delicates": "Delicates",
+          "denim": "Denim",
           "down": "Down",
           "drum_clean": "Drum clean",
           "duvet": "Duvet",
@@ -2666,6 +2668,7 @@
           "time": "Time",
           "time_dry": "Time dry",
           "towels": "Towels",
+          "turbo_speed": "Turbo speed",
           "warm_dry": "Warm dry",
           "wash_and_dry_49": "Wash and dry 49",
           "wash_and_dry_60": "Wash and dry 60",
