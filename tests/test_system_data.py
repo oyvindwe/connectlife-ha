@@ -92,6 +92,13 @@ async def test_load_system_data_uses_stored_table_when_the_cloud_fails(hass: Hom
     assert coordinator.system_data == {"with": TABLE}
 
 
+async def test_load_system_data_connection_error_does_not_fail_setup(hass: HomeAssistant) -> None:
+    coordinator = _coordinator(hass, AsyncMock(side_effect=TimeoutError()))
+    with patch("custom_components.connectlife.coordinator.DeviceMappings.get_mapping", side_effect=_mapping):
+        await coordinator.async_load_system_data()
+    assert coordinator.system_data == {}
+
+
 async def test_load_system_data_without_table(hass: HomeAssistant) -> None:
     coordinator = _coordinator(hass, AsyncMock(return_value={"data": {"not": "a list"}}))
     with patch("custom_components.connectlife.coordinator.DeviceMappings.get_mapping", side_effect=_mapping):

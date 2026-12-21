@@ -1,3 +1,4 @@
+import aiohttp
 import async_timeout
 import logging
 from collections.abc import Iterable, Mapping
@@ -122,7 +123,7 @@ class ConnectLifeCoordinator(DataUpdateCoordinator[dict[str, ConnectLifeApplianc
                 self.system_data[appliance.device_id] = table
                 changed = True
                 continue
-            except LifeConnectError as ex:
+            except (LifeConnectError, aiohttp.ClientError, TimeoutError) as ex:
                 _LOGGER.warning("Could not get the program table of %s: %s", appliance.device_nickname, ex)
             if stored is None:
                 stored = await store.async_load() or {}
