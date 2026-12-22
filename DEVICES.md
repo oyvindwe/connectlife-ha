@@ -219,11 +219,11 @@ have a feature-specific mapping file.
 | DHSE10                     | Tumble dryer             | 030              | [1wk100130v0f](custom_components/connectlife/mappings/030-1wk100130v0f.yaml)                               |
 | DHSE10-BVW113              | Tumble dryer             | 030              | [1wk100261v0w](custom_components/connectlife/mappings/030-1wk100261v0w.yaml)                               |
 | DH5S102BB                  | Tumble dryer             | 030              | [1wk100266v0f](custom_components/connectlife/mappings/030-1wk100266v0f.yaml)                               |
+| DH7S107BW                  | Tumble dryer             | 030              | [1wk100138v0w](custom_components/connectlife/mappings/030-1wk100138v0w.yaml)                               |
 | DH7S107BW                  | Tumble dryer             | 030              | [1wk100336v0w](custom_components/connectlife/mappings/030-1wk100336v0w.yaml)                               |
 | DHSE80-BEW001              | Tumble dryer             | 030              | [1wk080027e0w](custom_components/connectlife/mappings/030-1wk080027e0w.yaml)                               |
 |                            | Tumble dryer             | 030              | [1wk100163v0w](custom_components/connectlife/mappings/030-1wk100163v0w.yaml)                               |
 |                            | Tumble dryer             | 030              | [1wk100248v0f](custom_components/connectlife/mappings/030-1wk100248v0f.yaml)                               |
-|                            | Tumble dryer             | 030              | [1wk100138v0w](custom_components/connectlife/mappings/030-1wk100138v0w.yaml)                               |
 | DPNA83W                    | Tumble dryer             | 032              | [000](custom_components/connectlife/mappings/032-000.yaml)                                                 |
 | DPNE83GNLWIFI/PL           | Tumble dryer             | 032              | [tumble-dryer-td22-b2plus](custom_components/connectlife/mappings/032-tumble-dryer-td22-b2plus.yaml)       |
 | Hisense RW3N122GSLF        | Wine cooler              | 034              | [1j0122z0035j](custom_components/connectlife/mappings/034-1j0122z0035j.yaml)                               |

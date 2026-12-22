@@ -1,4 +1,4 @@
-# Tumble dryer
+# Hisense DH7S107BW (another feature code than 030-1wk100336v0w, also a DH7S107BW)
 # Values read on the dryer while changing settings in the ConnectLife app.
 properties:
   - property: ApplicationPermissions
