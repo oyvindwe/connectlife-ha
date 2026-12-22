@@ -2425,12 +2425,23 @@
           "level_5": "Niveau 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Dur\u00e9e de l'\u00e9clairage du tambour",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Vidange",
         "state": {
           "pump": "Pompe",
           "valve": "Vanne"
         }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "Rappel de nettoyage du tambour (lavages)"
       },
       "dry_level": {
         "name": "Niveau de s\u00e9chage",
@@ -2606,6 +2617,14 @@
           "stop": "Arr\u00eater"
         }
       },
+      "screensavertime": {
+        "name": "D\u00e9lai de l'\u00e9conomiseur d'\u00e9cran",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Programme",
         "state": {
@@ -2618,6 +2637,8 @@
           "cool_air": "Air froid",
           "cotton": "Coton",
           "cotton_dry": "S\u00e9chage coton",
+          "daily_wash": "Lavage quotidien",
+          "dark_clothes": "V\u00eatements fonc\u00e9s",
           "delicates": "D\u00e9licats",
           "down": "Duvet",
           "drum_clean": "Nettoyage du tambour",
@@ -2879,6 +2900,20 @@
           "800": "800 tr/min",
           "none": "Aucun",
           "off": "Arr\u00eat"
+        }
+      },
+      "stain_removal": {
+        "name": "D\u00e9tachage",
+        "state": {
+          "blood": "Sang",
+          "coffee": "Caf\u00e9",
+          "grass": "Herbe",
+          "juice": "Jus",
+          "milk": "Lait",
+          "oil": "Huile",
+          "soil": "Terre",
+          "sweat": "Transpiration",
+          "wine": "Vin"
         }
       },
       "steam_123": {
@@ -8884,6 +8919,9 @@
       },
       "dose_assist_status": {
         "name": "Aide au dosage"
+      },
+      "downlight": {
+        "name": "\u00c9clairage du tambour"
       },
       "drum_illumination": {
         "name": "\u00c9clairage du tambour"

@@ -2425,12 +2425,23 @@
           "level_5": "\u00darove\u0148 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Doba osv\u011btlen\u00ed bubnu",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Vypou\u0161t\u011bn\u00ed",
         "state": {
           "pump": "\u010cerpadlo",
           "valve": "Ventil"
         }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "P\u0159ipom\u00ednka \u010di\u0161t\u011bn\u00ed bubnu (pran\u00ed)"
       },
       "dry_level": {
         "name": "\u00darove\u0148 su\u0161en\u00ed",
@@ -2606,6 +2617,14 @@
           "stop": "Zastavit"
         }
       },
+      "screensavertime": {
+        "name": "Doba spo\u0159i\u010de obrazovky",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Vybran\u00fd program",
         "state": {
@@ -2618,6 +2637,8 @@
           "cool_air": "Studen\u00fd vzduch",
           "cotton": "Bavlna",
           "cotton_dry": "Su\u0161en\u00ed bavlny",
+          "daily_wash": "Ka\u017edodenn\u00ed pran\u00ed",
+          "dark_clothes": "Tmav\u00e9 pr\u00e1dlo",
           "delicates": "Jemn\u00e9",
           "down": "Pe\u0159\u00ed",
           "drum_clean": "\u010ci\u0161t\u011bn\u00ed bubnu",
@@ -2879,6 +2900,20 @@
           "800": "800 ot./min",
           "none": "\u017d\u00e1dn\u00fd",
           "off": "Vypnuto"
+        }
+      },
+      "stain_removal": {
+        "name": "Odstra\u0148ov\u00e1n\u00ed skvrn",
+        "state": {
+          "blood": "Krev",
+          "coffee": "K\u00e1va",
+          "grass": "Tr\u00e1va",
+          "juice": "D\u017eus",
+          "milk": "Ml\u00e9ko",
+          "oil": "Olej",
+          "soil": "Hl\u00edna",
+          "sweat": "Pot",
+          "wine": "V\u00edno"
         }
       },
       "steam_123": {
@@ -8884,6 +8919,9 @@
       },
       "dose_assist_status": {
         "name": "Dose Assist"
+      },
+      "downlight": {
+        "name": "Osv\u011btlen\u00ed bubnu"
       },
       "drum_illumination": {
         "name": "Osv\u011btlen\u00ed bubnu"

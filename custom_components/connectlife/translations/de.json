@@ -2428,12 +2428,23 @@
           "level_5": "Stufe 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Dauer der Trommelbeleuchtung",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Abpumpen",
         "state": {
           "pump": "Pumpe",
           "valve": "Ventil"
         }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "Erinnerung Trommelreinigung (W\u00e4schen)"
       },
       "dry_level": {
         "name": "Trocknungsstufe",
@@ -2609,6 +2620,14 @@
           "stop": "Stopp"
         }
       },
+      "screensavertime": {
+        "name": "Bildschirmschoner-Zeit",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Programm",
         "state": {
@@ -2621,6 +2640,8 @@
           "cool_air": "Kaltluft",
           "cotton": "Baumwolle",
           "cotton_dry": "Baumwolle trocken",
+          "daily_wash": "T\u00e4gliche W\u00e4sche",
+          "dark_clothes": "Dunkle W\u00e4sche",
           "delicates": "Feinw\u00e4sche",
           "down": "Daunen",
           "drum_clean": "Trommelreinigung",
@@ -2882,6 +2903,20 @@
           "800": "800 U/min",
           "none": "Keine",
           "off": "Aus"
+        }
+      },
+      "stain_removal": {
+        "name": "Fleckenentfernung",
+        "state": {
+          "blood": "Blut",
+          "coffee": "Kaffee",
+          "grass": "Gras",
+          "juice": "Saft",
+          "milk": "Milch",
+          "oil": "\u00d6l",
+          "soil": "Erde",
+          "sweat": "Schwei\u00df",
+          "wine": "Wein"
         }
       },
       "steam_123": {
@@ -8934,6 +8969,9 @@
       },
       "dose_assist_status": {
         "name": "Dosierhilfe"
+      },
+      "downlight": {
+        "name": "Trommelbeleuchtung"
       },
       "drum_illumination": {
         "name": "Trommellicht"

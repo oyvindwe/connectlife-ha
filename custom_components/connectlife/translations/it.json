@@ -2425,12 +2425,23 @@
           "level_5": "Livello 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Durata luce del cestello",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Scarico",
         "state": {
           "pump": "Pompa",
           "valve": "Valvola"
         }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "Promemoria pulizia cestello (lavaggi)"
       },
       "dry_level": {
         "name": "Livello di asciugatura",
@@ -2606,6 +2617,14 @@
           "stop": "Arresta"
         }
       },
+      "screensavertime": {
+        "name": "Tempo salvaschermo",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Seleziona programma",
         "state": {
@@ -2618,6 +2637,8 @@
           "cool_air": "Aria fredda",
           "cotton": "Cotone",
           "cotton_dry": "Cotone asciutto",
+          "daily_wash": "Lavaggio quotidiano",
+          "dark_clothes": "Capi scuri",
           "delicates": "Delicati",
           "down": "Piumini",
           "drum_clean": "Pulizia cestello",
@@ -2879,6 +2900,20 @@
           "800": "800 giri/min",
           "none": "Nessuno",
           "off": "Off"
+        }
+      },
+      "stain_removal": {
+        "name": "Rimozione macchie",
+        "state": {
+          "blood": "Sangue",
+          "coffee": "Caff\u00e8",
+          "grass": "Erba",
+          "juice": "Succo",
+          "milk": "Latte",
+          "oil": "Olio",
+          "soil": "Terra",
+          "sweat": "Sudore",
+          "wine": "Vino"
         }
       },
       "steam_123": {
@@ -8884,6 +8919,9 @@
       },
       "dose_assist_status": {
         "name": "Assistenza dosaggio"
+      },
+      "downlight": {
+        "name": "Luce del cestello"
       },
       "drum_illumination": {
         "name": "Luce cestello"

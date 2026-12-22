@@ -2428,12 +2428,23 @@
           "level_5": "Nivo 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Trajanje osvetljenja bubnja",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Pra\u017enjenje",
         "state": {
           "pump": "Pumpa",
           "valve": "Ventil"
         }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "Podsetnik za \u010di\u0161\u0107enje bubnja (pranja)"
       },
       "dry_level": {
         "name": "Nivo su\u0161enja",
@@ -2609,6 +2620,14 @@
           "stop": "Stop"
         }
       },
+      "screensavertime": {
+        "name": "Vreme \u010duvara ekrana",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Izabrani program",
         "state": {
@@ -2621,6 +2640,8 @@
           "cool_air": "Hladan vazduh",
           "cotton": "Pamuk",
           "cotton_dry": "Pamuk \u2013 su\u0161enje",
+          "daily_wash": "Dnevno pranje",
+          "dark_clothes": "Tamna ode\u0107a",
           "delicates": "Delikatno",
           "down": "Perje",
           "drum_clean": "\u010ci\u0161\u0107enje bubnja",
@@ -2882,6 +2903,20 @@
           "800": "800 RPM",
           "none": "Ni\u0161ta",
           "off": "Isklju\u010deno"
+        }
+      },
+      "stain_removal": {
+        "name": "Uklanjanje mrlja",
+        "state": {
+          "blood": "Krv",
+          "coffee": "Kafa",
+          "grass": "Trava",
+          "juice": "Sok",
+          "milk": "Mleko",
+          "oil": "Ulje",
+          "soil": "Zemlja",
+          "sweat": "Znoj",
+          "wine": "Vino"
         }
       },
       "steam_123": {
@@ -8887,6 +8922,9 @@
       },
       "dose_assist_status": {
         "name": "Pomo\u0107 pri doziranju"
+      },
+      "downlight": {
+        "name": "Osvetljenje bubnja"
       },
       "drum_illumination": {
         "name": "Osvetljenje bubnja"

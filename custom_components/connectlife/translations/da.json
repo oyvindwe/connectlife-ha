@@ -2428,12 +2428,23 @@
           "level_5": "Niveau 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Varighed af tromlelys",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Udpumpning",
         "state": {
           "pump": "Pumpe",
           "valve": "Ventil"
         }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "P\u00e5mindelse om tromlerens (vaske)"
       },
       "dry_level": {
         "name": "T\u00f8rregrad",
@@ -2609,6 +2620,14 @@
           "stop": "Stop"
         }
       },
+      "screensavertime": {
+        "name": "Pausesk\u00e6rmtid",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Valgt program",
         "state": {
@@ -2621,6 +2640,8 @@
           "cool_air": "Kold luft",
           "cotton": "Bomuld",
           "cotton_dry": "Bomuld t\u00f8r",
+          "daily_wash": "Daglig vask",
+          "dark_clothes": "M\u00f8rkt t\u00f8j",
           "delicates": "Finvask",
           "down": "Dun",
           "drum_clean": "Tromlerens",
@@ -2882,6 +2903,20 @@
           "800": "800 omdr./min",
           "none": "Ingen",
           "off": "Fra"
+        }
+      },
+      "stain_removal": {
+        "name": "Pletfjerning",
+        "state": {
+          "blood": "Blod",
+          "coffee": "Kaffe",
+          "grass": "Gr\u00e6s",
+          "juice": "Juice",
+          "milk": "M\u00e6lk",
+          "oil": "Olie",
+          "soil": "Jord",
+          "sweat": "Sved",
+          "wine": "Vin"
         }
       },
       "steam_123": {
@@ -8934,6 +8969,9 @@
       },
       "dose_assist_status": {
         "name": "Doseringsassistent"
+      },
+      "downlight": {
+        "name": "Tromlelys"
       },
       "drum_illumination": {
         "name": "Tromlelys"
