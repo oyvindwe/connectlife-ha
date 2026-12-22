@@ -5912,6 +5912,7 @@
       "selected_program_id": {
         "name": "Seleziona programma",
         "state": {
+          "air_refresh": "Rinfresco ad aria",
           "allergy_care": "Anti-allergie",
           "auto": "Auto",
           "baby_care": "Bambino",
@@ -5927,10 +5928,13 @@
           "fast89": "Veloce 89",
           "full_load_49": "Carico completo 49",
           "iron": "Stiratura",
+          "jackets_coats": "Giacche/cappotti",
           "jeans": "Jeans",
           "mix": "Misto",
           "none": "Nessuno",
           "pets": "Animali domestici",
+          "pillow": "Cuscino",
+          "plush_toys": "Peluche",
           "power_30": "Power 30",
           "power_49": "Power 49",
           "quick_15": "Rapido 15",
@@ -5940,12 +5944,15 @@
           "sensitive": "Delicati",
           "shirts": "Camice",
           "silk_delicate": "Seta/Delicati",
+          "sneakers_slippers": "Sneaker/pantofole",
           "spin": "Centrifuga",
           "sportswear": "Sport",
           "standard": "Standard",
           "synthetic": "Sintetico",
           "synthetic_dry": "Asciugatura sintetici",
           "time": "Tempo",
+          "towels": "Asciugamani",
+          "underwear": "Biancheria intima",
           "wool": "Lana"
         }
       },

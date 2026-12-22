@@ -5912,6 +5912,7 @@
       "selected_program_id": {
         "name": "Geselecteerd programma",
         "state": {
+          "air_refresh": "Luchtopfrissing",
           "allergy_care": "Allergy Care",
           "auto": "Automatisch",
           "baby_care": "Baby Care",
@@ -5927,10 +5928,13 @@
           "fast89": "Snel 89'",
           "full_load_49": "Volle lading 49'",
           "iron": "Strijken",
+          "jackets_coats": "Jassen",
           "jeans": "Spijkerbroeken",
           "mix": "Gemengd",
           "none": "Geen",
           "pets": "Huisdieren",
+          "pillow": "Kussen",
+          "plush_toys": "Knuffels",
           "power_30": "Power 30'",
           "power_49": "Power 49",
           "quick_15": "Snel 15",
@@ -5940,12 +5944,15 @@
           "sensitive": "Gevoelig",
           "shirts": "Overhemden",
           "silk_delicate": "Zijde/Delicaat",
+          "sneakers_slippers": "Sneakers/pantoffels",
           "spin": "Centrifugeren",
           "sportswear": "Sport",
           "standard": "Standaard",
           "synthetic": "Synthetisch",
           "synthetic_dry": "Synthetisch droog",
           "time": "Tijd",
+          "towels": "Handdoeken",
+          "underwear": "Ondergoed",
           "wool": "Wol"
         }
       },

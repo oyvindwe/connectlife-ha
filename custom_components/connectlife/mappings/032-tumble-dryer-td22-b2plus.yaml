@@ -1,0 +1,29 @@
+# Gorenje DPNE83GNLWIFI/PL (#988)
+# Program names from the dryer's program table (Program_id_status → Program_name_id_staus) and the cloud's names for
+# the name ids.
+properties:
+  - property: Selected_program_ID
+    sensor:
+      device_class: enum
+      options:
+        0: cotton_storage
+        1: standard
+        2: iron
+        3: mix
+        4: synthetic
+        5: wool
+        6: pillow
+        7: air_refresh
+        8: bedding
+        9: sensitive
+        10: shirts
+        11: sportswear
+        12: time
+        13: fast89
+        14: extra_hygiene
+        15: towels
+        16: plush_toys
+        17: jackets_coats
+        18: sneakers_slippers
+        19: underwear
+        255: none

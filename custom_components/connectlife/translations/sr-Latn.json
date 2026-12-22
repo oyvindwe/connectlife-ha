@@ -5915,6 +5915,7 @@
       "selected_program_id": {
         "name": "Izabrani program",
         "state": {
+          "air_refresh": "Osve\u017eavanje vazduhom",
           "allergy_care": "Nega protiv alergija",
           "auto": "Automatski",
           "baby_care": "Nega za bebe",
@@ -5930,10 +5931,13 @@
           "fast89": "Brzo 89",
           "full_load_49": "Puni kapacitet 49",
           "iron": "Peglanje",
+          "jackets_coats": "Jakne/kaputi",
           "jeans": "Farmerke",
           "mix": "Me\u0161ano",
           "none": "Ni\u0161ta",
           "pets": "Ku\u0107ni ljubimci",
+          "pillow": "Jastuk",
+          "plush_toys": "Pli\u0161ane igra\u010dke",
           "power_30": "Power 30",
           "power_49": "Power 49",
           "quick_15": "Brzo 15",
@@ -5943,12 +5947,15 @@
           "sensitive": "Osetljivo",
           "shirts": "Ko\u0161ulje",
           "silk_delicate": "Svila/Delikatno",
+          "sneakers_slippers": "Patike/papu\u010de",
           "spin": "Centrifuga",
           "sportswear": "Sportska ode\u0107a",
           "standard": "Standardno",
           "synthetic": "Sintetika",
           "synthetic_dry": "Sintetika \u2013 su\u0161enje",
           "time": "Vreme",
+          "towels": "Pe\u0161kiri",
+          "underwear": "Donji ve\u0161",
           "wool": "Vuna"
         }
       },

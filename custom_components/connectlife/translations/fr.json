@@ -5912,6 +5912,7 @@
       "selected_program_id": {
         "name": "Programme",
         "state": {
+          "air_refresh": "Rafra\u00eechissement \u00e0 l'air",
           "allergy_care": "Anti-Allergies",
           "auto": "Auto",
           "baby_care": "Soin b\u00e9b\u00e9",
@@ -5927,10 +5928,13 @@
           "fast89": "Fast89",
           "full_load_49": "Charge compl\u00e8te 49",
           "iron": "Repassage",
+          "jackets_coats": "Vestes/manteaux",
           "jeans": "Jeans",
           "mix": "Mixte",
           "none": "Aucun",
           "pets": "Animaux",
+          "pillow": "Oreiller",
+          "plush_toys": "Peluches",
           "power_30": "Power 30",
           "power_49": "Power 49",
           "quick_15": "Rapide 15",
@@ -5940,12 +5944,15 @@
           "sensitive": "D\u00e9licat",
           "shirts": "Chemises",
           "silk_delicate": "Soie/D\u00e9licat",
+          "sneakers_slippers": "Baskets/chaussons",
           "spin": "Essorage",
           "sportswear": "V\u00eatements de sport",
           "standard": "Standard",
           "synthetic": "Synth\u00e9tique",
           "synthetic_dry": "S\u00e9chage synth\u00e9tique",
           "time": "Dur\u00e9e",
+          "towels": "Serviettes",
+          "underwear": "Sous-v\u00eatements",
           "wool": "Laine"
         }
       },

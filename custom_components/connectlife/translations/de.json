@@ -5962,6 +5962,7 @@
       "selected_program_id": {
         "name": "Programm",
         "state": {
+          "air_refresh": "Luftauffrischung",
           "allergy_care": "Allergiepflege",
           "auto": "Automatisch",
           "baby_care": "Babyprogramm",
@@ -5977,10 +5978,13 @@
           "fast89": "Schnell 89",
           "full_load_49": "Volle Beladung 49'",
           "iron": "B\u00fcgeln",
+          "jackets_coats": "Jacken/M\u00e4ntel",
           "jeans": "Jeans",
           "mix": "Mischprogramm",
           "none": "Kein Programm",
           "pets": "Haustiere",
+          "pillow": "Kopfkissen",
+          "plush_toys": "Pl\u00fcschtiere",
           "power_30": "Power 30'",
           "power_49": "Power 49'",
           "quick_15": "Schnell 15'",
@@ -5990,12 +5994,15 @@
           "sensitive": "Sensitiv",
           "shirts": "Hemdprogramm",
           "silk_delicate": "Feinw\u00e4sche",
+          "sneakers_slippers": "Sneaker/Hausschuhe",
           "spin": "Schleudern",
           "sportswear": "Sportkleidung",
           "standard": "Standard",
           "synthetic": "Synthetik",
           "synthetic_dry": "Synthetik trocken",
           "time": "Zeitprogramm",
+          "towels": "Handt\u00fccher",
+          "underwear": "Unterw\u00e4sche",
           "wool": "Wolle"
         }
       },
