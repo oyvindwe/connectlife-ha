@@ -2634,6 +2634,7 @@
       "selected_program_id": {
         "name": "Valgt program",
         "state": {
+          "20_c": "20 \u00b0C",
           "ai_super_wash": "AI supervask",
           "air_refresh": "Luftfriskning",
           "allergy_care": "Allergipleie",
@@ -2914,6 +2915,7 @@
           "1000": "1000 o/min",
           "1200": "1200 o/min",
           "1400": "1400 o/min",
+          "400": "400 o/min",
           "600": "600 o/min",
           "800": "800 o/min",
           "none": "Ingen",

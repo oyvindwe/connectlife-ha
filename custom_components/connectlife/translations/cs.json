@@ -2634,6 +2634,7 @@
       "selected_program_id": {
         "name": "Vybran\u00fd program",
         "state": {
+          "20_c": "20 \u00b0C",
           "ai_super_wash": "AI super pran\u00ed",
           "air_refresh": "Osv\u011b\u017een\u00ed vzduchem",
           "allergy_care": "P\u00e9\u010de o alergiky",
@@ -2914,6 +2915,7 @@
           "1000": "1000 ot./min",
           "1200": "1200 ot./min",
           "1400": "1400 ot./min",
+          "400": "400 ot./min",
           "600": "600 ot./min",
           "800": "800 ot./min",
           "none": "\u017d\u00e1dn\u00fd",

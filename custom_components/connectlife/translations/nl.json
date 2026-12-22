@@ -2634,6 +2634,7 @@
       "selected_program_id": {
         "name": "Geselecteerd programma",
         "state": {
+          "20_c": "20 \u00b0C",
           "ai_super_wash": "AI-superwas",
           "air_refresh": "Luchtopfrissing",
           "allergy_care": "Allergy Care",
@@ -2914,6 +2915,7 @@
           "1000": "1000 toeren",
           "1200": "1200 toeren",
           "1400": "1400 toeren",
+          "400": "400 toeren",
           "600": "600 toeren",
           "800": "800 toeren",
           "none": "Geen",
