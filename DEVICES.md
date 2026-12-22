@@ -204,6 +204,7 @@ have a feature-specific mapping file.
 | Gorenje WNA94ARWIFI        | Washing machine          | 027              | [washing-machine-wm22](custom_components/connectlife/mappings/027-washing-machine-wm22.yaml)               |
 | Gorenje WNS14A4ATS         | Washing machine          | 027              | [washing-machine-wm23-ads](custom_components/connectlife/mappings/027-washing-machine-wm23-ads.yaml)       |
 | Gorenje WG486A21           | Washing machine          | 027              | [washing-machine-wm26-g400](custom_components/connectlife/mappings/027-washing-machine-wm26-g400.yaml)     |
+| ASKO W1094W                | Washing machine          | 027              | [washing-machine-wm86-classic](custom_components/connectlife/mappings/027-washing-machine-wm86-classic.yaml)|
 | ASKO W30964RW              | Washing machine          | 027              | [washing-machine-wm86-classic](custom_components/connectlife/mappings/027-washing-machine-wm86-classic.yaml)|
 | ASKO W3096CW               | Washing machine          | 027              | [washing-machine-wm86-classic](custom_components/connectlife/mappings/027-washing-machine-wm86-classic.yaml)|
 | ASKO W7096XW               | Washing machine          | 027              | [washing-machine-wm86-style](custom_components/connectlife/mappings/027-washing-machine-wm86-style.yaml)   |

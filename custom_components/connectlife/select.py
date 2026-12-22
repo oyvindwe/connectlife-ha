@@ -55,19 +55,20 @@ def program_options(
     """The select's options keyed by the value the device reports.
 
     With ``from_system_data`` (id field, name id field), ``options`` are keyed by name id, and the device's program
-    table translates them: each program in the table with a known name id gets that name for its id. Without a
-    table, the options are empty, so the device's values show as they are.
+    table translates them: each program in the table with a known name id gets that name for its id, in program id
+    order. Without a table, the options are empty, so the device's values show as they are.
     """
     if from_system_data is None:
         return dict(options)
     if table is None:
         return {}
     id_field, name_id_field = from_system_data
-    return {
-        row[id_field]: options[row[name_id_field]]
+    # The table isn't in program order, so sort by program id, the order the machine and the app list them in.
+    return dict(sorted(
+        (row[id_field], options[row[name_id_field]])
         for row in table
         if id_field in row and row.get(name_id_field) in options
-    }
+    ))
 
 
 class ConnectLifeSelect(ConnectLifeEntity, SelectEntity):
