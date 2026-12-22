@@ -44,6 +44,7 @@ EXTRA = "extra"
 HIDE = "hide"
 ICON = "icon"
 INCLUDE = "include"
+WHEN = "when"
 KEY = "key"
 LOCAL = "local"
 NAME = "name"
@@ -112,13 +113,37 @@ def available_when_met(status_list: Mapping[str, Any], available_when: dict[str,
     return all(status_list.get(name) in allowed for name, allowed in available_when.items())
 
 
-def _include(entry: dict, name: str) -> list[str]:
-    """Return the ``include`` list of ``entry``, or ``[]`` (with a warning) if it isn't a list of strings."""
+def _include(entry: dict, name: str) -> tuple[list[str], dict[str, dict[str, list[int]]]]:
+    """Return the property names in the ``include`` list of ``entry``, and the ``when`` conditions of its conditional
+    entries (``{property: <name>, when: {...}}``) by name.
+
+    Returns ``([], {})`` (with a warning) if ``include`` isn't a list of property names and conditional entries.
+    """
     include = _val(entry, INCLUDE, [])
-    if not isinstance(include, list) or not all(isinstance(i, str) for i in include):
-        _LOGGER.warning("Ignoring include on %s, must be a list of property names", name)
-        return []
-    return include
+    names: list[str] = []
+    when: dict[str, dict[str, list[int]]] = {}
+    valid = isinstance(include, list)
+    for item in include if valid else []:
+        if isinstance(item, str):
+            names.append(item)
+        elif (
+                isinstance(item, dict)
+                and isinstance(item.get(PROPERTY), str)
+                and isinstance(item.get(WHEN), dict)
+                and set(item) == {PROPERTY, WHEN}
+        ):
+            names.append(item[PROPERTY])
+            when[item[PROPERTY]] = {
+                k: list(v) if isinstance(v, list) else [v] for k, v in item[WHEN].items()
+            }
+        else:
+            valid = False
+    if not valid:
+        _LOGGER.warning(
+            "Ignoring include on %s, must be a list of property names or {property, when} entries", name
+        )
+        return [], {}
+    return names, when
 
 
 def _command_extra(command: dict, name: str) -> dict[int | str, dict[str, int]]:
@@ -433,6 +458,9 @@ class Property:
     translation_key: str | None
     combine: list[CombineSource] | None
     include: list[str]
+    """Names of the properties sent along whenever this property is written."""
+    include_when: dict[str, dict[str, list[int]]]
+    """For conditional ``include`` entries: the device states (by name) in which the property is sent along."""
     local: bool
     binary_sensor: BinarySensor
     climate: Climate
@@ -457,7 +485,7 @@ class Property:
         )
         self.combine = _val(entry, COMBINE)
         self.translation_key = _val(entry, TRANSLATION_KEY)
-        self.include = _include(entry, self.name)
+        self.include, self.include_when = _include(entry, self.name)
         self.local = bool(entry[LOCAL]) if LOCAL in entry else False
 
         # A property may carry one device-level platform (climate / humidifier /
@@ -534,13 +562,14 @@ class Button:
     icon: str | None
     available_when: dict[str, list[int]]
     include: list[str]
+    include_when: dict[str, dict[str, list[int]]]
     write: dict[str, int]
 
     def __init__(self, entry: dict):
         self.key = entry[KEY]
         self.icon = _val(entry, ICON) or None
         self.available_when = _available_when(entry)
-        self.include = _include(entry, f"button {self.key}")
+        self.include, self.include_when = _include(entry, f"button {self.key}")
         write = _val(entry, WRITE)
         if not write:
             _LOGGER.warning("Button %s has no write map", self.key)
@@ -605,20 +634,24 @@ class DeviceMapping:
             command: Mapping[str, int | float],
             status_list: Mapping[str, Any],
             include: list[str] | None = None,
+            include_when: Mapping[str, dict[str, list[int]]] | None = None,
     ) -> dict[str, int | float]:
         """Return the writes for the properties to send along with ``command``.
 
         These are ``include`` plus the ``include`` of every property ``command``
         writes to. Each property is written back with its current status value,
         converted with its ``command``. Properties without a value to write back,
-        or whose write is already in ``command``, are skipped.
+        whose write is already in ``command``, or whose ``when`` conditions
+        (``include_when``) aren't met by ``status_list``, are skipped.
         """
-        names = list(include or [])
+        entries = [(name, (include_when or {}).get(name)) for name in include or []]
         for prop in self.properties.values():
             if prop.include and (prop.command_name in command or prop.name in command):
-                names.extend(prop.include)
+                entries.extend((name, prop.include_when.get(name)) for name in prop.include)
         values: dict[str, int | float] = {}
-        for name in names:
+        for name, when in entries:
+            if when and not available_when_met(status_list, when):
+                continue
             prop = self.properties[name] if name in self.properties else None
             write = prop.command_value(status_list.get(name)) if prop else None
             if write is not None and write[0] not in command:
