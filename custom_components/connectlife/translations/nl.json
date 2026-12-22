@@ -1340,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Permanente pandetectie"
       },
+      "permanentremotestart": {
+        "name": "Permanente bediening op afstand"
+      },
       "preheat": {
         "name": "Voorverwarmen"
       },
@@ -1957,6 +1960,9 @@
       },
       "sl6_status": {
         "name": "Zone 6 status"
+      },
+      "smart_dry_function": {
+        "name": "Automatische deuropening"
       },
       "soft_pairing_setting": {
         "name": "Instelling soft pairing"

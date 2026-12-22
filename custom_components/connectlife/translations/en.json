@@ -1340,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Permanent pot detection"
       },
+      "permanentremotestart": {
+        "name": "Permanent remote control"
+      },
       "preheat": {
         "name": "Preheat"
       },
@@ -1957,6 +1960,9 @@
       },
       "sl6_status": {
         "name": "Zone 6 status"
+      },
+      "smart_dry_function": {
+        "name": "Auto door open"
       },
       "soft_pairing_setting": {
         "name": "Soft pairing setting"

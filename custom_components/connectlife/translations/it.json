@@ -1340,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Rilevamento pentola permanente"
       },
+      "permanentremotestart": {
+        "name": "Controllo remoto permanente"
+      },
       "preheat": {
         "name": "Preriscaldamento"
       },
@@ -1957,6 +1960,9 @@
       },
       "sl6_status": {
         "name": "Stato della zona 6"
+      },
+      "smart_dry_function": {
+        "name": "Apertura automatica della porta"
       },
       "soft_pairing_setting": {
         "name": "Impostazione accoppiamento assistito"

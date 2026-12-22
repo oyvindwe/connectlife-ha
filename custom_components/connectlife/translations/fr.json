@@ -1340,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "D\u00e9tection permanente de r\u00e9cipient"
       },
+      "permanentremotestart": {
+        "name": "Commande \u00e0 distance permanente"
+      },
       "preheat": {
         "name": "Pr\u00e9chauffage"
       },
@@ -1957,6 +1960,9 @@
       },
       "sl6_status": {
         "name": "\u00c9tat zone 6"
+      },
+      "smart_dry_function": {
+        "name": "Ouverture automatique de la porte"
       },
       "soft_pairing_setting": {
         "name": "R\u00e9glage d'appairage logiciel"

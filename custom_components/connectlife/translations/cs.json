@@ -1340,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Trval\u00e1 detekce hrnce"
       },
+      "permanentremotestart": {
+        "name": "Trval\u00e9 d\u00e1lkov\u00e9 ovl\u00e1d\u00e1n\u00ed"
+      },
       "preheat": {
         "name": "P\u0159edeh\u0159ev"
       },
@@ -1957,6 +1960,9 @@
       },
       "sl6_status": {
         "name": "Stav z\u00f3ny 6"
+      },
+      "smart_dry_function": {
+        "name": "Automatick\u00e9 otev\u0159en\u00ed dv\u00ed\u0159ek"
       },
       "soft_pairing_setting": {
         "name": "Nastaven\u00ed m\u011bkk\u00e9ho p\u00e1rov\u00e1n\u00ed"
