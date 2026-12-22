@@ -5962,6 +5962,7 @@
       "selected_program_id": {
         "name": "Selected program",
         "state": {
+          "air_refresh": "Air refresh",
           "allergy_care": "Allergy care",
           "auto": "Auto",
           "baby_care": "Baby care",
@@ -5977,10 +5978,13 @@
           "fast89": "Fast89",
           "full_load_49": "Full load 49",
           "iron": "Iron",
+          "jackets_coats": "Jackets/coats",
           "jeans": "Jeans",
           "mix": "Mix",
           "none": "None",
           "pets": "Pets",
+          "pillow": "Pillow",
+          "plush_toys": "Plush toys",
           "power_30": "Power 30",
           "power_49": "Power 49",
           "quick_15": "Quick 15",
@@ -5990,12 +5994,15 @@
           "sensitive": "Sensitive",
           "shirts": "Shirts",
           "silk_delicate": "Silk/Delicate",
+          "sneakers_slippers": "Sneakers/slippers",
           "spin": "Spin",
           "sportswear": "Sportswear",
           "standard": "Standard",
           "synthetic": "Synthetics",
           "synthetic_dry": "Synthetic dry",
           "time": "Time",
+          "towels": "Towels",
+          "underwear": "Underwear",
           "wool": "Wool"
         }
       },

@@ -378,7 +378,13 @@
         "name": "Czas do wygaszenia ekranu"
       },
       "selected_program_id": {
-        "name": "Wybrany program"
+        "name": "Wybrany program",
+        "state": {
+          "air_refresh": "Od\u015bwie\u017canie powietrzem",
+          "jackets_coats": "Kurtki/p\u0142aszcze",
+          "sneakers_slippers": "Trampki/kapcie",
+          "underwear": "Bielizna"
+        }
       },
       "selected_program_remaining_time_in_minutes": {
         "name": "Pozosta\u0142y czas programu"

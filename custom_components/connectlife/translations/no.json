@@ -5912,6 +5912,7 @@
       "selected_program_id": {
         "name": "Valgt program",
         "state": {
+          "air_refresh": "Luftfriskning",
           "allergy_care": "Allergipleie",
           "auto": "Auto",
           "baby_care": "Baby",
@@ -5927,10 +5928,13 @@
           "fast89": "Fast89",
           "full_load_49": "Full kapasitet 49",
           "iron": "Stryking",
+          "jackets_coats": "Jakker/k\u00e5per",
           "jeans": "Jeans",
           "mix": "Mix",
           "none": "Ingen",
           "pets": "Kj\u00e6ledyr",
+          "pillow": "Pute",
+          "plush_toys": "Kosedyr",
           "power_30": "Power 30",
           "power_49": "Power 49",
           "quick_15": "Hurtig 15",
@@ -5940,12 +5944,15 @@
           "sensitive": "Sensitiv",
           "shirts": "Skjorter",
           "silk_delicate": "Silke/Finvask",
+          "sneakers_slippers": "Joggesko/t\u00f8fler",
           "spin": "Sentrifugering",
           "sportswear": "Sport",
           "standard": "Standard",
           "synthetic": "Syntetisk",
           "synthetic_dry": "Syntetisk t\u00f8rk",
           "time": "Tid",
+          "towels": "H\u00e5ndkl\u00e6r",
+          "underwear": "Undert\u00f8y",
           "wool": "Ull"
         }
       },

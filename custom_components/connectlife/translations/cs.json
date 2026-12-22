@@ -5912,6 +5912,7 @@
       "selected_program_id": {
         "name": "Vybran\u00fd program",
         "state": {
+          "air_refresh": "Osv\u011b\u017een\u00ed vzduchem",
           "allergy_care": "P\u00e9\u010de o alergiky",
           "auto": "Auto",
           "baby_care": "P\u00e9\u010de o miminko",
@@ -5927,10 +5928,13 @@
           "fast89": "Rychl\u00fd 89",
           "full_load_49": "Pln\u00e1 n\u00e1pl\u0148 49",
           "iron": "\u017dehlen\u00ed",
+          "jackets_coats": "Bundy/kab\u00e1ty",
           "jeans": "D\u017e\u00edny",
           "mix": "Sm\u011bs",
           "none": "\u017d\u00e1dn\u00fd",
           "pets": "Dom\u00e1c\u00ed mazl\u00ed\u010dci",
+          "pillow": "Pol\u0161t\u00e1\u0159",
+          "plush_toys": "Ply\u0161ov\u00e9 hra\u010dky",
           "power_30": "V\u00fdkon 30",
           "power_49": "V\u00fdkon 49",
           "quick_15": "Rychl\u00fd 15",
@@ -5940,12 +5944,15 @@
           "sensitive": "Citliv\u00e9",
           "shirts": "Ko\u0161ile",
           "silk_delicate": "Hedv\u00e1b\u00ed/Jemn\u00e9",
+          "sneakers_slippers": "Tenisky/pantofle",
           "spin": "Odst\u0159ed\u011bn\u00ed",
           "sportswear": "Sportovn\u00ed oble\u010den\u00ed",
           "standard": "Standardn\u00ed",
           "synthetic": "Syntetika",
           "synthetic_dry": "Su\u0161en\u00ed syntetiky",
           "time": "\u010cas",
+          "towels": "Ru\u010dn\u00edky",
+          "underwear": "Spodn\u00ed pr\u00e1dlo",
           "wool": "Vlna"
         }
       },
