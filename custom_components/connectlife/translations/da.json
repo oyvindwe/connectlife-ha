@@ -1340,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Permanent grydegenkendelse"
       },
+      "permanentremotestart": {
+        "name": "Permanent fjernbetjening"
+      },
       "preheat": {
         "name": "Forvarm"
       },
@@ -1957,6 +1960,9 @@
       },
       "sl6_status": {
         "name": "Zone 6: status"
+      },
+      "smart_dry_function": {
+        "name": "Automatisk d\u00f8r\u00e5bning"
       },
       "soft_pairing_setting": {
         "name": "Indstilling for bl\u00f8d parring"

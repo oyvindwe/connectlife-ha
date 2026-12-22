@@ -1340,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Dauerhafte Topferkennung"
       },
+      "permanentremotestart": {
+        "name": "Dauerhafte Fernsteuerung"
+      },
       "preheat": {
         "name": "Vorheizen"
       },
@@ -1957,6 +1960,9 @@
       },
       "sl6_status": {
         "name": "Zone 6 Status"
+      },
+      "smart_dry_function": {
+        "name": "Automatische T\u00fcr\u00f6ffnung"
       },
       "soft_pairing_setting": {
         "name": "Soft-Kopplung Einstellung"

@@ -1340,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Permanent grytedeteksjon"
       },
+      "permanentremotestart": {
+        "name": "Permanent fjernstyring"
+      },
       "preheat": {
         "name": "Forvarming"
       },
@@ -1957,6 +1960,9 @@
       },
       "sl6_status": {
         "name": "Sone 6 status"
+      },
+      "smart_dry_function": {
+        "name": "Automatisk d\u00f8r\u00e5pning"
       },
       "soft_pairing_setting": {
         "name": "Innstilling for myk paring"

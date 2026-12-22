@@ -1340,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Detekcija stalnog posu\u0111a"
       },
+      "permanentremotestart": {
+        "name": "Trajno daljinsko upravljanje"
+      },
       "preheat": {
         "name": "Predgrevanje"
       },
@@ -1957,6 +1960,9 @@
       },
       "sl6_status": {
         "name": "Zona 6 \u2013 status"
+      },
+      "smart_dry_function": {
+        "name": "Automatsko otvaranje vrata"
       },
       "soft_pairing_setting": {
         "name": "Pode\u0161avanje mekog uparivanja"

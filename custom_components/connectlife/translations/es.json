@@ -1340,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Detecci\u00f3n permanente de recipiente"
       },
+      "permanentremotestart": {
+        "name": "Control remoto permanente"
+      },
       "preheat": {
         "name": "Precalentar"
       },
@@ -1957,6 +1960,9 @@
       },
       "sl6_status": {
         "name": "Estado Zone 6"
+      },
+      "smart_dry_function": {
+        "name": "Apertura autom\u00e1tica de la puerta"
       },
       "soft_pairing_setting": {
         "name": "Ajuste de emparejamiento suave"

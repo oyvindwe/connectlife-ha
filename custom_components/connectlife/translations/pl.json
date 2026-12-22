@@ -98,6 +98,12 @@
       "dryfilterremindflag": {
         "name": "Wyczy\u015b\u0107 filtr k\u0142aczk\u00f3w"
       },
+      "permanentremotestart": {
+        "name": "Sta\u0142e zdalne sterowanie"
+      },
+      "smart_dry_function": {
+        "name": "Automatyczne otwieranie drzwi"
+      },
       "softener_state": {
         "name": "Stan p\u0142ynu do p\u0142ukania"
       },

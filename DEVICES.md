@@ -108,6 +108,7 @@ have a feature-specific mapping file.
 | ATAG OXP8612D, CSX8412D    | Oven                     | 013              | [oven-bio24-craft](custom_components/connectlife/mappings/013-oven-bio24-craft.yaml)                       |
 | Hi8                        | Oven                     | 013              | [oven-hi8](custom_components/connectlife/mappings/013-oven-hi8.yaml)                                       |
 | W-DW50/60-22               | Dishwasher               | 015              | [000](custom_components/connectlife/mappings/015-000.yaml)                                                 |
+| Hisense HS693A90XADUK      | Dishwasher               | 015              | [dishwasher-50.2-cn-fs](custom_components/connectlife/mappings/015-dishwasher-50.2-cn-fs.yaml)             |
 | Gorenje GS673B60W          | Dishwasher               | 015              | [dishwasher-50.2f](custom_components/connectlife/mappings/015-dishwasher-50.2f.yaml)                       |
 |                            | Dishwasher               | 015              | [dishwasher-50.2t](custom_components/connectlife/mappings/015-dishwasher-50.2t.yaml)                       |
 | W-DW50/60-22               | Dishwasher               | 015              | [dishwasher-60.2](custom_components/connectlife/mappings/015-dishwasher-60.2.yaml)                         |
