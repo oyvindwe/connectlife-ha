@@ -151,4 +151,6 @@ Branches, betas and release branches: see [Branches and releases](CONTRIBUTING.m
   (and adds `stale`), and closes them 4 weeks later: `waiting for reporter` as not planned,
   `awaiting confirmation` as completed. `.github/workflows/reporter-replied.yaml` removes the
   labels when the issue's author comments.
+- Use these labels on issues only, not pull requests: both workflows ignore pull requests, so
+  nothing would remove the label or follow up.
 - Close other issues only when a merged fix covers them.
