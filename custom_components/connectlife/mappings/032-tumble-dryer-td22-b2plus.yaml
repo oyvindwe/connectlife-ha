@@ -1,10 +1,36 @@
 # Gorenje DPNE83GNLWIFI/PL (#988)
-# Program names from the dryer's program table (Program_id_status → Program_name_id_staus) and the cloud's names for
-# the name ids.
+#
+# The dryer doesn't keep a program selected remotely: it only takes the program together with the start command
+# (`Selected_program_id` + `Actions: 1` started Towels, #988). The program is written as `Selected_program_id`, while the
+# status is reported as `Selected_program_ID`. Switched on and idle, the dryer reports Appliance_status 0 and
+# Selected_program_ID 238, which isn't in its program table (the app showed Cotton Storage).
+buttons:
+- key: start
+  available_when:
+    Appliance_status: 0  # Idle
+    Remote_control_monitoring_set_commands_actions: 1
+  include:
+    - Selected_program_ID
 properties:
-  - property: Selected_program_ID
+  - property: Appliance_status
     sensor:
-      device_class: enum
+      options:
+        0: idle
+        5: "off"
+        7: running
+  - property: Selected_program_ID
+    # Chosen in Home Assistant while idle, sent with Start; the running program otherwise.
+    local: true
+    local_when:
+      Appliance_status: 0
+    select:
+      command:
+        name: Selected_program_id
+      # Keyed by program name id; the dryer's program table gives the program id of each. Names from the cloud's
+      # names for the name ids.
+      options_from_system_data:
+        id: Program_id_status
+        name_id: Program_name_id_staus
       options:
         0: cotton_storage
         1: standard
@@ -15,15 +41,14 @@ properties:
         6: pillow
         7: air_refresh
         8: bedding
-        9: sensitive
-        10: shirts
-        11: sportswear
-        12: time
-        13: fast89
-        14: extra_hygiene
-        15: towels
-        16: plush_toys
-        17: jackets_coats
-        18: sneakers_slippers
-        19: underwear
-        255: none
+        10: sensitive
+        11: shirts
+        12: sportswear
+        13: time
+        15: fast89
+        16: extra_hygiene
+        17: towels
+        18: plush_toys
+        19: jackets_coats
+        20: sneakers_slippers
+        21: underwear
