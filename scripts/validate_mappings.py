@@ -216,7 +216,8 @@ def _check_includes(filename, properties, buttons):
               for p in properties.values()]
     owners += [(f"button '{b['key']}'", None, b.get('include') or []) for b in buttons]
     for owner, own_name, include in owners:
-        for name in include:
+        for item in include:
+            name = item['property'] if isinstance(item, dict) else item
             prop = properties.get(name)
             if name == own_name:
                 problem = "includes itself"

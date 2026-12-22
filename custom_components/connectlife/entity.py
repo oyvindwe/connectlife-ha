@@ -166,6 +166,7 @@ class ConnectLifeEntity(CoordinatorEntity[ConnectLifeCoordinator]):
             command: dict[str, int] | dict[str, int | float],
             properties: dict[str, int] | dict[str, int | float] | None = None,
             include: list[str] | None = None,
+            include_when: dict[str, dict[str, list[int]]] | None = None,
     ):
         if properties is None:
             properties = command.copy()
@@ -175,7 +176,7 @@ class ConnectLifeEntity(CoordinatorEntity[ConnectLifeCoordinator]):
             mapping = DeviceMappings.get_mapping(appliance)
             local_values = self.coordinator.local_values.get(self.device_id, {})
             included = mapping.included_values(
-                command, {**appliance.status_list, **local_values}, include
+                command, {**appliance.status_list, **local_values}, include, include_when
             )
             if included:
                 command = {**command, **included}

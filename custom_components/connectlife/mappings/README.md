@@ -200,7 +200,7 @@ Note that translation keys must be lowercase!
 |--------------------|------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `property`         | string                             | Name of status/property. Can also be a virtual name when used with `combine`.                                                                                                                                                                                                                       |
 | `combine`          | list of [CombineSource](#combine)  | Combine multiple source properties into a single sensor value. See [Combine](#combine).                                                                                                                                                                                                             |
-| `include`          | list of string                     | Properties whose current values are sent along whenever this property is written. See [Include](#include).                                                                                                                                                                                          |
+| `include`          | list of string or `{property, when}` | Properties whose current values are sent along whenever this property is written, optionally only in some device states. See [Include](#include).                                                                                                                                                 |
 | `local`            | `true`, `false`                    | The value is kept in Home Assistant instead of read from the device, and is only sent along with commands that [include](#include) it. Use for settings the device only accepts together with another command and doesn't report back. Only on `number`. See [Local properties](#local-properties). Defaults to `false`. |
 | `disable`          | `true`, `false`                    | If Home Assistant should not create an entity for this property. Defaults to `false`.                                                                                                                                                                                                               |
 | `hide`             | `true`, `false`                    | If Home Assistant should initially hide the entity for this property. Defaults to `false`, but is set to `true` for unknown properties.                                                                                                                                                             |
@@ -680,6 +680,21 @@ Or an air conditioner that turns fan mute off when powered on:
     target: is_on
 ```
 
+To send a property along only in some device states, use an entry with `property` and `when` instead of a name.
+`when` works like [`available_when`](#available-when): the property is sent along only when every listed property
+currently has one of the listed values. For example, an air conditioner that rejects the power command with fan mute
+in dry and auto mode:
+
+```yaml
+- property: t_power
+  include:
+    - property: t_fan_mute
+      when:
+        t_work_mode: [0, 1, 2]
+  climate:
+    target: is_on
+```
+
 ### Local properties
 
 Some settings are only accepted together with another command, and the device doesn't report them back, so
@@ -718,7 +733,7 @@ becomes one HA button entity. A press sends the `write` map to the device in a s
 | `key`            | string                          | Unique key for this button within the device. Used as the translation key, as part of the entity unique id, and as the merge identity when a feature override changes an inherited button.                                                  |
 | `icon`           | `mdi:play`, etc.                | Icon for the button.                                                                                                                                                                                                                         |
 | `available_when` | dictionary of string to integer or list of integers | Optional. The button is only available when every listed property currently has one of the listed values, as for [properties](#available-when). Use to gate buttons on the device state, e.g. start only while idle. |
-| `include`        | list of string                  | Optional. Properties whose current values are sent along with `write`. See [Include](#include).                                                                                                                                             |
+| `include`        | list of string or `{property, when}` | Optional. Properties whose current values are sent along with `write`, optionally only in some device states. See [Include](#include).                                                                                                 |
 | `write`          | dictionary of string to integer | Required for non-disabled buttons. Map of property name to value to send when pressed. Multiple entries are sent in a single request — useful for combos like "set delay + start".                                                          |
 | `disable`        | `true`, `false`                 | If `true`, suppress this button. Use in a feature override to remove a button inherited from the base when a device variant doesn't support that action code. Defaults to `false`.                                                          |
 

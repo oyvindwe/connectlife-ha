@@ -547,12 +547,31 @@
     "Include": {
       "type": "array",
       "items": {
-        "type": "string"
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "property": {
+                "type": "string",
+                "description": "Status property name."
+              },
+              "when": {
+                "$ref": "#/$defs/AvailableWhen",
+                "description": "Map of property name to allowed value or list of allowed values. The property is only sent along when every listed property currently has an allowed value, e.g. a setting the device rejects in some modes."
+              }
+            },
+            "required": ["property", "when"]
+          }
+        ]
       },
       "minItems": 1,
       "uniqueItems": true,
       "title": "Include",
-      "description": "Status property names. Properties without a current value, or whose value is the unavailable or unknown_value sentinel, are skipped."
+      "description": "Status property names, or {property, when} entries to send a property along only in some device states. Properties without a current value, or whose value is the unavailable or unknown_value sentinel, are skipped."
     },
     "CombineSource": {
       "type": "object",
