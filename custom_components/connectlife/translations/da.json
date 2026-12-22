@@ -9032,6 +9032,9 @@
       "ice_making_state": {
         "name": "Tilstand for isproduktion"
       },
+      "intensivewash": {
+        "name": "Intensiv vask"
+      },
       "interior_light": {
         "name": "Indvendigt lys"
       },
@@ -9214,6 +9217,9 @@
       },
       "turbidity_sensor_setting_status": {
         "name": "Uklarhedssensor"
+      },
+      "uv_light": {
+        "name": "UV-lys"
       },
       "washer_to_dryersetting_status": {
         "name": "Vaskemaskine-til-t\u00f8rretumbler synk"

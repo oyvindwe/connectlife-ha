@@ -1,4 +1,4 @@
-# Washing machine
+# Hisense WF7S1247BW
 # Values read on the machine while changing settings in the ConnectLife app.
 properties:
   # Accepts writes (hours) and reports them back; used to start the program at a later time.
@@ -117,3 +117,17 @@ properties:
         90: "90"
         95: "95"
         100: "100"
+  - property: IntensiveWash
+    # Tested by the owner with connectlife.update: the washer keeps 1 and goes back to 0 when told to. Half_Load,
+    # Quiet_model, EcoMode, AquaPreserve, WarmWaterWashing, Power_Save, Selected_program_Water_Add, Soil_Lever,
+    # ExtraRinseNum, Sound_setting and Water_hardness_setting from the property list are reset right away.
+    icon: mdi:arm-flex
+    entity_category: null
+    switch:
+      device_class: switch
+  - property: UV_Light
+    # 1 on this washer; it keeps 0 and 1 when written (tested by the owner with connectlife.update).
+    icon: mdi:lightbulb-fluorescent-tube
+    entity_category: null
+    switch:
+      device_class: switch
