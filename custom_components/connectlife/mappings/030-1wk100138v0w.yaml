@@ -45,7 +45,8 @@ properties:
   - property: Selected_program_ID
     # Programs 6, 14 and 20-23 were observed on this dryer; the others come from 030.yaml.
     # Names on the panel and in the app (Danish), checked by the owner: 1 "AI super tørring" (AI super drying),
-    # 3 "Ionopfriskning" (ion refresh), 9 "Babytøj", 20 "Denim", 23 "Turbohastighed 79'" (79 min when selected).
+    # 3 "Ionopfriskning" (ion refresh), 9 "Babytøj", 14 "Stativtør" (rack dry), 20 "Denim",
+    # 23 "Turbohastighed 79'" (79 min when selected).
     # Keys for 20 and 23 as for the DH7S107BW (030-1wk100336v0w).
     select:
       options:
