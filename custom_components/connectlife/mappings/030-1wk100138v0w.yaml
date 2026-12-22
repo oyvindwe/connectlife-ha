@@ -1,5 +1,6 @@
 # Hisense DH7S107BW (another feature code than 030-1wk100336v0w, also a DH7S107BW)
 # Values read on the dryer while changing settings in the ConnectLife app.
+# Natural_Dry (natural_dry switch) is "Forsigtig tørring" (gentle drying) on the panel and in the app (Danish).
 properties:
   - property: ApplicationPermissions
     # 2 with remote start off, 3 with it on (the only values seen in a month of history).
