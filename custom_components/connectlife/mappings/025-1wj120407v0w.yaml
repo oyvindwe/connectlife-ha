@@ -1,2 +1,119 @@
 # Washing machine
+# Values read on the machine while changing settings in the ConnectLife app.
 properties:
+  # Accepts writes (hours) and reports them back; used to start the program at a later time.
+  - property: DelayEndTime
+    number:
+      device_class: duration
+      unit: h
+      min_value: 0
+      max_value: 24
+  - property: ApplicationPermissions
+    # 2 with remote control off, 3 with it on.
+    optional: false
+    sensor:
+      device_class: enum
+      options:
+        2: disabled
+        3: enabled
+      read_only: true
+  - property: Selected_program_ID
+    select:
+      options:
+        6: drum_clean
+        7: cotton
+        8: synthetic
+        9: eco_40_60
+        10: wool
+        11: quick_15
+        12: mix
+        14: spin
+        15: allergy_care
+        16: baby_care
+        17: dark_clothes
+        18: sportswear
+        20: rinse_spin
+        21: silk_delicate
+        24: shirts
+        44: bedding
+        45: jeans
+        49: daily_wash
+        51: ai_super_wash
+        52: power_39
+  - property: Current_program_phase
+    sensor:
+      device_class: enum
+      options:
+        0: not_available
+        1: weigh
+        2: prewash
+        3: wash
+        4: rinsing
+        5: softening
+        6: anti_crease
+        7: spinning
+        10: finished
+        11: delay_start_waiting
+  - property: Stain_removal
+    icon: mdi:spray-bottle
+    optional: false
+    entity_category: config
+    select:
+      # Values 4-9 are not in the property list, but were observed in the ConnectLife app.
+      options:
+        0: "off"
+        1: wine
+        2: grass
+        3: soil
+        4: coffee
+        5: milk
+        6: juice
+        7: sweat
+        8: blood
+        9: oil
+  - property: DownLight
+    icon: mdi:lightbulb
+    optional: false
+    entity_category: config
+    switch: {}
+  - property: DownLight_LightTime
+    icon: mdi:lightbulb-on-outline
+    entity_category: config
+    select:
+      options:
+        1: 1_min
+        2: 2_min
+        3: 3_min
+  - property: ScreenSaverTime
+    icon: mdi:timer-sand
+    entity_category: config
+    select:
+      options:
+        2: 2_min
+        4: 4_min
+        6: 6_min
+  - property: DrumCleanCycle_RunsNumber
+    # Number of washes between drum clean reminders.
+    icon: mdi:washing-machine
+    entity_category: config
+    select:
+      options:
+        10: "10"
+        15: "15"
+        20: "20"
+        25: "25"
+        30: "30"
+        35: "35"
+        40: "40"
+        45: "45"
+        50: "50"
+        55: "55"
+        60: "60"
+        65: "65"
+        70: "70"
+        75: "75"
+        80: "80"
+        85: "85"
+        90: "90"
+        95: "95"
+        100: "100"

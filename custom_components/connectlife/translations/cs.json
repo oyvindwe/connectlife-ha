@@ -659,6 +659,9 @@
       "doorstatus": {
         "name": "Dve\u0159e"
       },
+      "dryfilterremindflag": {
+        "name": "Vy\u010dist\u011bte filtr na vl\u00e1kna"
+      },
       "eco_mode": {
         "name": "EKO re\u017eim"
       },
@@ -1337,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Trval\u00e1 detekce hrnce"
       },
+      "permanentremotestart": {
+        "name": "Trval\u00e9 d\u00e1lkov\u00e9 ovl\u00e1d\u00e1n\u00ed"
+      },
       "preheat": {
         "name": "P\u0159edeh\u0159ev"
       },
@@ -1955,6 +1961,9 @@
       "sl6_status": {
         "name": "Stav z\u00f3ny 6"
       },
+      "smart_dry_function": {
+        "name": "Automatick\u00e9 otev\u0159en\u00ed dv\u00ed\u0159ek"
+      },
       "soft_pairing_setting": {
         "name": "Nastaven\u00ed m\u011bkk\u00e9ho p\u00e1rov\u00e1n\u00ed"
       },
@@ -2422,12 +2431,23 @@
           "level_5": "\u00darove\u0148 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Doba osv\u011btlen\u00ed bubnu",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Vypou\u0161t\u011bn\u00ed",
         "state": {
           "pump": "\u010cerpadlo",
           "valve": "Ventil"
         }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "P\u0159ipom\u00ednka \u010di\u0161t\u011bn\u00ed bubnu (pran\u00ed)"
       },
       "dry_level": {
         "name": "\u00darove\u0148 su\u0161en\u00ed",
@@ -2603,10 +2623,19 @@
           "stop": "Zastavit"
         }
       },
+      "screensavertime": {
+        "name": "Doba spo\u0159i\u010de obrazovky",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Vybran\u00fd program",
         "state": {
           "ai_super_wash": "AI super pran\u00ed",
+          "air_refresh": "Osv\u011b\u017een\u00ed vzduchem",
           "allergy_care": "P\u00e9\u010de o alergiky",
           "auto": "Auto",
           "baby_care": "P\u00e9\u010de o miminko",
@@ -2615,20 +2644,29 @@
           "cool_air": "Studen\u00fd vzduch",
           "cotton": "Bavlna",
           "cotton_dry": "Su\u0161en\u00ed bavlny",
+          "cotton_storage": "Skladov\u00e1n\u00ed bavlny",
+          "daily_wash": "Ka\u017edodenn\u00ed pran\u00ed",
+          "dark_clothes": "Tmav\u00e9 pr\u00e1dlo",
           "delicates": "Jemn\u00e9",
           "down": "Pe\u0159\u00ed",
           "drum_clean": "\u010ci\u0161t\u011bn\u00ed bubnu",
           "duvet": "P\u0159ikr\u00fdvka",
           "eco": "Eko",
           "eco_40_60": "Eko 40-60",
+          "extra_hygiene": "Extra hygiena",
+          "fast89": "Rychl\u00fd 89",
           "full_load": "Pln\u00e1 n\u00e1pl\u0148",
           "full_load_49": "Pln\u00e1 n\u00e1pl\u0148 49",
           "full_load_59": "Pln\u00e1 n\u00e1pl\u0148 59",
           "hand_wash": "Ru\u010dn\u00ed pran\u00ed",
           "ion_refresh": "Ionizace osv\u011b\u017een\u00ed",
+          "iron": "\u017dehlen\u00ed",
+          "jackets_coats": "Bundy/kab\u00e1ty",
           "jeans": "D\u017e\u00edny",
           "mix": "Sm\u011bs",
           "pets": "Dom\u00e1c\u00ed mazl\u00ed\u010dci",
+          "pillow": "Pol\u0161t\u00e1\u0159",
+          "plush_toys": "Ply\u0161ov\u00e9 hra\u010dky",
           "power_30": "V\u00fdkon 30",
           "power_39": "V\u00fdkon 39",
           "power_49": "V\u00fdkon 49",
@@ -2638,15 +2676,19 @@
           "rack_dry": "Su\u0161en\u00ed na stojanu",
           "refresh": "Osv\u011b\u017een\u00ed",
           "rinse_spin": "M\u00e1ch\u00e1n\u00ed + odst\u0159ed\u011bn\u00ed",
+          "sensitive": "Citliv\u00e9",
           "shirts": "Ko\u0161ile",
           "silk_delicate": "Hedv\u00e1b\u00ed/Jemn\u00e9",
+          "sneakers_slippers": "Tenisky/pantofle",
           "spin": "Odst\u0159ed\u011bn\u00ed",
           "sportswear": "Sportovn\u00ed oble\u010den\u00ed",
+          "standard": "Standardn\u00ed",
           "synthetic": "Syntetika",
           "synthetic_dry": "Su\u0161en\u00ed syntetiky",
           "time": "\u010cas",
           "time_dry": "Su\u0161en\u00ed na \u010das",
           "towels": "Ru\u010dn\u00edky",
+          "underwear": "Spodn\u00ed pr\u00e1dlo",
           "warm_dry": "Tepl\u00e9 su\u0161en\u00ed",
           "wash_and_dry_49": "Pran\u00ed a su\u0161en\u00ed 49",
           "wash_and_dry_60": "Pran\u00ed a su\u0161en\u00ed 60",
@@ -2876,6 +2918,20 @@
           "800": "800 ot./min",
           "none": "\u017d\u00e1dn\u00fd",
           "off": "Vypnuto"
+        }
+      },
+      "stain_removal": {
+        "name": "Odstra\u0148ov\u00e1n\u00ed skvrn",
+        "state": {
+          "blood": "Krev",
+          "coffee": "K\u00e1va",
+          "grass": "Tr\u00e1va",
+          "juice": "D\u017eus",
+          "milk": "Ml\u00e9ko",
+          "oil": "Olej",
+          "soil": "Hl\u00edna",
+          "sweat": "Pot",
+          "wine": "V\u00edno"
         }
       },
       "steam_123": {
@@ -4467,7 +4523,6 @@
       "error_code": {
         "name": "K\u00f3d chyby",
         "state": {
-          "clean_lint_filter": "Vy\u010dist\u011bte filtr na vl\u00e1kna",
           "error_f01": "F01 \u2013 Porucha p\u0159\u00edvodu vody",
           "error_f03": "F03 \u2013 Porucha vypou\u0161t\u011bn\u00ed vody",
           "error_f04": "F04 \u2013 Porucha elektronick\u00e9ho modulu",
@@ -4482,6 +4537,7 @@
           "error_f18": "F18 \u2013 Abnorm\u00e1ln\u00ed su\u0161en\u00ed",
           "error_f23": "F23 \u2013 Porucha elektronick\u00e9ho modulu",
           "error_f24": "F24 \u2013 P\u0159ete\u010den\u00ed hladiny vody",
+          "error_f29": "F29 \u2013 Alarm filtru na vl\u00e1kna",
           "none": "\u017d\u00e1dn\u00fd",
           "unbalance_alarm": "Alarm nevyv\u00e1\u017een\u00ed"
         }
@@ -8874,6 +8930,9 @@
       },
       "dose_assist_status": {
         "name": "Dose Assist"
+      },
+      "downlight": {
+        "name": "Osv\u011btlen\u00ed bubnu"
       },
       "drum_illumination": {
         "name": "Osv\u011btlen\u00ed bubnu"

@@ -659,6 +659,9 @@
       "doorstatus": {
         "name": "\u00c9tat hublot"
       },
+      "dryfilterremindflag": {
+        "name": "Nettoyer le filtre \u00e0 peluches"
+      },
       "eco_mode": {
         "name": "Mode ECO"
       },
@@ -1337,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "D\u00e9tection permanente de r\u00e9cipient"
       },
+      "permanentremotestart": {
+        "name": "Commande \u00e0 distance permanente"
+      },
       "preheat": {
         "name": "Pr\u00e9chauffage"
       },
@@ -1955,6 +1961,9 @@
       "sl6_status": {
         "name": "\u00c9tat zone 6"
       },
+      "smart_dry_function": {
+        "name": "Ouverture automatique de la porte"
+      },
       "soft_pairing_setting": {
         "name": "R\u00e9glage d'appairage logiciel"
       },
@@ -2422,12 +2431,23 @@
           "level_5": "Niveau 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Dur\u00e9e de l'\u00e9clairage du tambour",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Vidange",
         "state": {
           "pump": "Pompe",
           "valve": "Vanne"
         }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "Rappel de nettoyage du tambour (lavages)"
       },
       "dry_level": {
         "name": "Niveau de s\u00e9chage",
@@ -2603,10 +2623,19 @@
           "stop": "Arr\u00eater"
         }
       },
+      "screensavertime": {
+        "name": "D\u00e9lai de l'\u00e9conomiseur d'\u00e9cran",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Programme",
         "state": {
           "ai_super_wash": "Super lavage IA",
+          "air_refresh": "Rafra\u00eechissement \u00e0 l'air",
           "allergy_care": "Anti-Allergies",
           "auto": "Auto",
           "baby_care": "Soin b\u00e9b\u00e9",
@@ -2615,20 +2644,29 @@
           "cool_air": "Air froid",
           "cotton": "Coton",
           "cotton_dry": "S\u00e9chage coton",
+          "cotton_storage": "Coton pr\u00eat \u00e0 ranger",
+          "daily_wash": "Lavage quotidien",
+          "dark_clothes": "V\u00eatements fonc\u00e9s",
           "delicates": "D\u00e9licats",
           "down": "Duvet",
           "drum_clean": "Nettoyage du tambour",
           "duvet": "Couette",
           "eco": "\u00c9co",
           "eco_40_60": "Eco 40-60",
+          "extra_hygiene": "Hygi\u00e8ne renforc\u00e9e",
+          "fast89": "Fast89",
           "full_load": "Charge compl\u00e8te",
           "full_load_49": "Charge compl\u00e8te 49",
           "full_load_59": "Charge compl\u00e8te 59",
           "hand_wash": "Lavage \u00e0 la main",
           "ion_refresh": "Rafra\u00eechissement ionique",
+          "iron": "Repassage",
+          "jackets_coats": "Vestes/manteaux",
           "jeans": "Jeans",
           "mix": "Mixte",
           "pets": "Animaux",
+          "pillow": "Oreiller",
+          "plush_toys": "Peluches",
           "power_30": "Power 30",
           "power_39": "Power 39",
           "power_49": "Power 49",
@@ -2638,15 +2676,19 @@
           "rack_dry": "S\u00e9chage sur clayette",
           "refresh": "Rafra\u00eechir",
           "rinse_spin": "Rin\u00e7age + Essorage",
+          "sensitive": "D\u00e9licat",
           "shirts": "Chemises",
           "silk_delicate": "Soie/D\u00e9licat",
+          "sneakers_slippers": "Baskets/chaussons",
           "spin": "Essorage",
           "sportswear": "V\u00eatements de sport",
+          "standard": "Standard",
           "synthetic": "Synth\u00e9tique",
           "synthetic_dry": "S\u00e9chage synth\u00e9tique",
           "time": "Dur\u00e9e",
           "time_dry": "S\u00e9chage minut\u00e9",
           "towels": "Serviettes",
+          "underwear": "Sous-v\u00eatements",
           "warm_dry": "S\u00e9chage \u00e0 chaud",
           "wash_and_dry_49": "Lavage et s\u00e9chage 49",
           "wash_and_dry_60": "Lavage et s\u00e9chage 60",
@@ -2876,6 +2918,20 @@
           "800": "800 tr/min",
           "none": "Aucun",
           "off": "Arr\u00eat"
+        }
+      },
+      "stain_removal": {
+        "name": "D\u00e9tachage",
+        "state": {
+          "blood": "Sang",
+          "coffee": "Caf\u00e9",
+          "grass": "Herbe",
+          "juice": "Jus",
+          "milk": "Lait",
+          "oil": "Huile",
+          "soil": "Terre",
+          "sweat": "Transpiration",
+          "wine": "Vin"
         }
       },
       "steam_123": {
@@ -4467,7 +4523,6 @@
       "error_code": {
         "name": "Code erreur",
         "state": {
-          "clean_lint_filter": "Nettoyer le filtre \u00e0 peluches",
           "error_f01": "F01 - D\u00e9faut d'arriv\u00e9e d'eau",
           "error_f03": "F03 - D\u00e9faut de vidange d'eau",
           "error_f04": "F04 - D\u00e9faut du module \u00e9lectronique",
@@ -4482,6 +4537,7 @@
           "error_f18": "F18 - S\u00e9chage anormal",
           "error_f23": "F23 - D\u00e9faut du module \u00e9lectronique",
           "error_f24": "F24 - D\u00e9bordement du niveau d'eau",
+          "error_f29": "F29 - Alarme du filtre \u00e0 peluches",
           "none": "Aucun",
           "unbalance_alarm": "Alarme d\u00e9s\u00e9quilibre"
         }
@@ -8874,6 +8930,9 @@
       },
       "dose_assist_status": {
         "name": "Aide au dosage"
+      },
+      "downlight": {
+        "name": "\u00c9clairage du tambour"
       },
       "drum_illumination": {
         "name": "\u00c9clairage du tambour"

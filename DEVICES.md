@@ -108,6 +108,7 @@ have a feature-specific mapping file.
 | ATAG OXP8612D, CSX8412D    | Oven                     | 013              | [oven-bio24-craft](custom_components/connectlife/mappings/013-oven-bio24-craft.yaml)                       |
 | Hi8                        | Oven                     | 013              | [oven-hi8](custom_components/connectlife/mappings/013-oven-hi8.yaml)                                       |
 | W-DW50/60-22               | Dishwasher               | 015              | [000](custom_components/connectlife/mappings/015-000.yaml)                                                 |
+| Hisense HS693A90XADUK      | Dishwasher               | 015              | [dishwasher-50.2-cn-fs](custom_components/connectlife/mappings/015-dishwasher-50.2-cn-fs.yaml)             |
 | Gorenje GS673B60W          | Dishwasher               | 015              | [dishwasher-50.2f](custom_components/connectlife/mappings/015-dishwasher-50.2f.yaml)                       |
 |                            | Dishwasher               | 015              | [dishwasher-50.2t](custom_components/connectlife/mappings/015-dishwasher-50.2t.yaml)                       |
 | W-DW50/60-22               | Dishwasher               | 015              | [dishwasher-60.2](custom_components/connectlife/mappings/015-dishwasher-60.2.yaml)                         |
@@ -204,6 +205,7 @@ have a feature-specific mapping file.
 | Gorenje WNA94ARWIFI        | Washing machine          | 027              | [washing-machine-wm22](custom_components/connectlife/mappings/027-washing-machine-wm22.yaml)               |
 | Gorenje WNS14A4ATS         | Washing machine          | 027              | [washing-machine-wm23-ads](custom_components/connectlife/mappings/027-washing-machine-wm23-ads.yaml)       |
 | Gorenje WG486A21           | Washing machine          | 027              | [washing-machine-wm26-g400](custom_components/connectlife/mappings/027-washing-machine-wm26-g400.yaml)     |
+| ASKO W1094W                | Washing machine          | 027              | [washing-machine-wm86-classic](custom_components/connectlife/mappings/027-washing-machine-wm86-classic.yaml)|
 | ASKO W30964RW              | Washing machine          | 027              | [washing-machine-wm86-classic](custom_components/connectlife/mappings/027-washing-machine-wm86-classic.yaml)|
 | ASKO W3096CW               | Washing machine          | 027              | [washing-machine-wm86-classic](custom_components/connectlife/mappings/027-washing-machine-wm86-classic.yaml)|
 | ASKO W7096XW               | Washing machine          | 027              | [washing-machine-wm86-style](custom_components/connectlife/mappings/027-washing-machine-wm86-style.yaml)   |
@@ -223,6 +225,7 @@ have a feature-specific mapping file.
 |                            | Tumble dryer             | 030              | [1wk100248v0f](custom_components/connectlife/mappings/030-1wk100248v0f.yaml)                               |
 |                            | Tumble dryer             | 030              | [1wk100138v0w](custom_components/connectlife/mappings/030-1wk100138v0w.yaml)                               |
 | DPNA83W                    | Tumble dryer             | 032              | [000](custom_components/connectlife/mappings/032-000.yaml)                                                 |
+| DPNE83GNLWIFI/PL           | Tumble dryer             | 032              | [tumble-dryer-td22-b2plus](custom_components/connectlife/mappings/032-tumble-dryer-td22-b2plus.yaml)       |
 | Hisense RW3N122GSLF        | Wine cooler              | 034              | [1j0122z0035j](custom_components/connectlife/mappings/034-1j0122z0035j.yaml)                               |
 |                            | Induction hob            | 036              | [hob-midi-gmi24-better](custom_components/connectlife/mappings/036-hob-midi-gmi24-better.yaml)             |
 | Hisense Hi-Therma II       | Heat pump                | 044              | [000](custom_components/connectlife/mappings/044-000.yaml)                                                 |

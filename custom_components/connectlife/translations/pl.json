@@ -95,6 +95,15 @@
       "detergent_state": {
         "name": "Stan \u015brodka pior\u0105cego"
       },
+      "dryfilterremindflag": {
+        "name": "Wyczy\u015b\u0107 filtr k\u0142aczk\u00f3w"
+      },
+      "permanentremotestart": {
+        "name": "Sta\u0142e zdalne sterowanie"
+      },
+      "smart_dry_function": {
+        "name": "Automatyczne otwieranie drzwi"
+      },
       "softener_state": {
         "name": "Stan p\u0142ynu do p\u0142ukania"
       },
@@ -124,6 +133,17 @@
           "standard": "Standardowa dawka"
         }
       },
+      "downlight_lighttime": {
+        "name": "Czas o\u015bwietlenia b\u0119bna",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "Przypomnienie o czyszczeniu b\u0119bna (prania)"
+      },
       "dry_time": {
         "name": "Ustawienie suszenia",
         "state": {
@@ -136,26 +156,48 @@
       "extrarinsenum": {
         "name": "Liczba dodatkowych p\u0142uka\u0144"
       },
+      "screensavertime": {
+        "name": "Czas do wygaszenia ekranu",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Wybrany program",
         "state": {
+          "air_refresh": "Od\u015bwie\u017canie powietrzem",
           "allergy_care": "Program antyalergiczny",
           "auto": "Automatyczny",
           "baby_care": "Ubranka dzieci\u0119ce",
           "cool_air": "Ch\u0142odne powietrze",
           "cotton": "Bawe\u0142na",
           "cotton_dry": "Suszenie bawe\u0142ny",
+          "cotton_storage": "Bawe\u0142na do szafy",
+          "daily_wash": "Pranie codzienne",
+          "dark_clothes": "Ciemne ubrania",
           "drum_clean": "Czyszczenie b\u0119bna",
           "eco_40_60": "Eco 40\u201360",
+          "extra_hygiene": "Extra higiena",
+          "fast89": "Fast89",
           "full_load": "Pe\u0142ny wsad",
+          "iron": "Do prasowania",
+          "jackets_coats": "Kurtki/p\u0142aszcze",
+          "pillow": "Poduszki",
+          "plush_toys": "Pluszaki",
           "power_49": "Power 49",
           "power_speed_79": "Szybki 79",
           "quick_15": "Szybki 15 min",
           "refresh": "Od\u015bwie\u017canie",
           "rinse_spin": "P\u0142ukanie i wirowanie",
+          "sensitive": "Delikatne",
+          "sneakers_slippers": "Trampki/kapcie",
           "spin": "Wirowanie",
+          "standard": "Standard",
           "synthetic": "Syntetyki",
           "synthetic_dry": "Suszenie syntetyk\u00f3w",
+          "underwear": "Bielizna",
           "warm_dry": "Suszenie ciep\u0142e",
           "wash_and_dry_60": "Pranie i suszenie 60 min",
           "wool": "We\u0142na"
@@ -181,6 +223,20 @@
           "800": "800 obr./min",
           "none": "Bez wirowania",
           "off": "Wy\u0142\u0105czone"
+        }
+      },
+      "stain_removal": {
+        "name": "Usuwanie plam",
+        "state": {
+          "blood": "Krew",
+          "coffee": "Kawa",
+          "grass": "Trawa",
+          "juice": "Sok",
+          "milk": "Mleko",
+          "oil": "Olej",
+          "soil": "Ziemia",
+          "sweat": "Pot",
+          "wine": "Wino"
         }
       },
       "temperature": {
@@ -288,7 +344,6 @@
       "error_code": {
         "name": "Kod b\u0142\u0119du",
         "state": {
-          "clean_lint_filter": "Wyczy\u015b\u0107 filtr k\u0142aczk\u00f3w",
           "error_f01": "F01 \u2013 b\u0142\u0105d dop\u0142ywu wody",
           "error_f03": "F03 \u2013 b\u0142\u0105d odp\u0142ywu wody",
           "error_f04": "F04 \u2013 b\u0142\u0105d modu\u0142u elektronicznego",
@@ -303,6 +358,7 @@
           "error_f18": "F18 \u2013 b\u0142\u0105d suszenia",
           "error_f23": "F23 \u2013 b\u0142\u0105d modu\u0142u elektronicznego",
           "error_f24": "F24 \u2013 zbyt wysoki poziom wody",
+          "error_f29": "F29 \u2013 alarm filtra k\u0142aczk\u00f3w",
           "none": "Brak b\u0142\u0119du",
           "unbalance_alarm": "Alarm niewywa\u017cenia wsadu"
         }
@@ -375,7 +431,8 @@
         "name": "Czas do wygaszenia ekranu"
       },
       "selected_program_id": {
-        "name": "Wybrany program"
+        "name": "Wybrany program",
+        "state": {}
       },
       "selected_program_remaining_time_in_minutes": {
         "name": "Pozosta\u0142y czas programu"
@@ -465,6 +522,9 @@
       },
       "child_lock": {
         "name": "Blokada rodzicielska"
+      },
+      "downlight": {
+        "name": "O\u015bwietlenie b\u0119bna"
       },
       "extra_rinse": {
         "name": "Dodatkowe p\u0142ukanie"

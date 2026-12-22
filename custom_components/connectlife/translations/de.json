@@ -659,6 +659,9 @@
       "doorstatus": {
         "name": "T\u00fcr"
       },
+      "dryfilterremindflag": {
+        "name": "Flusensieb reinigen"
+      },
       "eco_mode": {
         "name": "ECO-Modus"
       },
@@ -1337,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Dauerhafte Topferkennung"
       },
+      "permanentremotestart": {
+        "name": "Dauerhafte Fernsteuerung"
+      },
       "preheat": {
         "name": "Vorheizen"
       },
@@ -1955,6 +1961,9 @@
       "sl6_status": {
         "name": "Zone 6 Status"
       },
+      "smart_dry_function": {
+        "name": "Automatische T\u00fcr\u00f6ffnung"
+      },
       "soft_pairing_setting": {
         "name": "Soft-Kopplung Einstellung"
       },
@@ -2425,12 +2434,23 @@
           "level_5": "Stufe 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Dauer der Trommelbeleuchtung",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Abpumpen",
         "state": {
           "pump": "Pumpe",
           "valve": "Ventil"
         }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "Erinnerung Trommelreinigung (W\u00e4schen)"
       },
       "dry_level": {
         "name": "Trocknungsstufe",
@@ -2606,10 +2626,19 @@
           "stop": "Stopp"
         }
       },
+      "screensavertime": {
+        "name": "Bildschirmschoner-Zeit",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Programm",
         "state": {
           "ai_super_wash": "KI-Superw\u00e4sche",
+          "air_refresh": "Luftauffrischung",
           "allergy_care": "Allergiepflege",
           "auto": "Automatisch",
           "baby_care": "Babyprogramm",
@@ -2618,20 +2647,29 @@
           "cool_air": "Kaltluft",
           "cotton": "Baumwolle",
           "cotton_dry": "Baumwolle trocken",
+          "cotton_storage": "Baumwolle schranktrocken",
+          "daily_wash": "T\u00e4gliche W\u00e4sche",
+          "dark_clothes": "Dunkle W\u00e4sche",
           "delicates": "Feinw\u00e4sche",
           "down": "Daunen",
           "drum_clean": "Trommelreinigung",
           "duvet": "Bettdecke",
           "eco": "Eco",
           "eco_40_60": "Eco 40-60",
+          "extra_hygiene": "Extra Hygiene",
+          "fast89": "Schnell 89",
           "full_load": "Volle Beladung",
           "full_load_49": "Volle Beladung 49'",
           "full_load_59": "Volle Beladung 59'",
           "hand_wash": "Handw\u00e4sche",
           "ion_refresh": "Ionen-Auffrischung",
+          "iron": "B\u00fcgeln",
+          "jackets_coats": "Jacken/M\u00e4ntel",
           "jeans": "Jeans",
           "mix": "Mischgewebe",
           "pets": "Haustiere",
+          "pillow": "Kopfkissen",
+          "plush_toys": "Pl\u00fcschtiere",
           "power_30": "Power 30'",
           "power_39": "Power 39'",
           "power_49": "Power 49'",
@@ -2641,15 +2679,19 @@
           "rack_dry": "Wollkorb",
           "refresh": "Auffrischen",
           "rinse_spin": "Sp\u00fclen & Schleudern",
+          "sensitive": "Sensitiv",
           "shirts": "Hemdprogramm",
           "silk_delicate": "Feinw\u00e4sche",
+          "sneakers_slippers": "Sneaker/Hausschuhe",
           "spin": "Schleudern",
           "sportswear": "Sportkleidung",
+          "standard": "Standard",
           "synthetic": "Synthetik",
           "synthetic_dry": "Synthetik trocken",
           "time": "Zeitprogramm",
           "time_dry": "Zeittrocknung",
           "towels": "Handt\u00fccher",
+          "underwear": "Unterw\u00e4sche",
           "warm_dry": "Warmtrocknen",
           "wash_and_dry_49": "Waschen und Trocknen 49'",
           "wash_and_dry_60": "Waschen und Trocknen 60'",
@@ -2879,6 +2921,20 @@
           "800": "800 U/min",
           "none": "Keine",
           "off": "Aus"
+        }
+      },
+      "stain_removal": {
+        "name": "Fleckenentfernung",
+        "state": {
+          "blood": "Blut",
+          "coffee": "Kaffee",
+          "grass": "Gras",
+          "juice": "Saft",
+          "milk": "Milch",
+          "oil": "\u00d6l",
+          "soil": "Erde",
+          "sweat": "Schwei\u00df",
+          "wine": "Wein"
         }
       },
       "steam_123": {
@@ -4503,7 +4559,6 @@
       "error_code": {
         "name": "Fehlercode",
         "state": {
-          "clean_lint_filter": "Flusensieb reinigen",
           "detergent_drawer_open": "Waschmittelschublade offen",
           "error_f01": "F01 - Fehler Wasserzulauf",
           "error_f03": "F03 - Fehler Abpumpen",
@@ -4526,6 +4581,7 @@
           "error_f22": "F22 - Fehler Kommunikation zwischen Modulen",
           "error_f23": "F23 - Fehler Elektronikmodul",
           "error_f24": "F24 - Wasserstand-\u00dcberlauf",
+          "error_f29": "F29 - Flusensieb-Alarm",
           "fan_fault_180": "L\u00fcfterfehler (180)",
           "fan_fault_181": "L\u00fcfterfehler (181)",
           "fan_fault_182": "L\u00fcfterfehler (182)",
@@ -8924,6 +8980,9 @@
       },
       "dose_assist_status": {
         "name": "Dosierhilfe"
+      },
+      "downlight": {
+        "name": "Trommelbeleuchtung"
       },
       "drum_illumination": {
         "name": "Trommellicht"

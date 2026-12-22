@@ -659,6 +659,9 @@
       "doorstatus": {
         "name": "Porta"
       },
+      "dryfilterremindflag": {
+        "name": "Pulire il filtro per lanugine"
+      },
       "eco_mode": {
         "name": "Modalit\u00e0 ECO"
       },
@@ -1337,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Rilevamento pentola permanente"
       },
+      "permanentremotestart": {
+        "name": "Controllo remoto permanente"
+      },
       "preheat": {
         "name": "Preriscaldamento"
       },
@@ -1955,6 +1961,9 @@
       "sl6_status": {
         "name": "Stato della zona 6"
       },
+      "smart_dry_function": {
+        "name": "Apertura automatica della porta"
+      },
       "soft_pairing_setting": {
         "name": "Impostazione accoppiamento assistito"
       },
@@ -2422,12 +2431,23 @@
           "level_5": "Livello 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Durata luce del cestello",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Scarico",
         "state": {
           "pump": "Pompa",
           "valve": "Valvola"
         }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "Promemoria pulizia cestello (lavaggi)"
       },
       "dry_level": {
         "name": "Livello di asciugatura",
@@ -2603,10 +2623,19 @@
           "stop": "Arresta"
         }
       },
+      "screensavertime": {
+        "name": "Tempo salvaschermo",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Seleziona programma",
         "state": {
           "ai_super_wash": "Super lavaggio IA",
+          "air_refresh": "Rinfresco ad aria",
           "allergy_care": "Anti-allergie",
           "auto": "Auto",
           "baby_care": "Bambino",
@@ -2615,20 +2644,29 @@
           "cool_air": "Aria fredda",
           "cotton": "Cotone",
           "cotton_dry": "Cotone asciutto",
+          "cotton_storage": "Conservazione cotone",
+          "daily_wash": "Lavaggio quotidiano",
+          "dark_clothes": "Capi scuri",
           "delicates": "Delicati",
           "down": "Piumini",
           "drum_clean": "Pulizia cestello",
           "duvet": "Piumino",
           "eco": "Eco",
           "eco_40_60": "Eco 40-60",
+          "extra_hygiene": "Igiene extra",
+          "fast89": "Veloce 89",
           "full_load": "Carico completo",
           "full_load_49": "Carico completo 49",
           "full_load_59": "Carico completo 59",
           "hand_wash": "Lavaggio a mano",
           "ion_refresh": "Rinfresco a ioni",
+          "iron": "Stiratura",
+          "jackets_coats": "Giacche/cappotti",
           "jeans": "Jeans",
           "mix": "Misto",
           "pets": "Animali domestici",
+          "pillow": "Cuscino",
+          "plush_toys": "Peluche",
           "power_30": "Power 30",
           "power_39": "Power 39",
           "power_49": "Power 49",
@@ -2638,15 +2676,19 @@
           "rack_dry": "Asciugatura su griglia",
           "refresh": "Rinfresca",
           "rinse_spin": "Risciacquo + centrifuga",
+          "sensitive": "Delicati",
           "shirts": "Camice",
           "silk_delicate": "Seta/Delicati",
+          "sneakers_slippers": "Sneaker/pantofole",
           "spin": "Centrifuga",
           "sportswear": "Sport",
+          "standard": "Standard",
           "synthetic": "Sintetico",
           "synthetic_dry": "Asciugatura sintetici",
           "time": "Tempo",
           "time_dry": "Asciugatura a tempo",
           "towels": "Asciugamani",
+          "underwear": "Biancheria intima",
           "warm_dry": "Asciugatura calda",
           "wash_and_dry_49": "Lavaggio e asciugatura 49",
           "wash_and_dry_60": "Lavaggio e asciugatura 60",
@@ -2876,6 +2918,20 @@
           "800": "800 giri/min",
           "none": "Nessuno",
           "off": "Off"
+        }
+      },
+      "stain_removal": {
+        "name": "Rimozione macchie",
+        "state": {
+          "blood": "Sangue",
+          "coffee": "Caff\u00e8",
+          "grass": "Erba",
+          "juice": "Succo",
+          "milk": "Latte",
+          "oil": "Olio",
+          "soil": "Terra",
+          "sweat": "Sudore",
+          "wine": "Vino"
         }
       },
       "steam_123": {
@@ -4467,7 +4523,6 @@
       "error_code": {
         "name": "Codice di errore",
         "state": {
-          "clean_lint_filter": "Pulire il filtro per lanugine",
           "error_f01": "F01 - Guasto entrata acqua",
           "error_f03": "F03 - Guasto scarico acqua",
           "error_f04": "F04 - Guasto del modulo elettronico",
@@ -4482,6 +4537,7 @@
           "error_f18": "F18 - Asciugatura anomala",
           "error_f23": "F23 - Guasto del modulo elettronico",
           "error_f24": "F24 - Troppopieno livello acqua",
+          "error_f29": "F29 - Allarme filtro per lanugine",
           "none": "Nessuno",
           "unbalance_alarm": "Allarme di squilibrio"
         }
@@ -8874,6 +8930,9 @@
       },
       "dose_assist_status": {
         "name": "Assistenza dosaggio"
+      },
+      "downlight": {
+        "name": "Luce del cestello"
       },
       "drum_illumination": {
         "name": "Luce cestello"

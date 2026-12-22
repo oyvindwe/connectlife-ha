@@ -184,8 +184,12 @@
         },
         "local": {
           "type": "boolean",
-          "description": "Keep the value in Home Assistant instead of reading it from the device. The entity is created from the mapping, setting it sends nothing, and its value is sent along with commands that include it. Only on number.",
+          "description": "Keep the value in Home Assistant instead of reading it from the device. The entity is created from the mapping, setting it sends nothing, and its value is sent along with commands that include it. On number and select.",
           "default": false
+        },
+        "local_when": {
+          "$ref": "#/$defs/AvailableWhen",
+          "description": "For a local select: map of property name to allowed value or list of allowed values. The value is kept in Home Assistant while every listed property has an allowed value, and follows the device otherwise, e.g. a program chosen before start that shows the running program while running."
         },
         "disable": {
           "type": "boolean",
@@ -438,6 +442,22 @@
           },
           "description": "Map of integer to string."
         },
+        "options_from_system_data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "name_id"],
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Field in the device's program table with the value the property reports."
+            },
+            "name_id": {
+              "type": "string",
+              "description": "Field in the device's program table with the program's name id."
+            }
+          },
+          "description": "Key the options by name id instead of by value, and translate them with the device's own program table (system data)."
+        },
         "unknown_value": {
           "$ref": "#/$defs/UnknownValue"
         },
@@ -547,12 +567,31 @@
     "Include": {
       "type": "array",
       "items": {
-        "type": "string"
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "property": {
+                "type": "string",
+                "description": "Status property name."
+              },
+              "when": {
+                "$ref": "#/$defs/AvailableWhen",
+                "description": "Map of property name to allowed value or list of allowed values. The property is only sent along when every listed property currently has an allowed value, e.g. a setting the device rejects in some modes."
+              }
+            },
+            "required": ["property", "when"]
+          }
+        ]
       },
       "minItems": 1,
       "uniqueItems": true,
       "title": "Include",
-      "description": "Status property names. Properties without a current value, or whose value is the unavailable or unknown_value sentinel, are skipped."
+      "description": "Status property names, or {property, when} entries to send a property along only in some device states. Properties without a current value, or whose value is the unavailable or unknown_value sentinel, are skipped."
     },
     "CombineSource": {
       "type": "object",

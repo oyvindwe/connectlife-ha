@@ -43,11 +43,11 @@ async def async_get_config_entry_diagnostics(
 ) -> dict[str, Any]:
     """Return diagnostics for all appliances of a config entry."""
     coordinator: ConnectLifeCoordinator = hass.data[DOMAIN][entry.entry_id]
-    # The property list is per feature code, so fetch it once for identical appliances.
-    property_lists: dict[str, Any] = {}
+    # The property and function lists are per feature code, so fetch them once for identical appliances.
+    per_feature_code: dict[str, Any] = {}
     return {
         "appliances": [
-            await _appliance_diagnostics(hass, entry, coordinator.api, appliance, property_lists)
+            await _appliance_diagnostics(hass, entry, coordinator.api, appliance, per_feature_code)
             for appliance in coordinator.data.values()
         ],
     }
@@ -71,12 +71,13 @@ async def _appliance_diagnostics(
         entry: ConfigEntry,
         api: ConnectLifeApi,
         appliance: ConnectLifeAppliance,
-        property_lists: dict[str, Any] | None = None,
+        per_feature_code: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Appliance status and how it is mapped, without device IDs or names."""
     type_code = appliance.device_type_code
     feature_code = appliance.device_feature_code
     mapping = DeviceMappings.get_mapping(appliance)
+    cache = {} if per_feature_code is None else per_feature_code
     # Unmapped properties resolve to the mapping's default entry, whose name
     # does not match the status key.
     unmapped = sorted(
@@ -111,7 +112,22 @@ async def _appliance_diagnostics(
         "system_data": await _device_request(appliance, lambda: api.query_system_data(appliance.puid)),
         "self_check": await _device_request(appliance, lambda: api.get_self_check(appliance.puid)),
         "hour_power": await _device_request(appliance, lambda: api.get_hour_power(appliance.puid)),
-        "property_list": await _property_list(api, appliance, {} if property_lists is None else property_lists),
+        "property_list": await _per_feature_code(
+            appliance,
+            cache,
+            "property_list",
+            lambda: api.get_property_list(type_code, feature_code),
+        ),
+        "function_list": await _per_feature_code(
+            appliance,
+            cache,
+            "function_list",
+            lambda: api.get_function_list(type_code, feature_code),
+        ),
+        "device_function_list": await _device_request(
+            appliance,
+            lambda: api.get_device_function_list(appliance.puid, appliance.device_id, appliance.wifi_id),
+        ),
         "statistics": _statistics(hass, entry, appliance, mapping.statistics_source),
     }, TO_REDACT)
 
@@ -161,16 +177,20 @@ async def _device_request(
     return _redact_values(response, identifiers)
 
 
-async def _property_list(
-        api: ConnectLifeApi, appliance: ConnectLifeAppliance, cache: dict[str, Any]
+async def _per_feature_code(
+        appliance: ConnectLifeAppliance,
+        cache: dict[str, Any],
+        kind: str,
+        request: Callable[[], Awaitable[Any]],
 ) -> Any:
-    """The feature code's property list: readable/writable, value lists and ranges."""
-    key = f"{appliance.device_type_code}-{appliance.device_feature_code}"
+    """A response that is the same for every appliance with the feature code, fetched once.
+
+    The property list tells which properties are readable/writable, with value lists and
+    ranges; the function lists name property values, such as programs.
+    """
+    key = f"{kind}:{appliance.device_type_code}-{appliance.device_feature_code}"
     if key not in cache:
-        cache[key] = await _device_request(
-            appliance,
-            lambda: api.get_property_list(appliance.device_type_code, appliance.device_feature_code),
-        )
+        cache[key] = await _device_request(appliance, request)
     return cache[key]
 
 

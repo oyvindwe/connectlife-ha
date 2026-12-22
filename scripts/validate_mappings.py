@@ -188,10 +188,10 @@ def _check_finish_time(filename, merged_entry):
 
 
 def _check_local(filename, merged_entry):
-    """``local`` is only supported on number entities; elsewhere it's ignored with a warning at runtime."""
-    if not merged_entry.get('local') or 'number' in merged_entry:
+    """``local`` is only supported on number and select entities; elsewhere it's ignored with a warning at runtime."""
+    if not merged_entry.get('local') or 'number' in merged_entry or 'select' in merged_entry:
         return None
-    return f"{filename}: property '{merged_entry['property']}' is local, which is only supported on number."
+    return f"{filename}: property '{merged_entry['property']}' is local, which is only supported on number and select."
 
 
 CHECKS = (
@@ -216,7 +216,8 @@ def _check_includes(filename, properties, buttons):
               for p in properties.values()]
     owners += [(f"button '{b['key']}'", None, b.get('include') or []) for b in buttons]
     for owner, own_name, include in owners:
-        for name in include:
+        for item in include:
+            name = item['property'] if isinstance(item, dict) else item
             prop = properties.get(name)
             if name == own_name:
                 problem = "includes itself"

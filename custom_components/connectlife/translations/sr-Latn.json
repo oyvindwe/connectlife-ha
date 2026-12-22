@@ -659,6 +659,9 @@
       "doorstatus": {
         "name": "Vrata"
       },
+      "dryfilterremindflag": {
+        "name": "O\u010distite filter za dla\u010dice"
+      },
       "eco_mode": {
         "name": "Eko re\u017eim"
       },
@@ -1337,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Detekcija stalnog posu\u0111a"
       },
+      "permanentremotestart": {
+        "name": "Trajno daljinsko upravljanje"
+      },
       "preheat": {
         "name": "Predgrevanje"
       },
@@ -1955,6 +1961,9 @@
       "sl6_status": {
         "name": "Zona 6 \u2013 status"
       },
+      "smart_dry_function": {
+        "name": "Automatsko otvaranje vrata"
+      },
       "soft_pairing_setting": {
         "name": "Pode\u0161avanje mekog uparivanja"
       },
@@ -2425,12 +2434,23 @@
           "level_5": "Nivo 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Trajanje osvetljenja bubnja",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Pra\u017enjenje",
         "state": {
           "pump": "Pumpa",
           "valve": "Ventil"
         }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "Podsetnik za \u010di\u0161\u0107enje bubnja (pranja)"
       },
       "dry_level": {
         "name": "Nivo su\u0161enja",
@@ -2606,10 +2626,19 @@
           "stop": "Stop"
         }
       },
+      "screensavertime": {
+        "name": "Vreme \u010duvara ekrana",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Izabrani program",
         "state": {
           "ai_super_wash": "AI super pranje",
+          "air_refresh": "Osve\u017eavanje vazduhom",
           "allergy_care": "Briga o alergijama",
           "auto": "Automatski",
           "baby_care": "Briga o bebama",
@@ -2618,20 +2647,29 @@
           "cool_air": "Hladan vazduh",
           "cotton": "Pamuk",
           "cotton_dry": "Pamuk \u2013 su\u0161enje",
+          "cotton_storage": "Pamuk \u2013 skladi\u0161tenje",
+          "daily_wash": "Dnevno pranje",
+          "dark_clothes": "Tamna ode\u0107a",
           "delicates": "Delikatno",
           "down": "Perje",
           "drum_clean": "\u010ci\u0161\u0107enje bubnja",
           "duvet": "Jorgan",
           "eco": "Eko",
           "eco_40_60": "Eko 40-60",
+          "extra_hygiene": "Ekstra higijena",
+          "fast89": "Brzo 89",
           "full_load": "Puni kapacitet",
           "full_load_49": "Puni kapacitet 49",
           "full_load_59": "Puni kapacitet 59",
           "hand_wash": "Ru\u010dno pranje",
           "ion_refresh": "Osvje\u017eavanje jonima",
+          "iron": "Peglanje",
+          "jackets_coats": "Jakne/kaputi",
           "jeans": "Farmerke",
           "mix": "Me\u0161ano",
           "pets": "Ku\u0107ni ljubimci",
+          "pillow": "Jastuk",
+          "plush_toys": "Pli\u0161ane igra\u010dke",
           "power_30": "Power 30",
           "power_39": "Power 39",
           "power_49": "Power 49",
@@ -2641,15 +2679,19 @@
           "rack_dry": "Su\u0161enje na re\u0161etki",
           "refresh": "Osvje\u017eavanje",
           "rinse_spin": "Ispiranje + centrifuga",
+          "sensitive": "Osetljivo",
           "shirts": "Ko\u0161ulje",
           "silk_delicate": "Svila/Delikatno",
+          "sneakers_slippers": "Patike/papu\u010de",
           "spin": "Centrifuga",
           "sportswear": "Sportska ode\u0107a",
+          "standard": "Standardno",
           "synthetic": "Sintetika",
           "synthetic_dry": "Sintetika \u2013 su\u0161enje",
           "time": "Vreme",
           "time_dry": "Vremensko su\u0161enje",
           "towels": "Pe\u0161kiri",
+          "underwear": "Donji ve\u0161",
           "warm_dry": "Toplo su\u0161enje",
           "wash_and_dry_49": "Pranje i su\u0161enje 49",
           "wash_and_dry_60": "Pranje i su\u0161enje 60",
@@ -2879,6 +2921,20 @@
           "800": "800 RPM",
           "none": "Ni\u0161ta",
           "off": "Isklju\u010deno"
+        }
+      },
+      "stain_removal": {
+        "name": "Uklanjanje mrlja",
+        "state": {
+          "blood": "Krv",
+          "coffee": "Kafa",
+          "grass": "Trava",
+          "juice": "Sok",
+          "milk": "Mleko",
+          "oil": "Ulje",
+          "soil": "Zemlja",
+          "sweat": "Znoj",
+          "wine": "Vino"
         }
       },
       "steam_123": {
@@ -4470,7 +4526,6 @@
       "error_code": {
         "name": "Kod gre\u0161ke",
         "state": {
-          "clean_lint_filter": "O\u010distite filter za dla\u010dice",
           "error_f01": "F01 - Gre\u0161ka dotoka vode",
           "error_f03": "F03 - Gre\u0161ka odvodnje vode",
           "error_f04": "F04 - Gre\u0161ka elektronskog modula",
@@ -4485,6 +4540,7 @@
           "error_f18": "F18 - Nenormalno su\u0161enje",
           "error_f23": "F23 - Gre\u0161ka elektronskog modula",
           "error_f24": "F24 - Prelivanje nivoa vode",
+          "error_f29": "F29 - Alarm filtera za dla\u010dice",
           "none": "Ni\u0161ta",
           "unbalance_alarm": "Alarm neravnote\u017ee"
         }
@@ -8877,6 +8933,9 @@
       },
       "dose_assist_status": {
         "name": "Pomo\u0107 pri doziranju"
+      },
+      "downlight": {
+        "name": "Osvetljenje bubnja"
       },
       "drum_illumination": {
         "name": "Osvetljenje bubnja"

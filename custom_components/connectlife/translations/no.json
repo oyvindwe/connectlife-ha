@@ -659,6 +659,9 @@
       "doorstatus": {
         "name": "D\u00f8r"
       },
+      "dryfilterremindflag": {
+        "name": "Rengj\u00f8r lofilteret"
+      },
       "eco_mode": {
         "name": "Eco-modus"
       },
@@ -1337,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Permanent grytedeteksjon"
       },
+      "permanentremotestart": {
+        "name": "Permanent fjernstyring"
+      },
       "preheat": {
         "name": "Forvarming"
       },
@@ -1955,6 +1961,9 @@
       "sl6_status": {
         "name": "Sone 6 status"
       },
+      "smart_dry_function": {
+        "name": "Automatisk d\u00f8r\u00e5pning"
+      },
       "soft_pairing_setting": {
         "name": "Innstilling for myk paring"
       },
@@ -2422,12 +2431,23 @@
           "level_5": "Niv\u00e5 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Varighet for trommellys",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Tapp ut",
         "state": {
           "pump": "Pumpe",
           "valve": "Ventil"
         }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "P\u00e5minnelse om trommelrens (vasker)"
       },
       "dry_level": {
         "name": "T\u00f8rkeniv\u00e5",
@@ -2603,10 +2623,19 @@
           "stop": "Stopp"
         }
       },
+      "screensavertime": {
+        "name": "Skjermsparertid",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Valgt program",
         "state": {
           "ai_super_wash": "AI supervask",
+          "air_refresh": "Luftfriskning",
           "allergy_care": "Allergipleie",
           "auto": "Auto",
           "baby_care": "Babypleie",
@@ -2615,20 +2644,29 @@
           "cool_air": "Kald luft",
           "cotton": "Bomull",
           "cotton_dry": "Bomull t\u00f8rk",
+          "cotton_storage": "Bomull lagring",
+          "daily_wash": "Daglig vask",
+          "dark_clothes": "M\u00f8rke kl\u00e6r",
           "delicates": "Finvask",
           "down": "Dun",
           "drum_clean": "Trommelrens",
           "duvet": "Dyne",
           "eco": "Eco",
           "eco_40_60": "Eco 40 60",
+          "extra_hygiene": "Ekstra hygiene",
+          "fast89": "Fast89",
           "full_load": "Full kapasitet",
           "full_load_49": "Full kapasitet 49",
           "full_load_59": "Full kapasitet 59",
           "hand_wash": "H\u00e5ndvask",
           "ion_refresh": "Ione-oppfriskning",
+          "iron": "Stryking",
+          "jackets_coats": "Jakker/k\u00e5per",
           "jeans": "Jeans",
           "mix": "Mix",
           "pets": "Kj\u00e6ledyr",
+          "pillow": "Pute",
+          "plush_toys": "Kosedyr",
           "power_30": "Power 30",
           "power_39": "Power 39",
           "power_49": "Power 49",
@@ -2638,15 +2676,19 @@
           "rack_dry": "Henget\u00f8rt",
           "refresh": "Oppfrisk",
           "rinse_spin": "Skyll og sentrifuger",
+          "sensitive": "Sensitiv",
           "shirts": "Skjorter",
           "silk_delicate": "Silke/Finvask",
+          "sneakers_slippers": "Joggesko/t\u00f8fler",
           "spin": "Sentrifugering",
           "sportswear": "Sportst\u00f8y",
+          "standard": "Standard",
           "synthetic": "Syntet",
           "synthetic_dry": "Syntet t\u00f8rk",
           "time": "Tid",
           "time_dry": "Tidst\u00f8rk",
           "towels": "H\u00e5ndkl\u00e6r",
+          "underwear": "Undert\u00f8y",
           "warm_dry": "Varmt\u00f8rk",
           "wash_and_dry_49": "Vask og t\u00f8rk 49",
           "wash_and_dry_60": "Vask og t\u00f8rk 60",
@@ -2876,6 +2918,20 @@
           "800": "800 o/min",
           "none": "Ingen",
           "off": "Av"
+        }
+      },
+      "stain_removal": {
+        "name": "Flekkfjerning",
+        "state": {
+          "blood": "Blod",
+          "coffee": "Kaffe",
+          "grass": "Gress",
+          "juice": "Juice",
+          "milk": "Melk",
+          "oil": "Olje",
+          "soil": "Jord",
+          "sweat": "Svette",
+          "wine": "Vin"
         }
       },
       "steam_123": {
@@ -4467,7 +4523,6 @@
       "error_code": {
         "name": "Feilkode",
         "state": {
-          "clean_lint_filter": "Rengj\u00f8r lofilteret",
           "error_f01": "F01 \u2013 Feil ved vanninntak",
           "error_f03": "F03 \u2013 Feil ved vannavl\u00f8p",
           "error_f04": "F04 \u2013 Feil i elektronisk modul",
@@ -4482,6 +4537,7 @@
           "error_f18": "F18 \u2013 Unormal t\u00f8rking",
           "error_f23": "F23 \u2013 Feil i elektronisk modul",
           "error_f24": "F24 \u2013 Vanniv\u00e5overflyt",
+          "error_f29": "F29 \u2013 Lofilteralarm",
           "none": "Ingen",
           "unbalance_alarm": "Ubalansealarm"
         }
@@ -8874,6 +8930,9 @@
       },
       "dose_assist_status": {
         "name": "Doseringshjelper"
+      },
+      "downlight": {
+        "name": "Trommellys"
       },
       "drum_illumination": {
         "name": "Trommellys"

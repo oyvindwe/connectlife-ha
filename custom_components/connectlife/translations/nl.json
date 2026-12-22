@@ -659,6 +659,9 @@
       "doorstatus": {
         "name": "Deur"
       },
+      "dryfilterremindflag": {
+        "name": "Pluizenfilter reinigen"
+      },
       "eco_mode": {
         "name": "ECO-modus"
       },
@@ -1337,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Permanente pandetectie"
       },
+      "permanentremotestart": {
+        "name": "Permanente bediening op afstand"
+      },
       "preheat": {
         "name": "Voorverwarmen"
       },
@@ -1955,6 +1961,9 @@
       "sl6_status": {
         "name": "Zone 6 status"
       },
+      "smart_dry_function": {
+        "name": "Automatische deuropening"
+      },
       "soft_pairing_setting": {
         "name": "Instelling soft pairing"
       },
@@ -2422,12 +2431,23 @@
           "level_5": "Niveau 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Duur trommelverlichting",
+        "state": {
+          "1_min": "1 minuut",
+          "2_min": "2 minuten",
+          "3_min": "3 minuten"
+        }
+      },
       "drain": {
         "name": "Afvoeren",
         "state": {
           "pump": "Pomp",
           "valve": "Klep"
         }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "Herinnering trommelreiniging (wasbeurten)"
       },
       "dry_level": {
         "name": "Droogniveau",
@@ -2603,10 +2623,19 @@
           "stop": "Stoppen"
         }
       },
+      "screensavertime": {
+        "name": "Schermbeveiligingstijd",
+        "state": {
+          "2_min": "2 minuten",
+          "4_min": "4 minuten",
+          "6_min": "6 minuten"
+        }
+      },
       "selected_program_id": {
         "name": "Geselecteerd programma",
         "state": {
           "ai_super_wash": "AI-superwas",
+          "air_refresh": "Luchtopfrissing",
           "allergy_care": "Allergy Care",
           "auto": "Automatisch",
           "baby_care": "Baby Care",
@@ -2615,20 +2644,29 @@
           "cool_air": "Koele lucht",
           "cotton": "Katoen",
           "cotton_dry": "Katoen droog",
+          "cotton_storage": "Katoen opslag",
+          "daily_wash": "Dagelijkse was",
+          "dark_clothes": "Donkere was",
           "delicates": "Delicaat",
           "down": "Dons",
           "drum_clean": "Trommelreiniging",
           "duvet": "Dekbed",
           "eco": "Eco",
           "eco_40_60": "Eco 40-60",
+          "extra_hygiene": "Extra hygi\u00ebne",
+          "fast89": "Snel 89'",
           "full_load": "Volle lading",
           "full_load_49": "Volle lading 49'",
           "full_load_59": "Volle lading 59'",
           "hand_wash": "Handwas",
           "ion_refresh": "Ion Refresh",
+          "iron": "Strijken",
+          "jackets_coats": "Jassen",
           "jeans": "Spijkerbroeken",
           "mix": "Gemengd",
           "pets": "Huisdieren",
+          "pillow": "Kussen",
+          "plush_toys": "Knuffels",
           "power_30": "Power 30'",
           "power_39": "Power 39",
           "power_49": "Power 49",
@@ -2638,15 +2676,19 @@
           "rack_dry": "Rekdrogen",
           "refresh": "Opfrissen",
           "rinse_spin": "Spoelen & centrifugeren",
+          "sensitive": "Gevoelig",
           "shirts": "Overhemden",
           "silk_delicate": "Zijde/Delicaat",
+          "sneakers_slippers": "Sneakers/pantoffels",
           "spin": "Centrifugeren",
           "sportswear": "Sportkleding",
+          "standard": "Standaard",
           "synthetic": "Synthetisch",
           "synthetic_dry": "Synthetisch droog",
           "time": "Tijd",
           "time_dry": "Tijddrogen",
           "towels": "Handdoeken",
+          "underwear": "Ondergoed",
           "warm_dry": "Warm drogen",
           "wash_and_dry_49": "Wassen en drogen 49'",
           "wash_and_dry_60": "Wassen en drogen 60'",
@@ -2876,6 +2918,20 @@
           "800": "800 toeren",
           "none": "Geen",
           "off": "Uit"
+        }
+      },
+      "stain_removal": {
+        "name": "Vlekken verwijderen",
+        "state": {
+          "blood": "Bloed",
+          "coffee": "Koffie",
+          "grass": "Gras",
+          "juice": "Sap",
+          "milk": "Melk",
+          "oil": "Olie",
+          "soil": "Aarde",
+          "sweat": "Zweet",
+          "wine": "Wijn"
         }
       },
       "steam_123": {
@@ -4467,7 +4523,6 @@
       "error_code": {
         "name": "Foutmelding",
         "state": {
-          "clean_lint_filter": "Pluizenfilter reinigen",
           "error_f01": "F01 - Watertoevoer fout",
           "error_f03": "F03 - Waterafvoer fout",
           "error_f04": "F04 - Fout elektrische module",
@@ -4482,6 +4537,7 @@
           "error_f18": "F18 - Abnormaal drogen",
           "error_f23": "F23 - Fout elektrische module",
           "error_f24": "F24 - Wateroverlooppeil bereikt",
+          "error_f29": "F29 - Pluizenfilteralarm",
           "none": "Geen",
           "unbalance_alarm": "Onbalansalarm"
         }
@@ -8874,6 +8930,9 @@
       },
       "dose_assist_status": {
         "name": "Doseerhulp"
+      },
+      "downlight": {
+        "name": "Trommelverlichting"
       },
       "drum_illumination": {
         "name": "Trommelverlichting"

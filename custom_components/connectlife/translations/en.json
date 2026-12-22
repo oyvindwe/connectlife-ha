@@ -659,6 +659,9 @@
       "doorstatus": {
         "name": "Door"
       },
+      "dryfilterremindflag": {
+        "name": "Clean lint filter"
+      },
       "eco_mode": {
         "name": "ECO mode"
       },
@@ -1337,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Permanent pot detection"
       },
+      "permanentremotestart": {
+        "name": "Permanent remote control"
+      },
       "preheat": {
         "name": "Preheat"
       },
@@ -1955,6 +1961,9 @@
       "sl6_status": {
         "name": "Zone 6 status"
       },
+      "smart_dry_function": {
+        "name": "Auto door open"
+      },
       "soft_pairing_setting": {
         "name": "Soft pairing setting"
       },
@@ -2440,6 +2449,9 @@
           "valve": "Valve"
         }
       },
+      "drumcleancycle_runsnumber": {
+        "name": "Drum clean reminder (washes)"
+      },
       "dry_level": {
         "name": "Drying level",
         "state": {
@@ -2627,6 +2639,7 @@
         "name": "Selected program",
         "state": {
           "ai_super_wash": "AI super wash",
+          "air_refresh": "Air refresh",
           "allergy_care": "Allergy care",
           "auto": "Auto",
           "baby_care": "Baby care",
@@ -2635,21 +2648,29 @@
           "cool_air": "Cool air",
           "cotton": "Cotton",
           "cotton_dry": "Cotton dry",
+          "cotton_storage": "Cotton storage",
+          "daily_wash": "Daily wash",
+          "dark_clothes": "Dark clothes",
           "delicates": "Delicates",
-          "denim": "Denim",
           "down": "Down",
           "drum_clean": "Drum clean",
           "duvet": "Duvet",
           "eco": "Eco",
           "eco_40_60": "Eco 40-60",
+          "extra_hygiene": "Extra hygiene",
+          "fast89": "Fast 89",
           "full_load": "Full load",
           "full_load_49": "Full load 49",
           "full_load_59": "Full load 59",
           "hand_wash": "Hand wash",
           "ion_refresh": "Ion refresh",
+          "iron": "Iron",
+          "jackets_coats": "Jackets coats",
           "jeans": "Jeans",
           "mix": "Mix",
           "pets": "Pets",
+          "pillow": "Pillow",
+          "plush_toys": "Plush toys",
           "power_30": "Power 30",
           "power_39": "Power 39",
           "power_49": "Power 49",
@@ -2659,16 +2680,19 @@
           "rack_dry": "Rack dry",
           "refresh": "Refresh",
           "rinse_spin": "Rinse + spin",
+          "sensitive": "Sensitive",
           "shirts": "Shirts",
           "silk_delicate": "Silk/Delicate",
+          "sneakers_slippers": "Sneakers slippers",
           "spin": "Spin",
           "sportswear": "Sportswear",
+          "standard": "Standard",
           "synthetic": "Synthetics",
           "synthetic_dry": "Synthetic dry",
           "time": "Time",
           "time_dry": "Time dry",
           "towels": "Towels",
-          "turbo_speed": "Turbo speed",
+          "underwear": "Underwear",
           "warm_dry": "Warm dry",
           "wash_and_dry_49": "Wash and dry 49",
           "wash_and_dry_60": "Wash and dry 60",
@@ -2898,6 +2922,20 @@
           "800": "800 RPM",
           "none": "None",
           "off": "Off"
+        }
+      },
+      "stain_removal": {
+        "name": "Stain removal",
+        "state": {
+          "blood": "Blood",
+          "coffee": "Coffee",
+          "grass": "Grass",
+          "juice": "Juice",
+          "milk": "Milk",
+          "oil": "Oil",
+          "soil": "Soil",
+          "sweat": "Sweat",
+          "wine": "Wine"
         }
       },
       "steam_123": {
@@ -4522,7 +4560,6 @@
       "error_code": {
         "name": "Error code",
         "state": {
-          "clean_lint_filter": "Clean lint filter",
           "detergent_drawer_open": "Detergent drawer open",
           "error_f01": "F01 - Water inflow fault",
           "error_f03": "F03 - Water drain fault",
@@ -4545,6 +4582,7 @@
           "error_f22": "F22 - Module communication fault",
           "error_f23": "F23 - Electronic module fault",
           "error_f24": "F24 - Water level overflow",
+          "error_f29": "F29 - Lint filter alarm",
           "fan_fault_180": "Fan fault (180)",
           "fan_fault_181": "Fan fault (181)",
           "fan_fault_182": "Fan fault (182)",
@@ -8943,6 +8981,9 @@
       },
       "dose_assist_status": {
         "name": "Dose assist"
+      },
+      "downlight": {
+        "name": "Drum light"
       },
       "drum_illumination": {
         "name": "Drum light"
