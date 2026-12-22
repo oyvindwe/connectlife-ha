@@ -80,3 +80,11 @@ properties:
         2: 2_min
         4: 4_min
         6: 6_min
+  - property: Steam
+    # Hidden in 030.yaml. Tested by the owner with connectlife.update: the dryer keeps 1 (it resets the other
+    # options from the property list it doesn't have, e.g. Night_Dry, Ion_Refresh and UV_Sterilization, to 0).
+    # Turning it on switched dry_time from extra dry to wardrobe, and back when turned off.
+    hide: false
+    icon: mdi:weather-fog
+    switch:
+      device_class: switch
