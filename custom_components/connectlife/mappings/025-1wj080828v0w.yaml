@@ -1,0 +1,89 @@
+# Hisense washer-dryer, app name WD3S8014-PVW002-001 (025-1wj080828v0w)
+# The same app name as 025-1wfx0800019v. The programs, drying settings and extra rinses are the ones in this device's
+# function list, which match that model.
+#
+# ApplicationPermissions is 3 with remote control on and 1 (monitoring only) without it. Verified in standby with remote
+# control on: writing the program, extra rinse count, drying setting and delay end time (0 cancels) is applied, and the
+# machine recalculates the program or remaining time.
+properties:
+  - property: Current_program_phase
+    # Values from this device's property list. 1, 3, 4, 7, 8 and 10 seen during washes, 11 as soon as a delay is set.
+    sensor:
+      read_only: true
+      device_class: enum
+      options:
+        0: not_available
+        1: weigh
+        2: prewash
+        3: wash
+        4: rinsing
+        5: softening
+        6: anti_crease
+        7: spinning
+        8: drying
+        9: ventilating
+        10: finished
+        11: delay
+
+  - property: Selected_program_ID
+    select:
+      options:
+        1: cotton_dry
+        2: synthetic_dry
+        4: refresh
+        5: allergy_care
+        6: drum_clean
+        7: cotton
+        8: synthetic
+        9: eco_40_60
+        10: wool
+        11: quick_15
+        14: spin
+        16: baby_care
+        20: rinse_spin
+        22: wash_and_dry_60
+        41: power_49
+        42: auto
+
+  - property: dry_time
+    # 1-3 are dryness levels, from 30 up a drying time in minutes. 40 and 50 are only used by Refresh.
+    select:
+      options:
+        0: "off"
+        1: iron
+        2: cupboard
+        3: extra_dry
+        30: "30"
+        40: "40"
+        50: "50"
+        60: "60"
+        90: "90"
+        120: "120"
+        180: "180"
+        240: "240"
+
+  - property: ExtraRinseNum
+    select:
+      options:
+        0: "0"
+        1: "1"
+        2: "2"
+        3: "3"
+
+  - property: DelayEndTime
+    number:
+      min_value: 0
+      max_value: 24
+      device_class: duration
+      unit: h
+
+  # Reported in hundreds of rpm, as in the Spin_speed_rpm select (12 = 1200 rpm).
+  - property: DefaultSpinSpeed
+    sensor:
+      multiplier: 100
+
+  - property: DryOpen_DefaultSpinSpeed
+    sensor:
+      read_only: true
+      unit: rpm
+      multiplier: 100
