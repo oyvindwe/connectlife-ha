@@ -115,6 +115,10 @@ def check(type_code: str, feature: str, property_list: dict) -> list[tuple[str, 
         binary = getattr(prop, "binary_sensor", None)
         if not options and binary is not None and "options" in vars(binary):
             options = binary.options
+        select = getattr(prop, "select", None)
+        if select is not None and select.options_from_system_data is not None:
+            # Keyed by program name id, not by the value the property reports.
+            options = {}
         if options and values is not None:
             keys = {k for k in options if isinstance(k, int)}
             extra = sorted(keys - values)

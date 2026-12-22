@@ -533,8 +533,31 @@ Number entities can be set by the user.
 | `options`       | dictionary of integer to string | Required.                                                                                                         |
 | `unknown_value` | integer                         | The value used by the API to signal unknown value. The entity will be reported as unknown without a warning.      |
 | `command`       | [Command](#command)             | Send writes to a different property than the status property, and/or offset the value. See [Command](#command).   |
+| `options_from_system_data` | dictionary           | Key the `options` by program name id instead of by value. See [Options from system data](#options-from-system-data). |
 
 Remember to add [translation strings](#translation-strings) for the options.
+
+### Options from system data
+
+Some devices with the same feature code have different program tables: the same program can have a different value
+on another model. The device's own program table (`system_data` in the diagnostics) lists each program with its
+value and a name id, which stays the same across models. With `options_from_system_data`, the `options` are keyed by
+name id, and the integration looks up each program's value in the device's table:
+
+```yaml
+- property: Selected_program_id_status
+  select:
+    options_from_system_data:
+      id: Program_id_status          # field with the value the property reports
+      name_id: Program_name_id_staus # field with the program's name id
+    options:                         # name id: option
+      0: eco_40_60
+      2: cotton
+```
+
+The table is fetched when the integration is set up, and stored, so it's still used when the cloud is unreachable at
+a later setup. Only programs in the device's table get an option. Without a table, the select shows the values the
+device reports.
 
 ## Type `Sensor`
 
@@ -701,6 +724,28 @@ Some settings are only accepted together with another command, and the device do
 there's no status value to send along. With `local: true`, the entity is created from the mapping (even though the
 device doesn't report the property) and keeps its value in Home Assistant across restarts. Setting it sends nothing
 to the device; the value is sent when a command that includes it is sent. It starts at `min_value` (or 0).
+
+A select can be local too. It starts with the value the device reports, if any. With `local_when`, the value is
+only kept in Home Assistant while the device is in the listed states, and follows the device otherwise. For example,
+a washing machine that returns to its default program a few seconds after a program is selected remotely, and only
+takes the program together with the start command:
+
+```yaml
+buttons:
+- key: start
+  available_when:
+    Status: [0, 4]  # Standby, program select
+  include:
+    - Selected_program_id_status
+properties:
+- property: Selected_program_id_status
+  local: true
+  local_when:
+    Status: [0, 4]  # Chosen in HA before start; the running program otherwise
+  select:
+    options:
+      0: eco_40_60
+```
 
 For example, a washing machine that only takes a start delay together with the start command:
 

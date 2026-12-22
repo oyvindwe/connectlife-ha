@@ -1,46 +1,67 @@
 # ASKO washing machine, feature code washing-machine-wm86-style
 # ("Asko WM 86 style - global markets"). Tested on ASKO W7096XW (Steel Seal, 9 kg).
 #
-# The program ids differ from the Gorenje 027 machines. They match the machine's
-# own program table in system_data (Program_id_status = Program_selector_position,
-# 29 programs) and the order of the programs on the selector in the manual.
-# Default durations from system_data are noted per program.
+# Machines with this feature code have different program tables: 29 programs on the W7096XW (#876), 28 on #881's
+# machine (no stain program), so the same program can have different ids. The machine's own program table
+# (system_data) lists each program's id (Program_id_status) and name id (Program_name_id_staus), and the name ids are
+# the same on all machines seen, also on the WM 86 classic (#977, #978). So the program names are keyed by name id.
+# Default durations from system_data are noted per program (they vary a little between models).
 #
 # Current_washing_program_phase_status is not in property_list (empty for this
 # feature code), so the phases were mapped by watching cycles against the display.
+buttons:
+# The machine doesn't keep a program selected remotely on its own: it goes back to the default program after a few
+# seconds. It starts the program when it's sent together with the start command (#977), with remote start armed on the
+# dial. Temperature and spin aren't sent yet: their values on these machines aren't known, so the program's defaults
+# are used. Gated on the remote control flag, as on the Gorenje WM22 B2 Plus (#910); not yet confirmed that it follows
+# remote start on these machines.
+- key: start
+  available_when:
+    Status: [0, 4]  # Standby, program select
+    Remote_control_monitoring_set_commands_actions: 1
+  include:
+    - Selected_program_id_status
 properties:
 - property: Selected_program_id_status
+  # Chosen in Home Assistant in standby and program select, sent with Start; the running program otherwise.
+  local: true
+  local_when:
+    Status: [0, 4]
   select:
+    # Keyed by program name id; the device's program table gives the program id of each.
+    options_from_system_data:
+      id: Program_id_status
+      name_id: Program_name_id_staus
     options:
       0: eco_40_60            # 211 min
-      1: white_cotton         # 75 min
-      2: color                # 83 min
-      3: mix_synthetic        # 153 min
-      4: delicates            # 62 min
-      5: wool_manual          # 63 min
-      6: cotton               # 193 min
-      7: sportswear           # 80 min
-      8: outerwear            # 70 min
-      9: time_program         # 45 min
-      10: jeans               # 70 min
-      11: shirts              # 57 min
-      12: bedding             # 169 min
-      13: down_feathers       # 82 min
-      14: steam_refresh       # 20 min, no spin
-      15: quick_intensive     # 45 min
-      16: stain_program       # 105 min
-      17: impregnation        # 24 min
-      18: anti_allergy_cotton     # 167 min
-      19: anti_allergy_synthetic  # 127 min
-      20: shoes               # 58 min, no spin
-      21: plush_toys          # 80 min
-      22: lingerie            # 99 min
-      23: swimwear            # 44 min
-      24: kids_wear           # 88 min
-      25: rinsing_softening   # 36 min
-      26: spinning            # 17 min
-      27: draining            # 1 min
-      28: drum_clean          # 126 min
+      2: cotton
+      4: white_cotton
+      5: color
+      6: mix_synthetic
+      7: wool_manual          # 63 min
+      8: delicates            # 57-62 min
+      9: sportswear           # 80 min
+      10: outerwear           # 70 min
+      11: time_program        # 45 min
+      13: jeans
+      14: shirts              # 57-59 min
+      15: bedding
+      16: down_feathers       # 82 min
+      17: steam_refresh       # 20 min, no spin
+      18: quick_intensive     # 45 min
+      19: stain_program       # 105 min; name id not seen yet, presumed (the only gap among the style programs)
+      20: impregnation        # 24 min
+      21: anti_allergy_cotton # 167 min
+      22: anti_allergy_synthetic  # 127 min
+      23: rinsing_softening   # 36 min
+      24: spinning            # 17 min
+      25: draining            # 1 min
+      26: drum_clean          # 126 min
+      27: shoes               # 58 min, no spin
+      28: plush_toys          # 80 min
+      29: lingerie            # 99 min
+      30: swimwear            # 44 min
+      31: kids_wear           # 88 min
 - property: Current_washing_program_phase_status
   icon: 'mdi:progress-clock'
   sensor:

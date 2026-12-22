@@ -47,10 +47,14 @@ INCLUDE = "include"
 WHEN = "when"
 KEY = "key"
 LOCAL = "local"
+LOCAL_WHEN = "local_when"
 NAME = "name"
 OFF = "off"
 ON = "on"
+ID = "id"
+NAME_ID = "name_id"
 OPTIONS = "options"
+OPTIONS_FROM_SYSTEM_DATA = "options_from_system_data"
 PRESET = "preset"
 PRESETS = "presets"
 FAN_MODES = "fan_modes"
@@ -99,9 +103,9 @@ def _val(d: dict, key: str, default: Any = None) -> Any:
     return default
 
 
-def _available_when(entry: dict) -> dict[str, list[int]]:
-    """Parse an ``available_when`` map, normalizing single values to one-item lists."""
-    conditions = _val(entry, AVAILABLE_WHEN, {})
+def _available_when(entry: dict, key: str = AVAILABLE_WHEN) -> dict[str, list[int]]:
+    """Parse an ``available_when`` (or ``local_when``) map, normalizing single values to one-item lists."""
+    conditions = _val(entry, key, {})
     return {
         name: list(allowed) if isinstance(allowed, list) else [allowed]
         for name, allowed in conditions.items()
@@ -286,6 +290,8 @@ class Number:
 
 class Select:
     options: dict
+    options_from_system_data: tuple[str, str] | None
+    """(id field, name id field) in the device's program table when ``options`` are keyed by name id, else None."""
     unknown_value: int | None
     command_name: str | None
     command_adjust: int = 0
@@ -300,6 +306,9 @@ class Select:
             self.options = {}
         else:
             self.options = options
+        self.options_from_system_data = None
+        if (from_system_data := _val(select, OPTIONS_FROM_SYSTEM_DATA)) is not None:
+            self.options_from_system_data = (from_system_data[ID], from_system_data[NAME_ID])
         self.unknown_value = _val(select, UNKNOWN_VALUE)
         command = _val(select, COMMAND, {})
         self.command_name = _val(command, NAME)
@@ -462,6 +471,8 @@ class Property:
     include_when: dict[str, dict[str, list[int]]]
     """For conditional ``include`` entries: the device states (by name) in which the property is sent along."""
     local: bool
+    local_when: dict[str, list[int]]
+    """For a local select: the device states in which the value is kept in HA. Otherwise it follows the device."""
     binary_sensor: BinarySensor
     climate: Climate
     humidifier: Humidifier
@@ -487,6 +498,7 @@ class Property:
         self.translation_key = _val(entry, TRANSLATION_KEY)
         self.include, self.include_when = _include(entry, self.name)
         self.local = bool(entry[LOCAL]) if LOCAL in entry else False
+        self.local_when = _available_when(entry, LOCAL_WHEN)
 
         # A property may carry one device-level platform (climate / humidifier /
         # water_heater) AND one per-property platform (binary_sensor / number /
@@ -513,8 +525,8 @@ class Property:
         elif not any(p in entry for p in PLATFORM_KEYS):
             self.sensor = Sensor(self.name, {})
 
-        if self.local and not hasattr(self, Platform.NUMBER):
-            _LOGGER.warning("Ignoring local on %s, only supported on number", self.name)
+        if self.local and not hasattr(self, Platform.NUMBER) and not hasattr(self, Platform.SELECT):
+            _LOGGER.warning("Ignoring local on %s, only supported on number and select", self.name)
             self.local = False
 
     @property
@@ -628,6 +640,14 @@ class DeviceMapping:
     # Generic English device type name (e.g. "Washing machine") from the mapping
     # files' top-level `device_type_name`, used as a readable model fallback.
     device_type_name: str | None = None
+
+    @property
+    def uses_system_data(self) -> bool:
+        """Whether a select takes its options from the device's program table (system data)."""
+        return any(
+            hasattr(prop, "select") and prop.select.options_from_system_data is not None
+            for prop in self.properties.values()
+        )
 
     def included_values(
             self,

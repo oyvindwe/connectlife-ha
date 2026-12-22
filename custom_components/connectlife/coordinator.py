@@ -1,3 +1,4 @@
+import aiohttp
 import async_timeout
 import logging
 from collections.abc import Iterable, Mapping
@@ -17,6 +18,7 @@ from homeassistant.components.recorder.statistics import list_statistic_ids
 from homeassistant.const import Platform
 from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers import device_registry as dr, entity_registry as er, issue_registry as ir
+from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .const import DATA_STATE_CLASS_MIGRATION_DONE, DOMAIN, OFFLINE_STATE
@@ -42,6 +44,9 @@ STATUS_PLATFORMS = {Platform.BINARY_SENSOR, Platform.NUMBER, Platform.SELECT, Pl
 NON_STATUS_ENTITY_NAMES = {OFFLINE_STATE} | {
     sensor.key for source in STATISTICS_SOURCES.values() for sensor in source.sensors
 }
+
+SYSTEM_DATA_STORAGE_KEY = f"{DOMAIN}.system_data"
+SYSTEM_DATA_STORAGE_VERSION = 1
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -78,6 +83,9 @@ class ConnectLifeCoordinator(DataUpdateCoordinator[dict[str, ConnectLifeApplianc
         # Values of local properties (`local: true` in the mapping), per device. They are kept in HA, not read
         # from or written to the device on their own, and are sent along with commands that include them.
         self.local_values: dict[str, dict[str, int | float]] = {}
+        # Each device's program table (`data` of the system data response), for devices whose mapping names
+        # programs from it (`options_from_system_data`). Loaded at setup, see async_load_system_data.
+        self.system_data: dict[str, list[dict]] = {}
         super().__init__(
             hass,
             _LOGGER,
@@ -94,6 +102,38 @@ class ConnectLifeCoordinator(DataUpdateCoordinator[dict[str, ConnectLifeApplianc
         self.push_connected = connected
         self.update_interval = PUSH_UPDATE_INTERVAL if connected else UPDATE_INTERVAL
         await self.async_request_refresh()
+
+    async def async_load_system_data(self) -> None:
+        """Load the program table of each device whose mapping names programs from it.
+
+        Fetched from the cloud at setup, and stored, so that the programs keep their names when the cloud is
+        unreachable at a later setup. Without a table, the program select shows raw values.
+        """
+        store: Store[dict[str, list[dict]]] = Store(self.hass, SYSTEM_DATA_STORAGE_VERSION, SYSTEM_DATA_STORAGE_KEY)
+        stored: dict[str, list[dict]] | None = None
+        changed = False
+        for appliance in (self.data or {}).values():
+            if not DeviceMappings.get_mapping(appliance).uses_system_data:
+                continue
+            try:
+                response = await self.api.query_system_data(appliance.puid)
+                table = response.get("data")
+                if not isinstance(table, list):
+                    raise LifeConnectError("No program table in the system data")
+                self.system_data[appliance.device_id] = table
+                changed = True
+                continue
+            except (LifeConnectError, aiohttp.ClientError, TimeoutError) as ex:
+                _LOGGER.warning("Could not get the program table of %s: %s", appliance.device_nickname, ex)
+            if stored is None:
+                stored = await store.async_load() or {}
+            if (table := stored.get(appliance.device_id)) is not None:
+                _LOGGER.info("Using the stored program table of %s", appliance.device_nickname)
+                self.system_data[appliance.device_id] = table
+        if changed:
+            if stored is None:
+                stored = await store.async_load() or {}
+            await store.async_save({**stored, **self.system_data})
 
     def _appliance_by_puid(self, puid: str) -> ConnectLifeAppliance | None:
         return next((a for a in (self.data or {}).values() if a.puid == puid), None)
