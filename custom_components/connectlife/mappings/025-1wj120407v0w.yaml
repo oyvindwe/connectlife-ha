@@ -123,11 +123,13 @@ properties:
     # ExtraRinseNum, Sound_setting and Water_hardness_setting from the property list are reset right away.
     icon: mdi:arm-flex
     entity_category: null
+    optional: false
     switch:
       device_class: switch
   - property: UV_Light
     # 1 on this washer; it keeps 0 and 1 when written (tested by the owner with connectlife.update).
     icon: mdi:lightbulb-fluorescent-tube
     entity_category: null
+    optional: false
     switch:
       device_class: switch
