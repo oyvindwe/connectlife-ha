@@ -104,3 +104,12 @@ async def test_load_system_data_without_table(hass: HomeAssistant) -> None:
     with patch("custom_components.connectlife.coordinator.DeviceMappings.get_mapping", side_effect=_mapping):
         await coordinator.async_load_system_data()
     assert coordinator.system_data == {}
+
+
+def test_program_options_in_program_id_order() -> None:
+    table = [
+        {"Program_id_status": 15, "Program_name_id_staus": 18},
+        {"Program_id_status": 0, "Program_name_id_staus": 0},
+        {"Program_id_status": 13, "Program_name_id_staus": 16},
+    ]
+    assert list(program_options(OPTIONS, FROM_SYSTEM_DATA, table)) == [0, 13, 15]
