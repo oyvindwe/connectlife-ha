@@ -42,6 +42,19 @@ properties:
         1: low
         2: medium
         3: high
+  - property: dry_time
+    # The property list: 1-3 are dryness levels, 5 and up the drying time in minutes. 10, 25, 30, 60 and 90 were
+    # seen on this dryer in a month of history (time programs such as cool air and time dry).
+    select:
+      options:
+        1: wardrobe
+        2: pre-ironing
+        3: extra_dry
+        10: 10_min
+        25: 25_min
+        30: 30_min
+        60: 60_min
+        90: 90_min
   - property: Selected_program_ID
     # Programs 6, 14 and 20-23 were observed on this dryer; the others come from 030.yaml.
     # Names on the panel and in the app (Danish), checked by the owner: 1 "AI super tørring" (AI super drying),
