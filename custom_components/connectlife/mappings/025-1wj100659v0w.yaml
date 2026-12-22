@@ -1,0 +1,41 @@
+# Hisense WFQA1014EVJMW washing machine (025-1wj100659v0w)
+properties:
+  - property: Selected_program_ID
+    select:
+      options:
+        5: cotton
+        6: drum_clean
+        8: synthetic
+        9: eco_40_60
+        10: wool
+        11: quick_15
+        12: mix
+        13: 20_c
+        14: spin
+        15: allergy_care
+        16: baby_care
+        17: dark_clothes
+        18: sportswear
+        20: rinse_spin
+  - property: Current_program_phase
+    sensor:
+      device_class: enum
+      options:
+        0: not_available
+        1: weigh
+        2: prewash
+        3: wash
+        4: rinsing
+        7: spinning
+        10: finished
+  - property: Spin_speed_rpm
+    # Unlike most washers of this type, this one can also spin at 400 rpm.
+    select:
+      options:
+        0: none
+        4: "400"
+        6: "600"
+        8: "800"
+        10: "1000"
+        12: "1200"
+        14: "1400"
