@@ -2425,12 +2425,23 @@
           "level_5": "\u00darove\u0148 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Doba osvetlenia bubna",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Vyp\u00fa\u0161\u0165anie",
         "state": {
           "pump": "\u010cerpadlo",
           "valve": "Ventil"
         }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "Pripomienka \u010distenia bubna (prania)"
       },
       "dry_level": {
         "name": "\u00darove\u0148 su\u0161enia",
@@ -2606,6 +2617,14 @@
           "stop": "Zastavi\u0165"
         }
       },
+      "screensavertime": {
+        "name": "\u010cas \u0161etri\u010da obrazovky",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Zvolen\u00fd program",
         "state": {
@@ -2618,6 +2637,8 @@
           "cool_air": "Studen\u00fd vzduch",
           "cotton": "Bavlna",
           "cotton_dry": "Su\u0161enie bavlny",
+          "daily_wash": "Ka\u017edodenn\u00e9 pranie",
+          "dark_clothes": "Tmav\u00e1 bielize\u0148",
           "delicates": "Jemn\u00e1 bielize\u0148",
           "down": "P\u00e1perie",
           "drum_clean": "\u010cistenie bubna",
@@ -2879,6 +2900,20 @@
           "800": "800 ot./min",
           "none": "\u017diadny",
           "off": "Vypnut\u00e9"
+        }
+      },
+      "stain_removal": {
+        "name": "Odstra\u0148ovanie \u0161kv\u0155n",
+        "state": {
+          "blood": "Krv",
+          "coffee": "K\u00e1va",
+          "grass": "Tr\u00e1va",
+          "juice": "D\u017e\u00fas",
+          "milk": "Mlieko",
+          "oil": "Olej",
+          "soil": "Hlina",
+          "sweat": "Pot",
+          "wine": "V\u00edno"
         }
       },
       "steam_123": {
@@ -8884,6 +8919,9 @@
       },
       "dose_assist_status": {
         "name": "Dose Assist"
+      },
+      "downlight": {
+        "name": "Osvetlenie bubna"
       },
       "drum_illumination": {
         "name": "Osvetlenie bubna"

@@ -127,6 +127,17 @@
           "standard": "Standardowa dawka"
         }
       },
+      "downlight_lighttime": {
+        "name": "Czas o\u015bwietlenia b\u0119bna",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "Przypomnienie o czyszczeniu b\u0119bna (prania)"
+      },
       "dry_time": {
         "name": "Ustawienie suszenia",
         "state": {
@@ -139,6 +150,14 @@
       "extrarinsenum": {
         "name": "Liczba dodatkowych p\u0142uka\u0144"
       },
+      "screensavertime": {
+        "name": "Czas do wygaszenia ekranu",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Wybrany program",
         "state": {
@@ -148,6 +167,8 @@
           "cool_air": "Ch\u0142odne powietrze",
           "cotton": "Bawe\u0142na",
           "cotton_dry": "Suszenie bawe\u0142ny",
+          "daily_wash": "Pranie codzienne",
+          "dark_clothes": "Ciemne ubrania",
           "drum_clean": "Czyszczenie b\u0119bna",
           "eco_40_60": "Eco 40\u201360",
           "full_load": "Pe\u0142ny wsad",
@@ -184,6 +205,20 @@
           "800": "800 obr./min",
           "none": "Bez wirowania",
           "off": "Wy\u0142\u0105czone"
+        }
+      },
+      "stain_removal": {
+        "name": "Usuwanie plam",
+        "state": {
+          "blood": "Krew",
+          "coffee": "Kawa",
+          "grass": "Trawa",
+          "juice": "Sok",
+          "milk": "Mleko",
+          "oil": "Olej",
+          "soil": "Ziemia",
+          "sweat": "Pot",
+          "wine": "Wino"
         }
       },
       "temperature": {
@@ -474,6 +509,9 @@
       },
       "child_lock": {
         "name": "Blokada rodzicielska"
+      },
+      "downlight": {
+        "name": "O\u015bwietlenie b\u0119bna"
       },
       "extra_rinse": {
         "name": "Dodatkowe p\u0142ukanie"
