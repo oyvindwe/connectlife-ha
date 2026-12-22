@@ -161,25 +161,37 @@
       "selected_program_id": {
         "name": "Wybrany program",
         "state": {
+          "air_refresh": "Od\u015bwie\u017canie powietrzem",
           "allergy_care": "Program antyalergiczny",
           "auto": "Automatyczny",
           "baby_care": "Ubranka dzieci\u0119ce",
           "cool_air": "Ch\u0142odne powietrze",
           "cotton": "Bawe\u0142na",
           "cotton_dry": "Suszenie bawe\u0142ny",
+          "cotton_storage": "Bawe\u0142na do szafy",
           "daily_wash": "Pranie codzienne",
           "dark_clothes": "Ciemne ubrania",
           "drum_clean": "Czyszczenie b\u0119bna",
           "eco_40_60": "Eco 40\u201360",
+          "extra_hygiene": "Extra higiena",
+          "fast89": "Fast89",
           "full_load": "Pe\u0142ny wsad",
+          "iron": "Do prasowania",
+          "jackets_coats": "Kurtki/p\u0142aszcze",
+          "pillow": "Poduszki",
+          "plush_toys": "Pluszaki",
           "power_49": "Power 49",
           "power_speed_79": "Szybki 79",
           "quick_15": "Szybki 15 min",
           "refresh": "Od\u015bwie\u017canie",
           "rinse_spin": "P\u0142ukanie i wirowanie",
+          "sensitive": "Delikatne",
+          "sneakers_slippers": "Trampki/kapcie",
           "spin": "Wirowanie",
+          "standard": "Standard",
           "synthetic": "Syntetyki",
           "synthetic_dry": "Suszenie syntetyk\u00f3w",
+          "underwear": "Bielizna",
           "warm_dry": "Suszenie ciep\u0142e",
           "wash_and_dry_60": "Pranie i suszenie 60 min",
           "wool": "We\u0142na"
@@ -414,12 +426,7 @@
       },
       "selected_program_id": {
         "name": "Wybrany program",
-        "state": {
-          "air_refresh": "Od\u015bwie\u017canie powietrzem",
-          "jackets_coats": "Kurtki/p\u0142aszcze",
-          "sneakers_slippers": "Trampki/kapcie",
-          "underwear": "Bielizna"
-        }
+        "state": {}
       },
       "selected_program_remaining_time_in_minutes": {
         "name": "Pozosta\u0142y czas programu"
