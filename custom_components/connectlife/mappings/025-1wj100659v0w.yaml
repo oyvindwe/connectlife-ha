@@ -1,4 +1,12 @@
 # Hisense WFQA1014EVJMW washing machine (025-1wj100659v0w)
+#
+# The cloud reports no consumption for this washer: the energy curve, hour power and its own
+# consumption properties are all 0, and the app has no figures either, as on the other
+# WFQA1014 (025-1wj100781v0t).
+statistics:
+  source: energy_consumption_curve
+  daily_energy_kwh: false
+  daily_water_consumption: false
 properties:
   - property: Selected_program_ID
     select:
@@ -18,6 +26,7 @@ properties:
         18: sportswear
         20: rinse_spin
   - property: Current_program_phase
+    # Phases as in this feature code's ConnectLife property list.
     sensor:
       device_class: enum
       options:
@@ -26,8 +35,13 @@ properties:
         2: prewash
         3: wash
         4: rinsing
+        5: softening
+        6: anti_crease
         7: spinning
+        8: drying
+        9: ventilating
         10: finished
+        11: delay
   - property: Spin_speed_rpm
     # Unlike most washers of this type, this one can also spin at 400 rpm.
     select:
@@ -39,3 +53,6 @@ properties:
         10: "1000"
         12: "1200"
         14: "1400"
+  - property: DefaultSpinSpeed
+    sensor:
+      multiplier: 100
