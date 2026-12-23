@@ -2918,9 +2918,13 @@
           "1000": "1000 omdr./min",
           "1200": "1200 omdr./min",
           "1400": "1400 omdr./min",
+          "1600": "1600 omdr./min",
+          "200": "200 omdr./min",
+          "300": "300 omdr./min",
           "400": "400 omdr./min",
           "600": "600 omdr./min",
           "800": "800 omdr./min",
+          "900": "900 omdr./min",
           "none": "Ingen",
           "off": "Fra"
         }
