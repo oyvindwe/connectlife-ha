@@ -124,6 +124,7 @@ have a feature-specific mapping file.
 | WD3S8043BW3                | Washing machine          | 025              | [1wfx0800019v](custom_components/connectlife/mappings/025-1wfx0800019v.yaml)                               |
 | WD5I9043BBFS               | Washing machine          | 025              | [1wfx0900003v](custom_components/connectlife/mappings/025-1wfx0900003v.yaml)                               |
 | WF5I8043BWF                | Washing machine          | 025              | [1wj0803f2v0w](custom_components/connectlife/mappings/025-1wj0803f2v0w.yaml)                               |
+| WD3S8014-PVW002-001        | Washing machine          | 025              | [1wj080828v0w](custom_components/connectlife/mappings/025-1wj080828v0w.yaml)                               |
 | WF3S8014                   | Washing machine          | 025              | [1wj080831v0w](custom_components/connectlife/mappings/025-1wj080831v0w.yaml)                               |
 |                            | Washing machine          | 025              | [1wj080703v0w](custom_components/connectlife/mappings/025-1wj080703v0w.yaml)                               |
 | WD3S8043BW3                | Washing machine          | 025              | [1wj080837v0w](custom_components/connectlife/mappings/025-1wj080837v0w.yaml)                               |
