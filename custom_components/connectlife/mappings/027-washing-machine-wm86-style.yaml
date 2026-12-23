@@ -21,7 +21,18 @@ buttons:
     Remote_control_monitoring_set_commands_actions: 1
   include:
     - Selected_program_id_status
+    # Delay start, as on the Gorenje WM22 B2 Plus (#914); not yet confirmed on these machines (#977).
+    - Delaystart_delayend_mode_status
+    - Set_delaystart_delayend_remaining_time_in_minutes
 properties:
+# Delay for delay start or delay end, sent with Start.
+- property: Set_delaystart_delayend_remaining_time_in_minutes
+  local: true
+  icon: 'mdi:timer-edit'
+  number:
+    min_value: 0
+    max_value: 1440
+    unit: min
 - property: Selected_program_id_status
   # Chosen in Home Assistant in standby and program select, sent with Start; the running program otherwise.
   local: true
@@ -49,7 +60,7 @@ properties:
       16: down_feathers       # 82 min
       17: steam_refresh       # 20 min, no spin
       18: quick_intensive     # 45 min
-      19: stain_program       # 105 min; name id not seen yet, presumed (the only gap among the style programs)
+      19: stain_program       # 105 min
       20: impregnation        # 24 min
       21: anti_allergy_cotton # 167 min
       22: anti_allergy_synthetic  # 127 min

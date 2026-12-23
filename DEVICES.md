@@ -124,8 +124,10 @@ have a feature-specific mapping file.
 | WD3S8043BW3                | Washing machine          | 025              | [1wfx0800019v](custom_components/connectlife/mappings/025-1wfx0800019v.yaml)                               |
 | WD5I9043BBFS               | Washing machine          | 025              | [1wfx0900003v](custom_components/connectlife/mappings/025-1wfx0900003v.yaml)                               |
 | WF5I8043BWF                | Washing machine          | 025              | [1wj0803f2v0w](custom_components/connectlife/mappings/025-1wj0803f2v0w.yaml)                               |
+| WD3S8014-PVW002-001        | Washing machine          | 025              | [1wj080828v0w](custom_components/connectlife/mappings/025-1wj080828v0w.yaml)                               |
 | WF3S8014                   | Washing machine          | 025              | [1wj080831v0w](custom_components/connectlife/mappings/025-1wj080831v0w.yaml)                               |
 |                            | Washing machine          | 025              | [1wj080703v0w](custom_components/connectlife/mappings/025-1wj080703v0w.yaml)                               |
+| WF3S8043BW                 | Washing machine          | 025              | [1wj080750v0w](custom_components/connectlife/mappings/025-1wj080750v0w.yaml)                               |
 | WD3S8043BW3                | Washing machine          | 025              | [1wj080837v0w](custom_components/connectlife/mappings/025-1wj080837v0w.yaml)                               |
 | WD3S8045BT3                | Washing machine          | 025              | [1wj080875v0t](custom_components/connectlife/mappings/025-1wj080875v0t.yaml)                               |
 | WD5I8043BWF                | Washing machine          | 025              | [1wj080986v0w](custom_components/connectlife/mappings/025-1wj080986v0w.yaml)                               |
@@ -143,6 +145,7 @@ have a feature-specific mapping file.
 | WD3S9043BW3                | Washing machine          | 025              | [1wj090932v0w](custom_components/connectlife/mappings/025-1wj090932v0w.yaml)                               |
 | WF3S1014-SVW002            | Washing machine          | 025              | [1wj100404v0w](custom_components/connectlife/mappings/025-1wj100404v0w.yaml)                               |
 | WFQR1014                   | Washing machine          | 025              | [1wj100649v0t](custom_components/connectlife/mappings/025-1wj100649v0t.yaml)                               |
+| WFQA1014EVJMW              | Washing machine          | 025              | [1wj100659v0w](custom_components/connectlife/mappings/025-1wj100659v0w.yaml)                               |
 | WF3S1043BW3                | Washing machine          | 025              | [1wj100722v0w](custom_components/connectlife/mappings/025-1wj100722v0w.yaml)                               |
 | WFQA1014                   | Washing machine          | 025              | [1wj100781v0t](custom_components/connectlife/mappings/025-1wj100781v0t.yaml)                               |
 | HWFS1015AB                 | Washing machine          | 025              | [1wj100923v0f](custom_components/connectlife/mappings/025-1wj100923v0f.yaml)                               |
@@ -219,6 +222,7 @@ have a feature-specific mapping file.
 | DHSE10                     | Tumble dryer             | 030              | [1wk100130v0f](custom_components/connectlife/mappings/030-1wk100130v0f.yaml)                               |
 | DHSE10-BVW113              | Tumble dryer             | 030              | [1wk100261v0w](custom_components/connectlife/mappings/030-1wk100261v0w.yaml)                               |
 | DH5S102BB                  | Tumble dryer             | 030              | [1wk100266v0f](custom_components/connectlife/mappings/030-1wk100266v0f.yaml)                               |
+| DH7S107BW                  | Tumble dryer             | 030              | [1wk100138v0w](custom_components/connectlife/mappings/030-1wk100138v0w.yaml)                               |
 | DH7S107BW                  | Tumble dryer             | 030              | [1wk100336v0w](custom_components/connectlife/mappings/030-1wk100336v0w.yaml)                               |
 | DHSE80-BEW001              | Tumble dryer             | 030              | [1wk080027e0w](custom_components/connectlife/mappings/030-1wk080027e0w.yaml)                               |
 |                            | Tumble dryer             | 030              | [1wk100163v0w](custom_components/connectlife/mappings/030-1wk100163v0w.yaml)                               |

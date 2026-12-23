@@ -2454,7 +2454,8 @@
         "state": {
           "high": "Hoog",
           "low": "Laag",
-          "medium": "Gemiddeld"
+          "medium": "Gemiddeld",
+          "none": "Geen"
         }
       },
       "dry_time": {
@@ -2465,6 +2466,7 @@
           "15_min": "15 minuten",
           "180_min": "3 uur",
           "240_min": "4 uur",
+          "25_min": "25 minuten",
           "30_min": "30 minuten",
           "5_min": "5 minuten",
           "60_min": "60 minuten",
@@ -2634,6 +2636,7 @@
       "selected_program_id": {
         "name": "Geselecteerd programma",
         "state": {
+          "20_c": "20 \u00b0C",
           "ai_super_wash": "AI-superwas",
           "air_refresh": "Luchtopfrissing",
           "allergy_care": "Allergy Care",
@@ -2914,8 +2917,13 @@
           "1000": "1000 toeren",
           "1200": "1200 toeren",
           "1400": "1400 toeren",
+          "1600": "1600 toeren",
+          "200": "200 toeren",
+          "300": "300 toeren",
+          "400": "400 toeren",
           "600": "600 toeren",
           "800": "800 toeren",
+          "900": "900 toeren",
           "none": "Geen",
           "off": "Uit"
         }
