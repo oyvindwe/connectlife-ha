@@ -2915,9 +2915,13 @@
           "1000": "1000 toeren",
           "1200": "1200 toeren",
           "1400": "1400 toeren",
+          "1600": "1600 toeren",
+          "200": "200 toeren",
+          "300": "300 toeren",
           "400": "400 toeren",
           "600": "600 toeren",
           "800": "800 toeren",
+          "900": "900 toeren",
           "none": "Geen",
           "off": "Uit"
         }

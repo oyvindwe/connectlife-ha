@@ -220,9 +220,13 @@
           "1000": "1000 obr./min",
           "1200": "1200 obr./min",
           "1400": "1400 obr./min",
+          "1600": "1600 obr./min",
+          "200": "200 obr./min",
+          "300": "300 obr./min",
           "400": "400 obr./min",
           "600": "600 obr./min",
           "800": "800 obr./min",
+          "900": "900 obr./min",
           "none": "Bez wirowania",
           "off": "Wy\u0142\u0105czone"
         }

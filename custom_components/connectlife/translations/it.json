@@ -2915,9 +2915,13 @@
           "1000": "1000 giri/min",
           "1200": "1200 giri/min",
           "1400": "1400 giri/min",
+          "1600": "1600 giri/min",
+          "200": "200 giri/min",
+          "300": "300 giri/min",
           "400": "400 giri/min",
           "600": "600 giri/min",
           "800": "800 giri/min",
+          "900": "900 giri/min",
           "none": "Nessuno",
           "off": "Off"
         }
