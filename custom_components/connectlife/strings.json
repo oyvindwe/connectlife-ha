@@ -3903,9 +3903,6 @@
       "delaystartcountdowntimer": {
         "name": "Delay start countdown timer"
       },
-      "delaystarttime": {
-        "name": "Delay start time"
-      },
       "demo_mode_status": {
         "name": "Demo mode status"
       },
@@ -5705,9 +5702,6 @@
       },
       "remote_control_monitoring_set_commands_actions": {
         "name": "Remote control monitoring set commands actions"
-      },
-      "remote_hold": {
-        "name": "Remote hold"
       },
       "remotecontrolmode": {
         "name": "Remote control mode"

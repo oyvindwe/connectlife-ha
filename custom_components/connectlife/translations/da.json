@@ -2637,7 +2637,7 @@
       "selected_program_id": {
         "name": "Valgt program",
         "state": {
-          "ai_super_wash": "AI super vask",
+          "ai_super_wash": "AI supervask",
           "air_refresh": "Luftopfriskning",
           "allergy_care": "Allergipleje",
           "auto": "Auto",
@@ -2671,17 +2671,17 @@
           "pillow": "Pude",
           "plush_toys": "Bamser",
           "power_30": "Power 30",
-          "power_39": "Effekt: Hastighed",
+          "power_39": "Power 39",
           "power_49": "Power 49",
           "power_speed_79": "Power speed 79",
           "quick_15": "Hurtig 15",
           "quick_30": "Hurtig 30",
           "rack_dry": "Stativt\u00f8rring",
           "refresh": "Opfrisk",
-          "rinse_spin": "Rinse + Spin",
+          "rinse_spin": "Skyl + centrifugering",
           "sensitive": "Sensitiv",
           "shirts": "Skjorter",
-          "silk_delicate": "Silke/Delikat",
+          "silk_delicate": "Silke/finvask",
           "sneakers_slippers": "Sneakers/hjemmesko",
           "spin": "Centrifugering",
           "sportswear": "Sportst\u00f8j",
@@ -3902,9 +3902,6 @@
       },
       "delaystartcountdowntimer": {
         "name": "Nedt\u00e6lling til udskudt start"
-      },
-      "delaystarttime": {
-        "name": "Udskudt starttid"
       },
       "demo_mode_status": {
         "name": "Status for demotilstand"
@@ -5706,9 +5703,6 @@
       "remote_control_monitoring_set_commands_actions": {
         "name": "Overv\u00e5gning af fjernstyring: kommandohandlinger"
       },
-      "remote_hold": {
-        "name": "Fjernhold"
-      },
       "remotecontrolmode": {
         "name": "Fjernstyringstilstand"
       },
@@ -6045,7 +6039,7 @@
           "quick_15": "Hurtig 15",
           "refresh": "Opfrisk",
           "remote": "Fjernbetjening",
-          "rinse_spin": "Rinse + Spin",
+          "rinse_spin": "Skyl + centrifugering",
           "sensitive": "Sensitiv",
           "shirts": "Skjorter",
           "silk_delicate": "Silke/finvask",

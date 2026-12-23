@@ -18,16 +18,6 @@ properties:
       options:
         1: on
         2: off
-  - property: DelayStartTime
-    # Not in the property list; stayed 0 in all tests. A delayed start is set with DelayEndTime.
-    optional: true
-    sensor:
-      read_only: true
-  - property: Remote_hold
-    # Not in the property list; stayed 0 with remote control turned on and off, and while running.
-    optional: true
-    sensor:
-      read_only: true
   - property: ApplicationPermissions
     # 2 with remote control off, 3 with it on.
     optional: false
