@@ -3903,6 +3903,9 @@
       "delaystartcountdowntimer": {
         "name": "Nedt\u00e6lling til udskudt start"
       },
+      "delaystarttime": {
+        "name": "Udskudt starttid"
+      },
       "demo_mode_status": {
         "name": "Status for demotilstand"
       },
@@ -5702,6 +5705,9 @@
       },
       "remote_control_monitoring_set_commands_actions": {
         "name": "Overv\u00e5gning af fjernstyring: kommandohandlinger"
+      },
+      "remote_hold": {
+        "name": "Fjernhold"
       },
       "remotecontrolmode": {
         "name": "Fjernstyringstilstand"

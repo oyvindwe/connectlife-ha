@@ -8,6 +8,26 @@ properties:
       unit: h
       min_value: 0
       max_value: 24
+  - property: Door_status
+    # The door lock, not the door: 1 unlocked, 2 locked (the property list says the same). Tested by the owner:
+    # 1 with the door open, still 1 after closing it, 2 once a program started and locked it, and 1 again
+    # within seconds of stopping the program with the door still closed.
+    icon: mdi:door
+    binary_sensor:
+      device_class: lock
+      options:
+        1: on
+        2: off
+  - property: DelayStartTime
+    # Not in the property list; stayed 0 in all tests. A delayed start is set with DelayEndTime.
+    optional: true
+    sensor:
+      read_only: true
+  - property: Remote_hold
+    # Not in the property list; stayed 0 with remote control turned on and off, and while running.
+    optional: true
+    sensor:
+      read_only: true
   - property: ApplicationPermissions
     # 2 with remote control off, 3 with it on.
     optional: false
