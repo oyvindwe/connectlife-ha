@@ -49,7 +49,7 @@ properties:
       16: down_feathers       # 82 min
       17: steam_refresh       # 20 min, no spin
       18: quick_intensive     # 45 min
-      19: stain_program       # 105 min; name id not seen yet, presumed (the only gap among the style programs)
+      19: stain_program       # 105 min
       20: impregnation        # 24 min
       21: anti_allergy_cotton # 167 min
       22: anti_allergy_synthetic  # 127 min
