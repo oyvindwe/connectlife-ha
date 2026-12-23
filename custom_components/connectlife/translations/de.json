@@ -2457,7 +2457,8 @@
         "state": {
           "high": "Hoch",
           "low": "Niedrig",
-          "medium": "Mittel"
+          "medium": "Mittel",
+          "none": "Keine"
         }
       },
       "dry_time": {
@@ -2468,6 +2469,7 @@
           "15_min": "15 min",
           "180_min": "180 min",
           "240_min": "240 min",
+          "25_min": "25 min",
           "30_min": "30 min",
           "5_min": "5 min",
           "60_min": "60 min",

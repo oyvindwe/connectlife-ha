@@ -2457,7 +2457,8 @@
         "state": {
           "high": "H\u00f8j",
           "low": "Lav",
-          "medium": "Mellem"
+          "medium": "Mellem",
+          "none": "Ingen"
         }
       },
       "dry_time": {
@@ -2468,6 +2469,7 @@
           "15_min": "15 min",
           "180_min": "180 min",
           "240_min": "240 min",
+          "25_min": "25 min",
           "30_min": "30 min",
           "5_min": "5 min",
           "60_min": "60 min",
@@ -2642,10 +2644,10 @@
           "air_refresh": "Luftopfriskning",
           "allergy_care": "Allergipleje",
           "auto": "Auto",
-          "baby_care": "Babypleje",
+          "baby_care": "Babyt\u00f8j",
           "bedding": "Senget\u00f8j",
           "clean_dry_60": "Clean dry 60",
-          "cool_air": "Kold luft",
+          "cool_air": "K\u00f8lig luft",
           "cotton": "Bomuld",
           "cotton_dry": "Bomuld t\u00f8r",
           "cotton_storage": "Bomuld skabst\u00f8r",
@@ -2663,7 +2665,7 @@
           "full_load_49": "Fuld last 49",
           "full_load_59": "Fuld last 59",
           "hand_wash": "H\u00e5ndvask",
-          "ion_refresh": "Ion refresh",
+          "ion_refresh": "Ionopfriskning",
           "iron": "Strygning",
           "jackets_coats": "Jakker/frakker",
           "jeans": "Jeans",
@@ -2674,10 +2676,10 @@
           "power_30": "Power 30",
           "power_39": "Power 39",
           "power_49": "Power 49",
-          "power_speed_79": "Power speed 79",
+          "power_speed_79": "Turbohastighed 79'",
           "quick_15": "Hurtig 15",
           "quick_30": "Hurtig 30",
-          "rack_dry": "Stativt\u00f8rring",
+          "rack_dry": "Stativt\u00f8r",
           "refresh": "Opfrisk",
           "rinse_spin": "Skyl + centrifugering",
           "sensitive": "Sensitiv",
@@ -2690,7 +2692,7 @@
           "synthetic": "Syntetisk",
           "synthetic_dry": "Syntetisk t\u00f8r",
           "time": "Tid",
-          "time_dry": "Tidst\u00f8rring",
+          "time_dry": "T\u00f8rretid",
           "towels": "H\u00e5ndkl\u00e6der",
           "underwear": "Undert\u00f8j",
           "warm_dry": "Varm t\u00f8rring",
@@ -2709,7 +2711,7 @@
           "anti_allergy_cotton": "Antiallergi bomuld",
           "anti_allergy_synthetic": "Antiallergi syntetisk",
           "auto": "Auto",
-          "baby_care": "Babypleje",
+          "baby_care": "Babyt\u00f8j",
           "bedding": "Senget\u00f8j",
           "bleaching": "Blegning",
           "clean": "Reng\u00f8r",
@@ -6023,7 +6025,7 @@
         "state": {
           "allergy_care": "Allergipleje",
           "auto": "Auto",
-          "baby_care": "Babypleje",
+          "baby_care": "Babyt\u00f8j",
           "bedding": "Senget\u00f8j",
           "cotton": "Bomuld",
           "cotton_dry": "Bomuld t\u00f8r",
@@ -9057,7 +9059,7 @@
         "name": "Lydl\u00f8s"
       },
       "natural_dry": {
-        "name": "Naturlig t\u00f8rring"
+        "name": "Forsigtig t\u00f8rring"
       },
       "night_mode_status": {
         "name": "Status for nattilstand"
