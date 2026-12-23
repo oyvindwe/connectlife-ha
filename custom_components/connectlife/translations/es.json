@@ -2634,6 +2634,7 @@
       "selected_program_id": {
         "name": "Programa seleccionado",
         "state": {
+          "20_c": "20 \u00b0C",
           "ai_super_wash": "Superlavado IA",
           "air_refresh": "Refrescar con aire",
           "allergy_care": "Antialergias",
@@ -2914,6 +2915,7 @@
           "1000": "1000 rpm",
           "1200": "1200 rpm",
           "1400": "1400 rpm",
+          "400": "400 rpm",
           "600": "600 rpm",
           "800": "800 rpm",
           "none": "No centrifugar",

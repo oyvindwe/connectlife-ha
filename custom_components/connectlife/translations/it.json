@@ -2634,6 +2634,7 @@
       "selected_program_id": {
         "name": "Seleziona programma",
         "state": {
+          "20_c": "20 \u00b0C",
           "ai_super_wash": "Super lavaggio IA",
           "air_refresh": "Rinfresco ad aria",
           "allergy_care": "Anti-allergie",
@@ -2914,6 +2915,7 @@
           "1000": "1000 giri/min",
           "1200": "1200 giri/min",
           "1400": "1400 giri/min",
+          "400": "400 giri/min",
           "600": "600 giri/min",
           "800": "800 giri/min",
           "none": "Nessuno",

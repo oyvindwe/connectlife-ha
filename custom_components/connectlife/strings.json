@@ -2637,6 +2637,7 @@
       "selected_program_id": {
         "name": "Selected program",
         "state": {
+          "20_c": "20 \u00b0C",
           "ai_super_wash": "AI super wash",
           "air_refresh": "Air refresh",
           "allergy_care": "Allergy care",
@@ -2917,6 +2918,7 @@
           "1000": "1000 RPM",
           "1200": "1200 RPM",
           "1400": "1400 RPM",
+          "400": "400 RPM",
           "600": "600 RPM",
           "800": "800 RPM",
           "none": "None",

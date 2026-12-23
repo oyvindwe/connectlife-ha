@@ -2637,6 +2637,7 @@
       "selected_program_id": {
         "name": "Programm",
         "state": {
+          "20_c": "20 \u00b0C",
           "ai_super_wash": "KI-Superw\u00e4sche",
           "air_refresh": "Luftauffrischung",
           "allergy_care": "Allergiepflege",
@@ -2917,6 +2918,7 @@
           "1000": "1000 U/min",
           "1200": "1200 U/min",
           "1400": "1400 U/min",
+          "400": "400 U/min",
           "600": "600 U/min",
           "800": "800 U/min",
           "none": "Keine",

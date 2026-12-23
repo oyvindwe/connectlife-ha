@@ -143,6 +143,7 @@ have a feature-specific mapping file.
 | WD3S9043BW3                | Washing machine          | 025              | [1wj090932v0w](custom_components/connectlife/mappings/025-1wj090932v0w.yaml)                               |
 | WF3S1014-SVW002            | Washing machine          | 025              | [1wj100404v0w](custom_components/connectlife/mappings/025-1wj100404v0w.yaml)                               |
 | WFQR1014                   | Washing machine          | 025              | [1wj100649v0t](custom_components/connectlife/mappings/025-1wj100649v0t.yaml)                               |
+| WFQA1014EVJMW              | Washing machine          | 025              | [1wj100659v0w](custom_components/connectlife/mappings/025-1wj100659v0w.yaml)                               |
 | WF3S1043BW3                | Washing machine          | 025              | [1wj100722v0w](custom_components/connectlife/mappings/025-1wj100722v0w.yaml)                               |
 | WFQA1014                   | Washing machine          | 025              | [1wj100781v0t](custom_components/connectlife/mappings/025-1wj100781v0t.yaml)                               |
 | HWFS1015AB                 | Washing machine          | 025              | [1wj100923v0f](custom_components/connectlife/mappings/025-1wj100923v0f.yaml)                               |

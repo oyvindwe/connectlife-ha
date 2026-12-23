@@ -2637,6 +2637,7 @@
       "selected_program_id": {
         "name": "Izabrani program",
         "state": {
+          "20_c": "20 \u00b0C",
           "ai_super_wash": "AI super pranje",
           "air_refresh": "Osve\u017eavanje vazduhom",
           "allergy_care": "Briga o alergijama",
@@ -2917,6 +2918,7 @@
           "1000": "1000 RPM",
           "1200": "1200 RPM",
           "1400": "1400 RPM",
+          "400": "400 RPM",
           "600": "600 RPM",
           "800": "800 RPM",
           "none": "Ni\u0161ta",
