@@ -2457,7 +2457,8 @@
         "state": {
           "high": "H\u00f8j",
           "low": "Lav",
-          "medium": "Mellem"
+          "medium": "Mellem",
+          "none": "Ingen"
         }
       },
       "dry_time": {

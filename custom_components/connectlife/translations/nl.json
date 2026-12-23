@@ -2454,7 +2454,8 @@
         "state": {
           "high": "Hoog",
           "low": "Laag",
-          "medium": "Gemiddeld"
+          "medium": "Gemiddeld",
+          "none": "Geen"
         }
       },
       "dry_time": {
@@ -2465,6 +2466,7 @@
           "15_min": "15 minuten",
           "180_min": "3 uur",
           "240_min": "4 uur",
+          "25_min": "25 minuten",
           "30_min": "30 minuten",
           "5_min": "5 minuten",
           "60_min": "60 minuten",
