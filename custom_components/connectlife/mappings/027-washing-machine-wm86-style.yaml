@@ -21,7 +21,7 @@ buttons:
     Remote_control_monitoring_set_commands_actions: 1
   include:
     - Selected_program_id_status
-    # Delay start, as on the Gorenje WM22 B2 Plus (#914); not yet confirmed on these machines (#977).
+    # Delay start, as on the Gorenje WM22 B2 Plus (#914); confirmed on an ASKO WM 86 (#977), delay end not yet.
     - Delaystart_delayend_mode_status
     - Set_delaystart_delayend_remaining_time_in_minutes
 properties:
