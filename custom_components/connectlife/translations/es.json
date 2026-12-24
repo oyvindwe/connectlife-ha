@@ -8990,6 +8990,9 @@
       "ice_making_state": {
         "name": "Estado de fabricaci\u00f3n de hielo"
       },
+      "intensivewash": {
+        "name": "Lavado intensivo"
+      },
       "interior_light": {
         "name": "Luz interior"
       },
@@ -9172,6 +9175,9 @@
       },
       "turbidity_sensor_setting_status": {
         "name": "Sensor de turbidez"
+      },
+      "uv_light": {
+        "name": "Luz UV"
       },
       "washer_to_dryersetting_status": {
         "name": "Sincronizaci\u00f3n lavadora-secadora"

@@ -8990,6 +8990,9 @@
       "ice_making_state": {
         "name": "Production de glace"
       },
+      "intensivewash": {
+        "name": "Lavage intensif"
+      },
       "interior_light": {
         "name": "\u00c9clairage int\u00e9rieur"
       },
@@ -9172,6 +9175,9 @@
       },
       "turbidity_sensor_setting_status": {
         "name": "Capteur de turbidit\u00e9"
+      },
+      "uv_light": {
+        "name": "Lumi\u00e8re UV"
       },
       "washer_to_dryersetting_status": {
         "name": "Synchronisation lave-linge/s\u00e8che-linge"

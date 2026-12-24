@@ -535,6 +535,9 @@
       "extra_rinse": {
         "name": "Dodatkowe p\u0142ukanie"
       },
+      "intensivewash": {
+        "name": "Pranie intensywne"
+      },
       "mute": {
         "name": "Wyciszenie d\u017awi\u0119k\u00f3w"
       },
@@ -546,6 +549,9 @@
       },
       "time_save": {
         "name": "Skr\u00f3cenie czasu"
+      },
+      "uv_light": {
+        "name": "\u015awiat\u0142o UV"
       }
     }
   }

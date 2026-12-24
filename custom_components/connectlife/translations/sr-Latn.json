@@ -8993,6 +8993,9 @@
       "ice_making_state": {
         "name": "Stanje pravljenja leda"
       },
+      "intensivewash": {
+        "name": "Intenzivno pranje"
+      },
       "interior_light": {
         "name": "Unutra\u0161nje svetlo"
       },
@@ -9175,6 +9178,9 @@
       },
       "turbidity_sensor_setting_status": {
         "name": "Senzor zamu\u0107enosti"
+      },
+      "uv_light": {
+        "name": "UV svetlo"
       },
       "washer_to_dryersetting_status": {
         "name": "Sinhronizacija ma\u0161ina za pranje i su\u0161enje"
