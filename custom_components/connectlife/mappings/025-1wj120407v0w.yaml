@@ -1,4 +1,4 @@
-# Washing machine
+# Hisense WF7S1247BW
 # Values read on the machine while changing settings in the ConnectLife app.
 properties:
   # Accepts writes (hours) and reports them back; used to start the program at a later time.
@@ -8,6 +8,16 @@ properties:
       unit: h
       min_value: 0
       max_value: 24
+  - property: Door_status
+    # The door lock, not the door: 1 unlocked, 2 locked (the property list says the same). Tested by the owner:
+    # 1 with the door open, still 1 after closing it, 2 once a program started and locked it, and 1 again
+    # within seconds of stopping the program with the door still closed.
+    icon: mdi:door
+    binary_sensor:
+      device_class: lock
+      options:
+        1: on
+        2: off
   - property: ApplicationPermissions
     # 2 with remote control off, 3 with it on.
     optional: false
@@ -117,3 +127,19 @@ properties:
         90: "90"
         95: "95"
         100: "100"
+  - property: IntensiveWash
+    # Tested by the owner with connectlife.update: the washer keeps 1 and goes back to 0 when told to. Half_Load,
+    # Quiet_model, EcoMode, AquaPreserve, WarmWaterWashing, Power_Save, Selected_program_Water_Add, Soil_Lever,
+    # ExtraRinseNum, Sound_setting and Water_hardness_setting from the property list are reset right away.
+    icon: mdi:arm-flex
+    entity_category: null
+    optional: false
+    switch:
+      device_class: switch
+  - property: UV_Light
+    # 1 on this washer; it keeps 0 and 1 when written (tested by the owner with connectlife.update).
+    icon: mdi:lightbulb-fluorescent-tube
+    entity_category: null
+    optional: false
+    switch:
+      device_class: switch

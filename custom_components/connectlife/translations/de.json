@@ -9040,6 +9040,9 @@
       "ice_making_state": {
         "name": "Status der Eisherstellung"
       },
+      "intensivewash": {
+        "name": "Intensivw\u00e4sche"
+      },
       "interior_light": {
         "name": "Innenbeleuchtung"
       },
@@ -9222,6 +9225,9 @@
       },
       "turbidity_sensor_setting_status": {
         "name": "Tr\u00fcbungssensor"
+      },
+      "uv_light": {
+        "name": "UV-Licht"
       },
       "washer_to_dryersetting_status": {
         "name": "W\u00e4scher-zu-Trockner-Sync"

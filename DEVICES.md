@@ -168,7 +168,7 @@ have a feature-specific mapping file.
 | WDSE1214-EVAJMW            | Washing machine          | 025              | [1wj120274v0w](custom_components/connectlife/mappings/025-1wj120274v0w.yaml)                               |
 | WFSE1214-MVW002            | Washing machine          | 025              | [1wj120389v0b](custom_components/connectlife/mappings/025-1wj120389v0b.yaml)                               |
 |                            | Washing machine          | 025              | [1wj120401v0f](custom_components/connectlife/mappings/025-1wj120401v0f.yaml)                               |
-|                            | Washing machine          | 025              | [1wj120407v0w](custom_components/connectlife/mappings/025-1wj120407v0w.yaml)                               |
+| WF7S1247BW                 | Washing machine          | 025              | [1wj120407v0w](custom_components/connectlife/mappings/025-1wj120407v0w.yaml)                               |
 | WF3S1243BB3                | Washing machine          | 025              | [1wj120459v0f](custom_components/connectlife/mappings/025-1wj120459v0f.yaml)                               |
 | WF3S1214-MVT002-001        | Washing machine          | 025              | [1wj120495v0t](custom_components/connectlife/mappings/025-1wj120495v0t.yaml)                               |
 |                            | Washing machine          | 025              | [1wj120514v0t](custom_components/connectlife/mappings/025-1wj120514v0t.yaml)                               |

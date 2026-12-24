@@ -8990,6 +8990,9 @@
       "ice_making_state": {
         "name": "IJsmaker status"
       },
+      "intensivewash": {
+        "name": "Intensieve was"
+      },
       "interior_light": {
         "name": "Interieurverlichting"
       },
@@ -9172,6 +9175,9 @@
       },
       "turbidity_sensor_setting_status": {
         "name": "Troebelheidssensor"
+      },
+      "uv_light": {
+        "name": "UV-licht"
       },
       "washer_to_dryersetting_status": {
         "name": "Wasser-naar-droger sync"

@@ -8990,6 +8990,9 @@
       "ice_making_state": {
         "name": "Stav v\u00fdroby ledu"
       },
+      "intensivewash": {
+        "name": "Intenzivn\u00ed pran\u00ed"
+      },
       "interior_light": {
         "name": "Vnit\u0159n\u00ed osv\u011btlen\u00ed"
       },
@@ -9172,6 +9175,9 @@
       },
       "turbidity_sensor_setting_status": {
         "name": "Senzor z\u00e1kalu"
+      },
+      "uv_light": {
+        "name": "UV sv\u011btlo"
       },
       "washer_to_dryersetting_status": {
         "name": "Synchronizace pra\u010dka\u2013su\u0161i\u010dka"
