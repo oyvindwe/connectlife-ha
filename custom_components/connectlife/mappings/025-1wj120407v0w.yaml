@@ -11,8 +11,10 @@ properties:
   - property: Door_status
     # The door lock, not the door: 1 unlocked, 2 locked (the property list says the same). Tested by the owner:
     # 1 with the door open, still 1 after closing it, 2 once a program started and locked it, and 1 again
-    # within seconds of stopping the program with the door still closed.
-    icon: mdi:door
+    # within seconds of stopping the program with the door still closed. Named "Door lock"; no icon, so HA's lock
+    # icons show.
+    translation_key: door_lock
+    icon: null
     binary_sensor:
       device_class: lock
       options:
