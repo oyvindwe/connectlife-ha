@@ -23,14 +23,16 @@ properties:
         11: delay_start_waiting
   - property: Door_status
     # The door lock, not the door: 3 from about 3 s after a programme starts until the moment it finishes, 1 at
-    # every other time, idle included (on this machine, 13-23 Dec 2026). 2 has not been seen. A lock binary
-    # sensor (on = unlocked) in place of the generic enum's open/closed; no icon, so HA's lock icons show.
+    # every other time, idle included (on this machine, 13-23 Dec 2026). 2 has not been seen, but the property
+    # list has it as locked. A lock binary sensor (on = unlocked) in place of the generic enum's open/closed; no
+    # icon, so HA's lock icons show.
     translation_key: door_lock
     icon: null
     binary_sensor:
       device_class: lock
       options:
         1: on
+        2: off
         3: off
   - property: Selected_program_ID
     icon: mdi:tshirt-crew
