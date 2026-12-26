@@ -217,10 +217,29 @@ async def test_push_from_before_a_command_is_ignored() -> None:
 
     _push(coordinator, 103, Selected_program_id_status="1", Curent_program_duration="131")
     assert appliance.status_list == {"Selected_program_id_status": 1, "Curent_program_duration": 131}
-    assert coordinator._commanded == {}
 
     # Once confirmed, a later change (e.g. on the device) applies at once.
     _push(coordinator, 104, Selected_program_id_status="0")
+    assert appliance.status_list["Selected_program_id_status"] == 0
+
+
+async def test_push_with_another_value_than_commanded_applies_at_once() -> None:
+    appliance = _real_appliance()
+    coordinator = _coordinator(appliance)
+
+    # E.g. an AC that loads the new mode's default temperature.
+    await _command(coordinator, 100)
+    _push(coordinator, 101, Selected_program_id_status="2")
+    assert appliance.status_list["Selected_program_id_status"] == 2
+
+
+async def test_push_applies_when_command_did_not_change_the_value() -> None:
+    appliance = _real_appliance()
+    coordinator = _coordinator(appliance)
+
+    await _command(coordinator, 100)
+    await _command(coordinator, 101)
+    _push(coordinator, 102, Selected_program_id_status="0")
     assert appliance.status_list["Selected_program_id_status"] == 0
 
 
@@ -234,5 +253,3 @@ async def test_command_not_confirmed_gives_way_after_settle_time() -> None:
 
     _push(coordinator, 110, Selected_program_id_status="0")
     assert appliance.status_list["Selected_program_id_status"] == 0
-    assert coordinator._commanded == {}
-

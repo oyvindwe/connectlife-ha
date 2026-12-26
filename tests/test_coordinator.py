@@ -35,6 +35,8 @@ def _coordinator() -> tuple[ConnectLifeCoordinator, MagicMock]:
     coordinator._setup_device_ids = None
     coordinator._missing_polls = {}
     coordinator._setup_status_keys = {}
+    coordinator._commanded = {}
+    coordinator.async_update_listeners = MagicMock()
     schedule_reload = MagicMock()
     coordinator.hass = SimpleNamespace(data={}, config_entries=SimpleNamespace(async_schedule_reload=schedule_reload))
     coordinator.config_entry = SimpleNamespace(entry_id="entry-1")
@@ -426,3 +428,67 @@ async def test_cleanup_counts_local_property_as_reported(hass: HomeAssistant, bu
         "a-t_temp",
         "a-Delay",
     }
+
+
+def _appliance(**status_list: int) -> SimpleNamespace:
+    return SimpleNamespace(device_id="a", puid="pu-a", status_list=status_list)
+
+
+async def _poll_at(
+    coordinator: ConnectLifeCoordinator, clock: MagicMock, now: float, during=None, **status_list: int
+) -> dict[str, int]:
+    """Poll the given status at the given time, running `during` before the response; return the new status."""
+
+    async def get_appliances() -> None:
+        if during:
+            await during()
+        coordinator.api.appliances = [_appliance(**status_list)]
+
+    clock.return_value = now
+    coordinator.api.get_appliances = get_appliances
+    with patch("custom_components.connectlife.coordinator.terms_accepted"):
+        coordinator.data = await coordinator._async_update_data()
+    return coordinator.data["a"].status_list
+
+
+async def test_poll_from_before_a_command_keeps_the_commanded_value() -> None:
+    coordinator, _ = _coordinator()
+    coordinator.api.update_appliance = AsyncMock()
+
+    async def command() -> None:
+        await coordinator.async_update_device("a", {"t_temp": 24}, {"t_temp": 24})
+
+    with patch("custom_components.connectlife.coordinator.monotonic") as clock:
+        await _poll_at(coordinator, clock, 90, t_temp=20, t_humidity=40)
+
+        # Commanded while the poll is running: only the commanded property is kept.
+        status = await _poll_at(coordinator, clock, 100, command, t_temp=20, t_humidity=45)
+        assert status == {"t_temp": 24, "t_humidity": 45}
+
+        # The cloud can still return the old value shortly after the command.
+        assert (await _poll_at(coordinator, clock, 109, t_temp=20))["t_temp"] == 24
+        assert (await _poll_at(coordinator, clock, 110, t_temp=20))["t_temp"] == 20
+
+
+async def test_poll_with_another_value_than_commanded_applies() -> None:
+    coordinator, _ = _coordinator()
+    coordinator.api.update_appliance = AsyncMock()
+
+    with patch("custom_components.connectlife.coordinator.monotonic") as clock:
+        await _poll_at(coordinator, clock, 90, t_temp=20)
+        await coordinator.async_update_device("a", {"t_temp": 24}, {"t_temp": 24})
+        assert (await _poll_at(coordinator, clock, 91, t_temp=21))["t_temp"] == 21
+
+
+async def test_poll_that_finishes_while_a_command_is_sent_keeps_the_command() -> None:
+    coordinator, _ = _coordinator()
+    await _poll(coordinator, "a", status={"a": {"t_temp": 20}})
+    coordinator.data["a"].puid = "pu-a"
+
+    async def update_appliance(puid: str, properties: dict[str, str]) -> None:
+        await _poll(coordinator, "a", status={"a": {"t_temp": 20}})
+
+    coordinator.api.update_appliance = update_appliance
+    await coordinator.async_update_device("a", {"t_temp": 24}, {"t_temp": 24})
+
+    assert coordinator.data["a"].status_list == {"t_temp": 24}

@@ -2,7 +2,7 @@ import aiohttp
 import async_timeout
 import logging
 from collections.abc import Iterable, Mapping
-from datetime import timedelta
+from datetime import datetime, timedelta
 from time import monotonic
 
 from connectlife.api import (
@@ -31,8 +31,9 @@ MAX_RETRIES = 3
 UPDATE_INTERVAL = timedelta(seconds=60)
 # While push updates are connected, poll only as a safety net.
 PUSH_UPDATE_INTERVAL = timedelta(minutes=15)
-# After a command, how long to ignore pushed values for its properties that differ from the commanded value: the
-# cloud may still push the device's status from before the command.
+# How long after a command to ignore values for its properties from before the command. A poll can return them until the
+# cloud has the new status (seen: usually just over a second, sometimes up to 9), and so can a push for another command
+# sent just before.
 COMMAND_SETTLE_TIME = timedelta(seconds=10)
 STATISTICS_UPDATE_INTERVAL = timedelta(minutes=10)
 # How long a device must be missing from the device list before raising a repair
@@ -77,8 +78,7 @@ class ConnectLifeCoordinator(DataUpdateCoordinator[dict[str, ConnectLifeApplianc
         self._missing_since: dict[str, float] = {}
         # Consecutive polls each device has been missing from the device list.
         self._missing_polls: dict[str, int] = {}
-        # Properties set by commands, per device: commanded value and until when (monotonic time) to keep it over
-        # a pushed value that differs.
+        # Properties changed by commands, per device: value from before the command and when (monotonic time) it was sent.
         self._commanded: dict[str, dict[str, tuple[object, float]]] = {}
         # Values of local properties (`local: true` in the mapping), per device. They are kept in HA, not read
         # from or written to the device on their own, and are sent along with commands that include them.
@@ -144,8 +144,8 @@ class ConnectLifeCoordinator(DataUpdateCoordinator[dict[str, ConnectLifeApplianc
         if appliance is None:
             _LOGGER.debug("Push status for unknown device %s", puid)
             return
-        properties = self._without_stale_commanded(appliance.device_id, properties)
-        if changed := appliance.update_status(properties):
+        old = self._values_from_before_command(appliance.device_id, properties, monotonic())
+        if changed := appliance.update_status({k: v for k, v in properties.items() if k not in old}):
             _LOGGER.debug(
                 "Push status for %s changed %s",
                 appliance.device_nickname,
@@ -153,27 +153,23 @@ class ConnectLifeCoordinator(DataUpdateCoordinator[dict[str, ConnectLifeApplianc
             )
             self.async_update_listeners()
 
-    def _without_stale_commanded(self, device_id: str, properties: Mapping[str, str]) -> Mapping[str, str]:
-        """Leave out pushed values that differ from a recent command's: they're from before the device applied it.
+    def _values_from_before_command(
+            self, device_id: str, properties: Mapping[str, str | int | float | datetime], now: float
+    ) -> set[str]:
+        """Return the properties whose value is still the one from before a recent command.
 
-        A pushed value that matches the command, or one after COMMAND_SETTLE_TIME, ends this for the property.
+        Any other value, or one after COMMAND_SETTLE_TIME, ends this for the property: a value that is neither the old
+        nor the commanded one is what the device made of the command, e.g. a new mode's default temperature.
         """
-        if not (commanded := self._commanded.get(device_id)):
-            return properties
-        now = monotonic()
-        result = dict(properties)
-        for key, (value, until) in list(commanded.items()):
-            if key not in properties:
-                if now >= until:
-                    del commanded[key]
-                continue
-            if convert(properties[key]) == value or now >= until:
-                del commanded[key]
+        commanded = self._commanded.get(device_id, {})
+        result: set[str] = set()
+        for key in commanded.keys() & properties.keys():
+            old, sent = commanded[key]
+            if now < sent + COMMAND_SETTLE_TIME.total_seconds() and convert(properties[key]) == old:
+                _LOGGER.debug("Ignoring %s=%s from before the command", key, old)
+                result.add(key)
             else:
-                _LOGGER.debug("Ignoring pushed %s=%s, waiting for commanded %s", key, properties[key], value)
-                del result[key]
-        if not commanded:
-            del self._commanded[device_id]
+                del commanded[key]
         return result
 
     def apply_push_online(self, puid: str, online: bool) -> None:
@@ -188,6 +184,7 @@ class ConnectLifeCoordinator(DataUpdateCoordinator[dict[str, ConnectLifeApplianc
         if terms_retry_throttled(self.hass, self.config_entry):
             _LOGGER.debug("Terms & Conditions not accepted recently, skipping update")
             raise UpdateFailed(translation_domain=DOMAIN, translation_key="terms_not_accepted")
+        started = monotonic()
         try:
             # Note: aiohttp.ClientError is already handled by the data update
             # coordinator. TimeoutError is retried here so the UI gets the
@@ -231,6 +228,10 @@ class ConnectLifeCoordinator(DataUpdateCoordinator[dict[str, ConnectLifeApplianc
             else:
                 raise UpdateFailed(format_retry_message(err)) from err
         data = {a.device_id: a for a in self.api.appliances}
+        for device_id in self._commanded.keys() & data.keys() & (self.data or {}).keys():
+            polled, current = data[device_id].status_list, self.data[device_id].status_list
+            for key in self._values_from_before_command(device_id, polled, started):
+                polled[key] = current[key]
         if self.push_connected and self.data:
             self._log_missed_pushes(data)
         more_status_device_ids = self._devices_with_more_status(data)
@@ -342,9 +343,15 @@ class ConnectLifeCoordinator(DataUpdateCoordinator[dict[str, ConnectLifeApplianc
                 translation_placeholders={"device": name or device_id},
             )
         await self.api.update_appliance(appliance.puid, {k: str(v) for k, v in command.items()})
+        # A poll may have replaced the appliance while the command was sent.
+        appliance = self.data.get(device_id, appliance)
+        commanded = self._commanded.setdefault(device_id, {})
+        for key, value in properties.items():
+            if (old := appliance.status_list.get(key)) == convert(value):
+                commanded.pop(key, None)
+            else:
+                commanded[key] = (old, monotonic())
         appliance.status_list.update(properties)
-        until = monotonic() + COMMAND_SETTLE_TIME.total_seconds()
-        self._commanded.setdefault(device_id, {}).update({k: (convert(v), until) for k, v in properties.items()})
         self.async_update_listeners()
 
     def add_entity(self, entity_unique_id: str, platform: Platform):
