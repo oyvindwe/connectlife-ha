@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -46,6 +47,7 @@ async def test_disable_beep_does_not_change_preset(build_mapping) -> None:
     climate = ConnectLifeClimate.__new__(ConnectLifeClimate)
     climate.device_id = "device"
     climate._disable_beep = True
+    climate._command_lock = asyncio.Lock()
     climate.preset_map = {"eco": {"t_eco": 1, "t_power": 1}}
     commands: list[dict] = []
     climate.coordinator = _coordinator(commands)
