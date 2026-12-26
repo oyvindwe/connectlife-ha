@@ -1,0 +1,485 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "refr_room_open": {
+        "name": "Дверь холодильной камеры"
+      },
+      "free_room_open": {
+        "name": "Дверь левой камеры"
+      },
+      "vari_room_open": {
+        "name": "Дверь универсальной камеры"
+      },
+      "open_the_door_alarm": {
+        "name": "Тревога: открыта дверь"
+      },
+      "open_refrigerator_door_alarm": {
+        "name": "Тревога: открыта дверь холодильной камеры"
+      },
+      "open_freeze_door_alarm": {
+        "name": "Тревога: открыта дверь левой камеры"
+      },
+      "open_variation_door_alarm": {
+        "name": "Тревога: открыта дверь универсальной камеры"
+      },
+      "running_status": {
+        "name": "Работа компрессора"
+      },
+      "refr_temp_sens_head_failure": {
+        "name": "Ошибка датчика температуры холодильной камеры"
+      },
+      "free_temp_sens_head_failure": {
+        "name": "Ошибка датчика температуры левой камеры"
+      },
+      "vari_temp_sens_head_failure": {
+        "name": "Ошибка датчика температуры универсальной камеры"
+      },
+      "refr_evap_temp_sens_head_failure": {
+        "name": "Ошибка датчика испарителя холодильной камеры"
+      },
+      "free_evap_temp_sens_head_failure": {
+        "name": "Ошибка датчика испарителя левой камеры"
+      },
+      "envi_temp_sens_head_failure": {
+        "name": "Ошибка датчика температуры окружающей среды"
+      },
+      "humidity_sensor_failure": {
+        "name": "Ошибка датчика влажности окружающей среды"
+      },
+      "refr_fan_failure": {
+        "name": "Ошибка вентилятора холодильной камеры"
+      },
+      "free_fan_failure": {
+        "name": "Ошибка вентилятора левой камеры"
+      },
+      "condensation_fan_failure_status": {
+        "name": "Ошибка вентилятора конденсатора"
+      },
+      "tx_failure": {
+        "name": "Ошибка передачи платы дисплея"
+      },
+      "rx_failure": {
+        "name": "Ошибка приёма платы дисплея"
+      },
+      "Door_status": {
+        "name": "Люк"
+      },
+      "door": {
+        "name": "Люк"
+      },
+      "Detergent_state": {
+        "name": "Нехватка моющего средства"
+      },
+      "Softener_state": {
+        "name": "Нехватка кондиционера"
+      },
+      "detergent_state": {
+        "name": "Моющее средство"
+      },
+      "softener_state": {
+        "name": "Кондиционер"
+      },
+      "offline_state": {
+        "name": "Подключение"
+      }
+    },
+    "button": {
+      "start": {
+        "name": "Пуск"
+      },
+      "pause": {
+        "name": "Пауза"
+      },
+      "stop": {
+        "name": "Стоп"
+      }
+    },
+    "number": {
+      "refrigerator_temperature": {
+        "name": "Температура 1. Холодильник"
+      },
+      "freeze_temperature": {
+        "name": "Температура 3. Левая камера"
+      },
+      "variation_temperature": {
+        "name": "Температура 2. Универсальная"
+      },
+      "DelayEndTime": {
+        "name": "Отсрочка окончания"
+      },
+      "delay_end_time": {
+        "name": "Отложенный старт"
+      },
+      "Sound_setting": {
+        "name": "Громкость сигналов"
+      }
+    },
+    "select": {
+      "Selected_program_ID": {
+        "name": "Программа стирки"
+      },
+      "selected_program": {
+        "name": "Программа стирки"
+      },
+      "temperature": {
+        "name": "Температура стирки",
+        "state": {
+          "cold": "Холодная вода",
+          "20": "20 °C",
+          "30": "30 °C",
+          "40": "40 °C",
+          "60": "60 °C",
+          "90": "90 °C"
+        }
+      },
+      "Spin_speed_rpm": {
+        "name": "Скорость отжима"
+      },
+      "spin_speed": {
+        "name": "Скорость отжима"
+      },
+      "RinseNum": {
+        "name": "Количество полосканий"
+      },
+      "dry_lever": {
+        "name": "Уровень сушки"
+      },
+      "Actions": {
+        "name": "Управление запуском"
+      },
+      "spin_speed_rpm": {
+        "name": "Скорость отжима",
+        "state": {
+          "none": "Без отжима",
+          "600": "600 об/мин",
+          "800": "800 об/мин",
+          "1000": "1000 об/мин",
+          "1200": "1200 об/мин",
+          "1400": "1400 об/мин"
+        }
+      },
+      "selected_program_id": {
+        "name": "Программа стирки",
+        "state": {
+          "cotton_dry": "Сушка: Хлопок",
+          "synthetic_dry": "Сушка: Синтетика",
+          "refresh": "Освежение",
+          "allergy_care": "Антиаллергия",
+          "drum_clean": "Очистка барабана",
+          "cotton": "Хлопок",
+          "synthetic": "Синтетика",
+          "eco_40_60": "Эко 40–60",
+          "wool": "Шерсть",
+          "quick_15": "Быстрая 15 мин",
+          "mix": "Смешанные ткани",
+          "spin": "Отжим",
+          "allergy_steam": "Антиаллергия (пар)",
+          "baby_care": "Детские вещи",
+          "sportswear": "Спортивная одежда",
+          "down": "Пуховые вещи",
+          "rinse_spin": "Полоскание + Отжим",
+          "delicates": "Деликатная / Шёлк",
+          "wash_and_dry_60": "Стирка и сушка 60 мин",
+          "shirts": "Рубашки",
+          "power_49": "Мощная 49 мин",
+          "auto": "Авто",
+          "bedding": "Постельное бельё",
+          "jeans": "Джинсы",
+          "power_30": "Быстрая 30 мин",
+          "hand_wash": "Ручная стирка",
+          "pets": "Удаление шерсти животных",
+          "full_load_49": "Полная загрузка 49 мин"
+        }
+      },
+      "dry_time": {
+        "name": "Режим / Время сушки",
+        "state": {
+          "none": "Отключена",
+          "iron": "Под утюг",
+          "cupboard": "В шкаф",
+          "extra_dry": "Экстра-сушка",
+          "30": "30 мин",
+          "60": "60 мин",
+          "90": "90 мин",
+          "120": "120 мин",
+          "180": "180 мин",
+          "240": "240 мин"
+        }
+      }
+    },
+    "sensor": {
+      "refrigerator_door_open_time": {
+        "name": "Время открытия двери холодильной камеры"
+      },
+      "freeze_door_open_time": {
+        "name": "Время открытия двери левой камеры"
+      },
+      "variation_door_open_time": {
+        "name": "Время открытия двери универсальной камеры"
+      },
+      "refrigerator_real_temperature": {
+        "name": "Температура в холодильной камере"
+      },
+      "refrigerator_sensor_real_temperature": {
+        "name": "Температура датчика холодильной камеры"
+      },
+      "freeze_real_temperature": {
+        "name": "Температура в левой камере"
+      },
+      "freeze_sensor_real_temperature": {
+        "name": "Температура датчика левой камеры"
+      },
+      "variation_real_temperature": {
+        "name": "Температура в универсальной камере"
+      },
+      "environment_real_temperature": {
+        "name": "Температура окружающей среды"
+      },
+      "environment_humidity": {
+        "name": "Влажность окружающей среды"
+      },
+      "daily_energy_kwh": {
+        "name": "Расход энергии за день"
+      },
+      "daily_water_consumption": {
+        "name": "Расход воды за день"
+      },
+      "electricity_consumption": {
+        "name": "Расход энергии за цикл"
+      },
+      "water_consumption": {
+        "name": "Расход воды за цикл"
+      },
+      "machine_status": {
+        "name": "Состояние машины",
+        "state": {
+          "off": "Выключена",
+          "standby": "Ожидание",
+          "running": "Стирка",
+          "paused": "Пауза",
+          "alarm": "Ошибка"
+        }
+      },
+      "Current_program_phase": {
+        "name": "Этап программы"
+      },
+      "current_program_phase": {
+        "name": "Этап цикла",
+        "state": {
+          "not_available": "Ожидание",
+          "weigh": "Взвешивание",
+          "prewash": "Предварительная стирка",
+          "wash": "Основная стирка",
+          "rinsing": "Полоскание",
+          "softening": "Кондиционирование",
+          "anti_crease": "Защита от сминания",
+          "spinning": "Отжим",
+          "drying": "Сушка",
+          "ventilating": "Проветривание",
+          "finished": "Завершено",
+          "delay": "Отложенный старт"
+        }
+      },
+      "error_code": {
+        "name": "Код ошибки",
+        "state": {
+          "none": "Нет"
+        }
+      },
+      "Selected_program_remaining_time_in_minutes": {
+        "name": "Осталось времени"
+      },
+      "remaining_time": {
+        "name": "Осталось времени"
+      },
+      "Selected_program_total_time_in_minutes": {
+        "name": "Общее время программы"
+      },
+      "total_time": {
+        "name": "Общее время программы"
+      },
+      "mian_wash_time": {
+        "name": "Время основной стирки"
+      },
+      "spin_time": {
+        "name": "Время отжима"
+      },
+      "dry_time": {
+        "name": "Время сушки"
+      },
+      "DelayEndTime": {
+        "name": "Отсрочка окончания"
+      },
+      "delay_end_time": {
+        "name": "Отложенный старт"
+      },
+      "ExtraRinseNum": {
+        "name": "Доп. полоскания"
+      },
+      "extra_rinse_number": {
+        "name": "Доп. полоскания"
+      },
+      "RinseNum": {
+        "name": "Количество полосканий"
+      },
+      "rinse_num": {
+        "name": "Количество полосканий"
+      },
+      "Selected_program_ID": {
+        "name": "Номер программы"
+      },
+      "selected_program": {
+        "name": "Номер программы"
+      },
+      "DrumCleanWashCount": {
+        "name": "Стирок до очистки барабана"
+      },
+      "drum_clean_wash_count": {
+        "name": "Циклов до очистки барабана"
+      },
+      "door_status": {
+        "name": "Дверца",
+        "state": {
+          "open": "Открыта",
+          "closed": "Закрыта",
+          "other": "Другое"
+        }
+      },
+      "selected_program_remaining_time_in_minutes": {
+        "name": "Оставшееся время"
+      },
+      "selected_program_total_time_in_minutes": {
+        "name": "Общее время программы"
+      },
+      "electricit_consumption": {
+        "name": "Расход энергии за цикл"
+      },
+      "extra_rinse_num": {
+        "name": "Дополнительных полосканий"
+      },
+      "selected_program_id": {
+        "name": "Выбранная программа (ID)"
+      },
+      "dry_lever": {
+        "name": "Уровень сушки"
+      },
+      "dry_model": {
+        "name": "Режим сушки"
+      },
+      "remaining_time_of_selected_program": {
+        "name": "Оставшееся время"
+      },
+      "delayendtime": {
+        "name": "Отложенный старт"
+      },
+      "extrarinsenum": {
+        "name": "Дополнительных полосканий"
+      },
+      "drumcleanwashcount": {
+        "name": "Циклов до очистки барабана"
+      },
+      "rinsenum": {
+        "name": "Количество полосканий"
+      },
+      "application_permissions": {
+        "name": "Удалённое управление",
+        "state": {
+          "disabled": "Выключено на панели",
+          "enabled": "Разрешено"
+        }
+      }
+    },
+    "switch": {
+      "sf_mode": {
+        "name": "Режим: Суперзаморозка"
+      },
+      "sr_mode": {
+        "name": "Режим: Суперохлаждение"
+      },
+      "save_mode": {
+        "name": "Режим: Энергосберегающий"
+      },
+      "Child_lock": {
+        "name": "Блокировка от детей"
+      },
+      "child_lock": {
+        "name": "Блокировка от детей"
+      },
+      "DryingSwitch": {
+        "name": "Сушка"
+      },
+      "Steam": {
+        "name": "Обработка паром"
+      },
+      "steam": {
+        "name": "Обработка паром"
+      },
+      "Prewash": {
+        "name": "Предварительная стирка"
+      },
+      "prewash": {
+        "name": "Предварительная стирка"
+      },
+      "Extra_Rinse": {
+        "name": "Дополнительное полоскание"
+      },
+      "extra_rinse": {
+        "name": "Дополнительное полоскание"
+      },
+      "Time_Save": {
+        "name": "Экономия времени"
+      },
+      "time_save": {
+        "name": "Экономия времени"
+      },
+      "EcoMode": {
+        "name": "Эко-режим"
+      },
+      "eco_mode": {
+        "name": "Эко-режим"
+      },
+      "AntiCrease": {
+        "name": "Защита от сминания"
+      },
+      "anti_crease": {
+        "name": "Защита от сминания"
+      },
+      "AutoTubClean": {
+        "name": "Автоочистка барабана"
+      },
+      "auto_tub_clean": {
+        "name": "Автоочистка барабана"
+      },
+      "mute": {
+        "name": "Без звука"
+      },
+      "autotubclean": {
+        "name": "Автоочистка барабана"
+      },
+      "anticrease": {
+        "name": "Защита от сминания"
+      },
+      "drying_switch": {
+        "name": "Сушка"
+      },
+      "gentle_dry": {
+        "name": "Бережная сушка"
+      },
+      "single_air_dry": {
+        "name": "Обдув воздухом"
+      },
+      "pre_soak": {
+        "name": "Замачивание"
+      },
+      "intensive_wash": {
+        "name": "Интенсивная стирка"
+      },
+      "stain_removal": {
+        "name": "Удаление пятен"
+      },
+      "cold_wash": {
+        "name": "Холодная вода"
+      }
+    }
+  }
+}
