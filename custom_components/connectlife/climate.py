@@ -1,4 +1,5 @@
 """Provides climate entities for ConnectLife."""
+import asyncio
 import logging
 
 from homeassistant.components.climate import (
@@ -12,6 +13,7 @@ from homeassistant.components.climate import (
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import ATTR_TEMPERATURE, Platform, PRECISION_TENTHS, PRECISION_WHOLE, UnitOfTemperature
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import (
@@ -40,6 +42,11 @@ from .utils import (
 from connectlife.appliance import ConnectLifeAppliance
 
 _LOGGER = logging.getLogger(__name__)
+
+# Some ACs load the new mode's default setpoint when the HVAC mode changes. How long they take varies (up to 7 seconds
+# seen). After a mode change, the target temperature is sent again after the first delay, and after each of the
+# following delays if the device then reports another one.
+MODE_CHANGE_TARGET_DELAYS = (2, 4, 6, 8)
 
 TEMPERATURE_UNIT_ATTR = native_attr(ClimateEntity, "temperature_unit")
 TARGET_TEMPERATURE_ATTR = native_attr(ClimateEntity, TARGET_TEMPERATURE)
@@ -116,6 +123,9 @@ class ConnectLifeClimate(ConnectLifeEntity, ClimateEntity):
     _attr_precision = PRECISION_WHOLE
     _attr_target_temperature_step = 1
     _attr_hvac_mode = None
+    # Keeps the target temperature after a mode change (see MODE_CHANGE_TARGET_DELAYS).
+    _keep_target_task: asyncio.Task | None = None
+    _target_to_keep: dict[str, int | float]
     unknown_values: dict[str, int | None]
     target_map: dict[str, str]
     fan_mode_map: dict[int, str]
@@ -140,6 +150,9 @@ class ConnectLifeClimate(ConnectLifeEntity, ClimateEntity):
     ):
         """Initialize the entity."""
         super().__init__(coordinator, appliance, "climate", Platform.CLIMATE)
+        # Commands are built from the current state, so they must not overlap: a mode change built while a new target
+        # temperature is still being sent would carry the old one.
+        self._command_lock = asyncio.Lock()
 
         self.entity_description = ClimateEntityDescription(
             key=self._attr_unique_id,
@@ -361,34 +374,79 @@ class ConnectLifeClimate(ConnectLifeEntity, ClimateEntity):
     async def async_set_temperature(self, **kwargs) -> None:
         """Set new target temperature."""
         if ATTR_TEMPERATURE in kwargs:
-            await self.async_update_device({
-                self.target_map[TARGET_TEMPERATURE]: self.round_temperature(kwargs[ATTR_TEMPERATURE])
-            })
+            target = {self.target_map[TARGET_TEMPERATURE]: self.round_temperature(kwargs[ATTR_TEMPERATURE])}
+            self._target_to_keep = target
+            async with self._command_lock:
+                await self.async_update_device(target)
 
     async def async_turn_on(self):
         """Turn the entity on."""
         # TODO: Support value mapping
-        await self.async_update_device(self.add_target_temperature({self.target_map[IS_ON]: 1}))
+        async with self._command_lock:
+            await self.async_update_device(self.add_target_temperature({self.target_map[IS_ON]: 1}))
 
     async def async_turn_off(self):
         """Turn the entity off."""
         # TODO: Support value mapping
-        await self.async_update_device({self.target_map[IS_ON]: 0})
+        self._cancel_keep_target()
+        async with self._command_lock:
+            await self.async_update_device({self.target_map[IS_ON]: 0})
 
     async def async_set_hvac_mode(self, hvac_mode: HVACMode) -> None:
         """Set the HVAC mode."""
         if hvac_mode == HVACMode.OFF:
             await self.async_turn_off()
         else:
-            request = {}
-            if self._attr_supported_features & ClimateEntityFeature.TURN_ON:
-                # TODO: Support value mapping
-                request[self.target_map[IS_ON]] = 1
-            if HVAC_MODE in self.target_map:
-                request[self.target_map[HVAC_MODE]] = self.hvac_mode_reverse_map[hvac_mode]
-            elif hvac_mode in self.hvac_mode_values:
-                request.update(self.hvac_mode_values[hvac_mode])
-            await self.async_update_device(self.add_target_temperature(request))
+            self._cancel_keep_target()
+            async with self._command_lock:
+                await self._async_send_hvac_mode(hvac_mode)
+
+    async def _async_send_hvac_mode(self, hvac_mode: HVACMode) -> None:
+        """Turn on in the HVAC mode, keeping the target temperature."""
+        request = {}
+        if self._attr_supported_features & ClimateEntityFeature.TURN_ON:
+            # TODO: Support value mapping
+            request[self.target_map[IS_ON]] = 1
+        mode_request = {}
+        if HVAC_MODE in self.target_map:
+            mode_request[self.target_map[HVAC_MODE]] = self.hvac_mode_reverse_map[hvac_mode]
+        elif hvac_mode in self.hvac_mode_values:
+            mode_request.update(self.hvac_mode_values[hvac_mode])
+        status_list = self.coordinator.data[self.device_id].status_list
+        # Setting the mode resets the setpoint and fan speed on some ACs even if it is the current mode, so leave it
+        # out when the device already has it (it is kept while off).
+        mode_changes = not mode_request.items() <= status_list.items()
+        if mode_changes or not request:
+            request.update(mode_request)
+        target = self.add_target_temperature({})
+        await self.async_update_device({**request, **target})
+        if mode_changes and target:
+            self._target_to_keep = target
+            self._keep_target_task = self.coordinator.config_entry.async_create_background_task(
+                self.hass, self._async_keep_target(), f"{DOMAIN} keep target temperature"
+            )
+
+    async def _async_keep_target(self) -> None:
+        """Send the target temperature again after a mode change, until the device has it."""
+        for attempt, delay in enumerate(MODE_CHANGE_TARGET_DELAYS):
+            await asyncio.sleep(delay)
+            if attempt:
+                # Poll, as pushed values that differ from a recent command are ignored.
+                await self.coordinator.async_refresh()
+            async with self._command_lock:
+                appliance = self.coordinator.data.get(self.device_id)
+                if appliance is None or (attempt and self._target_to_keep.items() <= appliance.status_list.items()):
+                    continue
+                try:
+                    await self.async_update_device(self._target_to_keep)
+                except HomeAssistantError as err:
+                    _LOGGER.debug("Failed to keep target temperature for %s: %s", self.nickname, err)
+
+    def _cancel_keep_target(self) -> None:
+        """Stop keeping the target temperature, as a new command replaces it."""
+        if self._keep_target_task:
+            self._keep_target_task.cancel()
+            self._keep_target_task = None
 
     async def async_set_fan_mode(self, fan_mode: str) -> None:
         """Set the fan mode."""
@@ -401,6 +459,7 @@ class ConnectLifeClimate(ConnectLifeEntity, ClimateEntity):
 
     async def async_set_preset_mode(self, preset_mode: str) -> None:
         """Set the preset mode."""
+        self._cancel_keep_target()
         self._attr_preset_mode = preset_mode # Set to avoid changing to an overlapping preset
         if preset_mode in self.preset_map:
             await self.async_update_device(self.preset_map[preset_mode])
