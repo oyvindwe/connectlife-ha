@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import asyncio
 from types import SimpleNamespace
+
+import pytest
 
 from homeassistant.components.climate import (
     ClimateEntityFeature,
@@ -41,6 +44,13 @@ def _coordinator(appliance: SimpleNamespace, options: dict | None = None) -> Sim
         last_update_success=True,
         add_entity=lambda *a, **k: None,
     )
+
+
+def _command_state(climate: ConnectLifeClimate, status_list: dict[str, int]) -> None:
+    """Set what sending commands needs on an entity created without __init__."""
+    climate.device_id = "dev1"
+    climate.coordinator = SimpleNamespace(data={"dev1": SimpleNamespace(status_list=status_list)})
+    climate._command_lock = asyncio.Lock()
 
 
 def _override_options(device_id: str, target: str, property_name: str) -> dict:
@@ -245,6 +255,7 @@ async def test_set_hvac_mode_writes_canonical_cool_value() -> None:
         IS_ON: "t_power",
     }
     climate.hvac_mode_reverse_map = {HVACMode.COOL: 2}
+    _command_state(climate, {"t_power": 0, "t_work_mode": 5})
     climate._attr_supported_features = ClimateEntityFeature.TURN_ON
     requests: list[dict[str, int]] = []
 
@@ -257,6 +268,53 @@ async def test_set_hvac_mode_writes_canonical_cool_value() -> None:
     await climate.async_set_hvac_mode(HVACMode.COOL)
 
     assert requests == [{"t_power": 1, "t_work_mode": 2}]
+
+
+def _command_climate(status_list: dict[str, int]) -> tuple[ConnectLifeClimate, list[dict[str, int]]]:
+    """A climate entity that records its commands and applies them to the status."""
+    climate = _target_temperature_climate(status_list["t_temp"])
+    climate.target_map = {IS_ON: "t_power", HVAC_MODE: "t_work_mode", "target_temperature": "t_temp"}
+    climate.hvac_mode_reverse_map = {HVACMode.HEAT: 1, HVACMode.COOL: 2}
+    climate._attr_supported_features = ClimateEntityFeature.TURN_ON
+    _command_state(climate, status_list)
+    requests: list[dict[str, int]] = []
+
+    async def async_update_device(request: dict[str, int]) -> None:
+        requests.append(dict(request))
+        await asyncio.sleep(0)
+        status_list.update(request)
+        setattr(climate, TARGET_TEMPERATURE_ATTR, status_list["t_temp"])
+
+    climate.async_update_device = async_update_device
+    return climate, requests
+
+
+@pytest.mark.parametrize("power", [0, 1])
+async def test_set_current_hvac_mode_leaves_out_mode(power: int) -> None:
+    climate, requests = _command_climate({"t_power": power, "t_work_mode": 1, "t_temp": 24})
+
+    await climate.async_set_hvac_mode(HVACMode.HEAT)
+
+    assert requests == [{"t_power": 1, "t_temp": 24}]
+
+
+async def test_change_hvac_mode_sends_mode() -> None:
+    climate, requests = _command_climate({"t_power": 0, "t_work_mode": 2, "t_temp": 24})
+
+    await climate.async_set_hvac_mode(HVACMode.HEAT)
+
+    assert requests == [{"t_power": 1, "t_work_mode": 1, "t_temp": 24}]
+
+
+async def test_overlapping_commands_wait_for_each_other() -> None:
+    climate, requests = _command_climate({"t_power": 0, "t_work_mode": 1, "t_temp": 22})
+
+    await asyncio.gather(
+        climate.async_set_temperature(temperature=24),
+        climate.async_set_hvac_mode(HVACMode.HEAT),
+    )
+
+    assert requests == [{"t_temp": 24}, {"t_power": 1, "t_temp": 24}]
 
 
 def test_disabled_climate_property_is_not_exposed() -> None:
@@ -334,6 +392,7 @@ async def test_mode_value_sets_read_and_write() -> None:
         "auto": {"autoFan": 1},
         "low": {"autoFan": 0, "lowFan": 1},
     }
+    _command_state(climate, {"power": 0, "modeCool": 0, "modeHeat": 1})
     climate._attr_supported_features = ClimateEntityFeature.TURN_ON
     requests: list[dict[str, int]] = []
 
