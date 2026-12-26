@@ -270,8 +270,11 @@ async def test_set_hvac_mode_writes_canonical_cool_value() -> None:
     assert requests == [{"t_power": 1, "t_work_mode": 2}]
 
 
-def _command_climate(status_list: dict[str, int]) -> tuple[ConnectLifeClimate, list[dict[str, int]]]:
+def _mode_and_temperature_climate(
+    monkeypatch: pytest.MonkeyPatch, status_list: dict[str, int]
+) -> tuple[ConnectLifeClimate, list[dict[str, int]]]:
     """A climate entity that records its commands and applies them to the status."""
+    monkeypatch.setattr("custom_components.connectlife.climate.MODE_CHANGE_TARGET_DELAYS", (0, 0, 0))
     climate = _target_temperature_climate(status_list["t_temp"])
     climate.target_map = {IS_ON: "t_power", HVAC_MODE: "t_work_mode", "target_temperature": "t_temp"}
     climate.hvac_mode_reverse_map = {HVACMode.HEAT: 1, HVACMode.COOL: 2}
@@ -290,24 +293,67 @@ def _command_climate(status_list: dict[str, int]) -> tuple[ConnectLifeClimate, l
 
 
 @pytest.mark.parametrize("power", [0, 1])
-async def test_set_current_hvac_mode_leaves_out_mode(power: int) -> None:
-    climate, requests = _command_climate({"t_power": power, "t_work_mode": 1, "t_temp": 24})
+async def test_set_current_hvac_mode_leaves_out_mode(monkeypatch: pytest.MonkeyPatch, power: int) -> None:
+    climate, requests = _mode_and_temperature_climate(monkeypatch, {"t_power": power, "t_work_mode": 1, "t_temp": 24})
 
     await climate.async_set_hvac_mode(HVACMode.HEAT)
 
     assert requests == [{"t_power": 1, "t_temp": 24}]
 
 
-async def test_change_hvac_mode_sends_mode() -> None:
-    climate, requests = _command_climate({"t_power": 0, "t_work_mode": 2, "t_temp": 24})
+def _keep_target_climate(
+    monkeypatch: pytest.MonkeyPatch, reported: list[int]
+) -> tuple[ConnectLifeClimate, list[dict[str, int]]]:
+    """A climate entity off in cool mode, where each poll reports the next target temperature."""
+    status_list = {"t_power": 0, "t_work_mode": 2, "t_temp": 24}
+    climate, requests = _mode_and_temperature_climate(monkeypatch, status_list)
+    climate.hass = None
+
+    async def async_refresh() -> None:
+        status_list["t_temp"] = reported.pop(0)
+
+    climate.coordinator.async_refresh = async_refresh
+    climate.coordinator.config_entry = SimpleNamespace(
+        async_create_background_task=lambda hass, coro, name: asyncio.create_task(coro)
+    )
+    return climate, requests
+
+
+async def test_change_hvac_mode_sends_target_until_reported(monkeypatch: pytest.MonkeyPatch) -> None:
+    climate, requests = _keep_target_climate(monkeypatch, [21, 24])
 
     await climate.async_set_hvac_mode(HVACMode.HEAT)
+    await climate._keep_target_task
 
-    assert requests == [{"t_power": 1, "t_work_mode": 1, "t_temp": 24}]
+    # With the mode, again after the first delay, and once more when the device reports its default.
+    assert requests == [{"t_power": 1, "t_work_mode": 1, "t_temp": 24}, {"t_temp": 24}, {"t_temp": 24}]
 
 
-async def test_overlapping_commands_wait_for_each_other() -> None:
-    climate, requests = _command_climate({"t_power": 0, "t_work_mode": 1, "t_temp": 22})
+async def test_new_target_after_mode_change_is_kept(monkeypatch: pytest.MonkeyPatch) -> None:
+    climate, requests = _keep_target_climate(monkeypatch, [21, 26])
+
+    await climate.async_set_hvac_mode(HVACMode.HEAT)
+    await climate.async_set_temperature(temperature=26)
+    await climate._keep_target_task
+
+    assert requests[0] == {"t_power": 1, "t_work_mode": 1, "t_temp": 24}
+    assert requests[1:] == [{"t_temp": 26}] * 3
+
+
+async def test_turn_off_stops_keeping_target(monkeypatch: pytest.MonkeyPatch) -> None:
+    climate, requests = _keep_target_climate(monkeypatch, [])
+
+    await climate.async_set_hvac_mode(HVACMode.HEAT)
+    task = climate._keep_target_task
+    await climate.async_turn_off()
+    await asyncio.gather(task, return_exceptions=True)
+
+    assert task.cancelled()
+    assert requests == [{"t_power": 1, "t_work_mode": 1, "t_temp": 24}, {"t_power": 0}]
+
+
+async def test_overlapping_temperature_and_hvac_mode_keep_new_temperature(monkeypatch: pytest.MonkeyPatch) -> None:
+    climate, requests = _mode_and_temperature_climate(monkeypatch, {"t_power": 0, "t_work_mode": 1, "t_temp": 22})
 
     await asyncio.gather(
         climate.async_set_temperature(temperature=24),
