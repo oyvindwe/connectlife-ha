@@ -185,6 +185,7 @@ have a feature-specific mapping file.
 | RQ5P470SEIE                | Refrigerator             | 026              | [1b0470z0026j](custom_components/connectlife/mappings/026-1b0470z0026j.yaml)                               |
 | RQ5P470SAFE                | Refrigerator             | 026              | [1b0470z0029j](custom_components/connectlife/mappings/026-1b0470z0029j.yaml)                               |
 | RQ5P470SMIE                | Refrigerator             | 026              | [1b0470z0038j](custom_components/connectlife/mappings/026-1b0470z0038j.yaml)                               |
+| RQ5P470SAI1                | Refrigerator             | 026              | [1b0470z0125j](custom_components/connectlife/mappings/026-1b0470z0125j.yaml)                               |
 |                            | Refrigerator             | 026              | [1b0470z0140j](custom_components/connectlife/mappings/026-1b0470z0140j.yaml)                               |
 | RQ5P470SEIE                | Refrigerator             | 026              | [1b0470z0262j](custom_components/connectlife/mappings/026-1b0470z0262j.yaml)                               |
 | BCD-470WP7CPZA             | Refrigerator             | 026              | [1b0470z0413j](custom_components/connectlife/mappings/026-1b0470z0413j.yaml)                               |
