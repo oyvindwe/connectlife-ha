@@ -202,6 +202,7 @@ have a feature-specific mapping file.
 | Hisense BCD-628WP1BSGF1Z11 | Refrigerator             | 026              | [1b0628z0223j](custom_components/connectlife/mappings/026-1b0628z0223j.yaml)                               |
 | RQ23G4FSEI                 | Refrigerator             | 026              | [1b0640z0207j](custom_components/connectlife/mappings/026-1b0640z0207j.yaml)                               |
 | Hisense BCD-668WP1BWF1R1   | Refrigerator             | 026              | [1b0668z0100j](custom_components/connectlife/mappings/026-1b0668z0100j.yaml)                               |
+| Hisense BCD-780WP1BWF1S3C  | Refrigerator             | 026              | [1b0780z0030j](custom_components/connectlife/mappings/026-1b0780z0030j.yaml)                               |
 | Gorenje NRB620E61X4WFE     | Refrigerator             | 026              | [8b0413z0011j](custom_components/connectlife/mappings/026-8b0413z0011j.yaml)                               |
 | ATAG KSK8178ND             | Refrigerator             | 026              | [bb0287z0001j](custom_components/connectlife/mappings/026-bb0287z0001j.yaml)                               |
 | Gorenje W-WaveEn-22        | Washing machine          | 027              | [000](custom_components/connectlife/mappings/027-000.yaml)                                                 |
