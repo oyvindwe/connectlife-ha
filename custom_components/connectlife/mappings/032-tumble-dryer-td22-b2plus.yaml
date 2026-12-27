@@ -7,7 +7,8 @@
 buttons:
 - key: start
   available_when:
-    Appliance_status: 0  # Idle
+    # 6: the app can start the dryer in this state too (#988); seen for a few minutes after a stop, before idle.
+    Appliance_status: [0, 6]  # Idle, and 6 (not named yet)
     Remote_control_monitoring_set_commands_actions: 1
   include:
     - Selected_program_ID
@@ -19,10 +20,10 @@ properties:
         5: "off"
         7: running
   - property: Selected_program_ID
-    # Chosen in Home Assistant while idle, sent with Start; the running program otherwise.
+    # Chosen in Home Assistant while Start is possible (0 or 6), sent with Start; the running program otherwise.
     local: true
     local_when:
-      Appliance_status: 0
+      Appliance_status: [0, 6]
     select:
       command:
         name: Selected_program_id
