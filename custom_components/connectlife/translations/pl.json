@@ -148,6 +148,7 @@
         "name": "Ustawienie suszenia",
         "state": {
           "cupboard": "Do szafy",
+          "eco": "Eko",
           "extra_dry": "Bardzo suche",
           "iron": "Do prasowania",
           "off": "Wy\u0142\u0105czone"
@@ -200,6 +201,7 @@
           "synthetic_dry": "Suszenie syntetyk\u00f3w",
           "underwear": "Bielizna",
           "warm_dry": "Suszenie ciep\u0142e",
+          "wash_and_dry_59": "Pranie i suszenie 59 min",
           "wash_and_dry_60": "Pranie i suszenie 60 min",
           "wool": "We\u0142na"
         }

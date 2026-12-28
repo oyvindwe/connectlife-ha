@@ -1,0 +1,47 @@
+# Hisense WD3I8043BWF2 washer-dryer (#1020).
+# Program names checked on the dial and in the ConnectLife app. 19, 20, 24, 44 and 45 are only in the app. The machine
+# rejected 21 (delicates). 22 is "Wash & Dry 59'"; 41 is "Power 49'/30'", where Time_Save switches it to 30'.
+# Drying, delay end and the base's switches were tested from Home Assistant.
+properties:
+  - property: Selected_program_ID
+    select:
+      options:
+        1: cotton_dry
+        2: synthetic_dry
+        4: refresh
+        5: allergy_care
+        6: drum_clean
+        7: cotton
+        8: synthetic
+        9: eco_40_60
+        10: wool
+        11: quick_15
+        14: spin
+        16: baby_care
+        19: down
+        20: rinse_spin
+        22: wash_and_dry_59
+        24: shirts
+        41: power_49
+        44: bedding
+        45: jeans
+  - property: dry_time
+    select:
+      options:
+        0: none
+        1: iron
+        2: cupboard
+        3: extra_dry
+        5: eco
+        30: 30_min
+        60: 60_min
+        90: 90_min
+        120: 120_min
+        180: 180_min
+        240: 240_min
+  - property: DelayEndTime
+    number:
+      min_value: 0
+      max_value: 24
+      device_class: duration
+      unit: h

@@ -2472,6 +2472,7 @@
           "60_min": "60 minuten",
           "90_min": "90 minuten",
           "cupboard": "Kast",
+          "eco": "Eco",
           "extra_dry": "Extra droog",
           "iron": "Strijken",
           "none": "Geen",
@@ -2694,6 +2695,7 @@
           "underwear": "Ondergoed",
           "warm_dry": "Warm drogen",
           "wash_and_dry_49": "Wassen en drogen 49'",
+          "wash_and_dry_59": "Wassen en drogen 59'",
           "wash_and_dry_60": "Wassen en drogen 60'",
           "wash_and_dry_96": "Wassen en drogen 96'",
           "wool": "Wol"

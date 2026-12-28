@@ -2475,6 +2475,7 @@
           "60_min": "60 min",
           "90_min": "90 min",
           "cupboard": "Schranktrocken",
+          "eco": "Eco",
           "extra_dry": "Extra trocken",
           "iron": "B\u00fcgelfeucht",
           "none": "Keine",
@@ -2697,6 +2698,7 @@
           "underwear": "Unterw\u00e4sche",
           "warm_dry": "Warmtrocknen",
           "wash_and_dry_49": "Waschen und Trocknen 49'",
+          "wash_and_dry_59": "Waschen und Trocknen 59'",
           "wash_and_dry_60": "Waschen und Trocknen 60'",
           "wash_and_dry_96": "Waschen und Trocknen 96'",
           "wool": "Wolle"

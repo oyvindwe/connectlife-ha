@@ -2475,6 +2475,7 @@
           "60_min": "60 min",
           "90_min": "90 min",
           "cupboard": "Skab",
+          "eco": "Eco",
           "extra_dry": "Ekstra t\u00f8r",
           "iron": "Strygning",
           "none": "Ingen",
@@ -2697,6 +2698,7 @@
           "underwear": "Undert\u00f8j",
           "warm_dry": "Varm t\u00f8rring",
           "wash_and_dry_49": "Vask og t\u00f8r 49",
+          "wash_and_dry_59": "Vask og t\u00f8r 59",
           "wash_and_dry_60": "Vask og t\u00f8r 60",
           "wash_and_dry_96": "Vask og t\u00f8r 96",
           "wool": "Uld"
