@@ -60,7 +60,7 @@
         "description": "Skriv inn ConnectLife-p\u00e5loggingsinformasjonen din p\u00e5 nytt."
       },
       "reauth_oauth": {
-        "description": "ConnectLife-p\u00e5loggingen din har utl\u00f8pt. Logg inn p\u00e5 nytt p\u00e5 ConnectLife-nettstedet, der du ogs\u00e5 kan godta oppdaterte vilk\u00e5r.",
+        "description": "ConnectLife-p\u00e5loggingen din har utl\u00f8pt. Logg inn p\u00e5 nytt p\u00e5 ConnectLife-nettstedet, der du ogs\u00e5 kan godta oppdaterte vilk\u00e5r. Hvis p\u00e5logging p\u00e5 nettstedet ikke fungerer, lukk dette og bruk **\u22ee \u2192 Rekonfigurer \u2192 Skriv inn brukernavn og passord** p\u00e5 ConnectLife-oppf\u00f8ringen i stedet.",
         "title": "Logg inn p\u00e5 nytt"
       },
       "reconfigure": {
@@ -658,6 +658,9 @@
       },
       "doorstatus": {
         "name": "D\u00f8r"
+      },
+      "dryfilterremindflag": {
+        "name": "Rengj\u00f8r lofilteret"
       },
       "eco_mode": {
         "name": "Eco-modus"
@@ -1337,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Permanent grytedeteksjon"
       },
+      "permanentremotestart": {
+        "name": "Permanent fjernstyring"
+      },
       "preheat": {
         "name": "Forvarming"
       },
@@ -1435,9 +1441,6 @@
       },
       "selected_program_anticrease_status": {
         "name": "Anti-kr\u00f8ll"
-      },
-      "selected_program_auto_door_open_function": {
-        "name": "Valgt program \u2013 automatisk d\u00f8r\u00e5pning"
       },
       "selected_program_disinfection": {
         "name": "Desinfeksjon"
@@ -1958,6 +1961,9 @@
       "sl6_status": {
         "name": "Sone 6 status"
       },
+      "smart_dry_function": {
+        "name": "Automatisk d\u00f8r\u00e5pning"
+      },
       "soft_pairing_setting": {
         "name": "Innstilling for myk paring"
       },
@@ -2210,6 +2216,9 @@
       "charcoal_filter_surplus_time": {
         "name": "Kullfiltertid"
       },
+      "delay_start_set_time": {
+        "name": "Innstilt tid for utsatt start"
+      },
       "delayendtime": {
         "name": "Utsatt sluttid"
       },
@@ -2422,6 +2431,14 @@
           "level_5": "Niv\u00e5 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Varighet for trommellys",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Tapp ut",
         "state": {
@@ -2429,12 +2446,16 @@
           "valve": "Ventil"
         }
       },
+      "drumcleancycle_runsnumber": {
+        "name": "P\u00e5minnelse om trommelrens (vasker)"
+      },
       "dry_level": {
         "name": "T\u00f8rkeniv\u00e5",
         "state": {
           "high": "H\u00f8y",
           "low": "Lav",
-          "medium": "Middels"
+          "medium": "Middels",
+          "none": "Ingen"
         }
       },
       "dry_time": {
@@ -2445,11 +2466,13 @@
           "15_min": "15 min",
           "180_min": "180 min",
           "240_min": "240 min",
+          "25_min": "25 min",
           "30_min": "30 min",
           "5_min": "5 min",
           "60_min": "60 min",
           "90_min": "90 min",
           "cupboard": "Skap",
+          "eco": "Eco",
           "extra_dry": "Ekstra t\u00f8rr",
           "iron": "Stryking",
           "none": "Ingen",
@@ -2603,48 +2626,78 @@
           "stop": "Stopp"
         }
       },
+      "screensavertime": {
+        "name": "Skjermsparertid",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Valgt program",
         "state": {
+          "20_c": "20 \u00b0C",
+          "ai_super_wash": "AI supervask",
+          "air_refresh": "Luftfriskning",
           "allergy_care": "Allergipleie",
           "auto": "Auto",
           "baby_care": "Babypleie",
           "bedding": "Senget\u00f8y",
           "clean_dry_60": "Ren t\u00f8rk 60",
+          "cool_air": "Kald luft",
           "cotton": "Bomull",
           "cotton_dry": "Bomull t\u00f8rk",
+          "cotton_storage": "Bomull lagring",
+          "daily_wash": "Daglig vask",
+          "dark_clothes": "M\u00f8rke kl\u00e6r",
           "delicates": "Finvask",
           "down": "Dun",
           "drum_clean": "Trommelrens",
           "duvet": "Dyne",
           "eco": "Eco",
           "eco_40_60": "Eco 40 60",
+          "extra_hygiene": "Ekstra hygiene",
+          "fast89": "Fast89",
+          "full_load": "Full kapasitet",
           "full_load_49": "Full kapasitet 49",
           "full_load_59": "Full kapasitet 59",
           "hand_wash": "H\u00e5ndvask",
           "ion_refresh": "Ione-oppfriskning",
+          "iron": "Stryking",
+          "jackets_coats": "Jakker/k\u00e5per",
           "jeans": "Jeans",
           "mix": "Mix",
           "pets": "Kj\u00e6ledyr",
+          "pillow": "Pute",
+          "plush_toys": "Kosedyr",
           "power_30": "Power 30",
           "power_39": "Power 39",
           "power_49": "Power 49",
+          "power_speed_79": "Hurtig 79",
           "quick_15": "Hurtig 15",
           "quick_30": "Hurtig 30",
-          "rack_dry": "Stativt\u00f8rk",
+          "rack_dry": "Henget\u00f8rt",
           "refresh": "Oppfrisk",
           "rinse_spin": "Skyll og sentrifuger",
+          "sensitive": "Sensitiv",
           "shirts": "Skjorter",
           "silk_delicate": "Silke/Finvask",
+          "sneakers_slippers": "Joggesko/t\u00f8fler",
           "spin": "Sentrifugering",
           "sportswear": "Sportst\u00f8y",
+          "standard": "Standard",
           "synthetic": "Syntet",
           "synthetic_dry": "Syntet t\u00f8rk",
           "time": "Tid",
           "time_dry": "Tidst\u00f8rk",
           "towels": "H\u00e5ndkl\u00e6r",
+          "underwear": "Undert\u00f8y",
+          "warm_dry": "Varmt\u00f8rk",
           "wash_and_dry_49": "Vask og t\u00f8rk 49",
+          "wash_and_dry_59": "Vask og t\u00f8rk 59",
           "wash_and_dry_60": "Vask og t\u00f8rk 60",
+          "wash_and_dry_96": "Vask og t\u00f8rk 96",
           "wool": "Ull"
         }
       },
@@ -2667,6 +2720,7 @@
           "curtains": "Gardiner",
           "dark_clothes": "M\u00f8rke kl\u00e6r",
           "delicates": "Finvask",
+          "down": "Dun",
           "down_feathers": "Dun",
           "draining": "T\u00f8mmer vann",
           "drum_clean": "Trommelrens",
@@ -2676,6 +2730,7 @@
           "extra_hygiene": "Ekstra hygiene",
           "fabric_care": "Tekstilpleie",
           "glass": "Glass",
+          "heavy": "Kraftig",
           "hygiene": "Hygiene",
           "impregnation": "Impregnering",
           "intensive": "Intensiv",
@@ -2865,10 +2920,29 @@
           "1000": "1000 o/min",
           "1200": "1200 o/min",
           "1400": "1400 o/min",
+          "1600": "1600 o/min",
+          "200": "200 o/min",
+          "300": "300 o/min",
+          "400": "400 o/min",
           "600": "600 o/min",
           "800": "800 o/min",
+          "900": "900 o/min",
           "none": "Ingen",
           "off": "Av"
+        }
+      },
+      "stain_removal": {
+        "name": "Flekkfjerning",
+        "state": {
+          "blood": "Blod",
+          "coffee": "Kaffe",
+          "grass": "Gress",
+          "juice": "Juice",
+          "milk": "Melk",
+          "oil": "Olje",
+          "soil": "Jord",
+          "sweat": "Svette",
+          "wine": "Vin"
         }
       },
       "steam_123": {
@@ -3810,9 +3884,6 @@
       "delay_start_remaining_time_in_minutes": {
         "name": "Gjenst\u00e5ende tid for utsatt start"
       },
-      "delay_start_set_time": {
-        "name": "Innstilt tid for utsatt start"
-      },
       "delay_time_hour_min": {
         "name": "Forsinkelsestid (time/min)"
       },
@@ -4477,6 +4548,7 @@
           "error_f18": "F18 \u2013 Unormal t\u00f8rking",
           "error_f23": "F23 \u2013 Feil i elektronisk modul",
           "error_f24": "F24 \u2013 Vanniv\u00e5overflyt",
+          "error_f29": "F29 \u2013 Lofilteralarm",
           "none": "Ingen",
           "unbalance_alarm": "Ubalansealarm"
         }
@@ -8870,6 +8942,9 @@
       "dose_assist_status": {
         "name": "Doseringshjelper"
       },
+      "downlight": {
+        "name": "Trommellys"
+      },
       "drum_illumination": {
         "name": "Trommellys"
       },
@@ -8917,6 +8992,9 @@
       },
       "ice_making_state": {
         "name": "Tilstand for isproduksjon"
+      },
+      "intensivewash": {
+        "name": "Intensiv vask"
       },
       "interior_light": {
         "name": "Interi\u00f8rlys"
@@ -8971,6 +9049,9 @@
       },
       "selected_program_anticrease_status": {
         "name": "Anti-kr\u00f8ll"
+      },
+      "selected_program_auto_door_open_function": {
+        "name": "Automatisk d\u00f8r\u00e5pning"
       },
       "selected_program_entry_steam_status": {
         "name": "Inngangsdamp"
@@ -9097,6 +9178,9 @@
       },
       "turbidity_sensor_setting_status": {
         "name": "Turbiditetssensor"
+      },
+      "uv_light": {
+        "name": "UV-lys"
       },
       "washer_to_dryersetting_status": {
         "name": "Vasker-til-t\u00f8rker-sync"

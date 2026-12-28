@@ -1,0 +1,104 @@
+# Hisense DH7S107BW (another feature code than 030-1wk100336v0w, also a DH7S107BW)
+# Values read on the dryer while changing settings in the ConnectLife app.
+# Natural_Dry (natural_dry switch) is "Forsigtig tørring" (gentle drying) on the panel and in the app (Danish).
+properties:
+  - property: ApplicationPermissions
+    # 2 with remote start off, 3 with it on (the only values seen in a month of history).
+    icon: mdi:remote
+    optional: false
+    sensor:
+      device_class: enum
+      options:
+        2: disabled
+        3: enabled
+      read_only: true
+  - property: Current_program_phase
+    # 6 shows for 11-15 minutes right after start, with machine_status running, before the phase
+    # changes to running (drying); taken to be preheat. The rest as in 030.yaml.
+    sensor:
+      device_class: enum
+      options:
+        0: idle
+        1: delay_start_waiting
+        2: running
+        3: running
+        4: anti_crease
+        5: finished
+        6: preheat
+      read_only: true
+  - property: DownLight_LightTime
+    icon: mdi:lightbulb-on-outline
+    entity_category: config
+    optional: false
+    select:
+      options:
+        1: 1_min
+        2: 2_min
+        3: 3_min
+  - property: Dry_Level
+    # The property list defines 0 as none; observed on several fixed-time programs.
+    select:
+      options:
+        0: none
+        1: low
+        2: medium
+        3: high
+  - property: dry_time
+    # The property list: 1-3 are dryness levels, 5 and up the drying time in minutes. 10, 25, 30, 60 and 90 were
+    # seen on this dryer in a month of history (time programs such as cool air and time dry).
+    select:
+      options:
+        1: wardrobe
+        2: pre-ironing
+        3: extra_dry
+        10: 10_min
+        25: 25_min
+        30: 30_min
+        60: 60_min
+        90: 90_min
+  - property: Selected_program_ID
+    # Programs 6, 14 and 20-23 were observed on this dryer; the others come from 030.yaml.
+    # Names on the panel and in the app (Danish), checked by the owner: 1 "AI super tørring" (AI super drying),
+    # 3 "Ionopfriskning" (ion refresh), 7 "Tørretid" (time dry), 9 "Babytøj", 14 "Stativtør" (rack dry), 20 "Denim",
+    # 22 "Kølig luft" (cool air), 23 "Turbohastighed 79'" (79 min when selected).
+    # Keys for 20 and 23 as for the DH7S107BW (030-1wk100336v0w).
+    select:
+      options:
+        1: auto
+        2: allergy_care
+        3: ion_refresh
+        4: sportswear
+        5: towels
+        6: duvet
+        7: time_dry
+        8: cotton
+        9: baby_care
+        10: synthetic
+        11: wool
+        12: delicates
+        13: quick_30
+        14: rack_dry
+        17: shirts
+        18: bedding
+        19: down
+        20: jeans
+        21: warm_dry
+        22: cool_air
+        23: power_speed_79
+        28: eco
+  - property: ScreenSaverTime
+    icon: mdi:timer-sand
+    entity_category: config
+    select:
+      options:
+        2: 2_min
+        4: 4_min
+        6: 6_min
+  - property: Steam
+    # Hidden in 030.yaml. Tested by the owner with connectlife.update: the dryer keeps 1 (it resets the other
+    # options from the property list it doesn't have, e.g. Night_Dry, Ion_Refresh and UV_Sterilization, to 0).
+    # Turning it on switched dry_time from extra dry to wardrobe, and back when turned off.
+    hide: false
+    icon: mdi:weather-fog
+    switch:
+      device_class: switch

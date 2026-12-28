@@ -1,6 +1,6 @@
 # ASKO dishwasher (DFI777UXXL family).
 #
-# Programs and allowed modes as reported in system data (#624).
+# Programs and allowed modes as reported in system data (#624, #946).
 buttons:
   - key: stop
     icon: mdi:stop
@@ -21,22 +21,29 @@ buttons:
 properties:
   - property: Selected_program_id_status
     select:
+      # Keyed by program name id; the device's program table gives the program id of each. The same feature code
+      # has different program ids on the DFI777 (#624) and the DFI766 (#946).
+      options_from_system_data:
+        id: Program_id
+        name_id: Program_name_id
       options:
-        0: eco
         1: auto
-        2: universal
-        3: intensive
-        4: quick_pro
-        5: preheated
-        6: crystal_glass
-        7: time_program
-        8: hygiene
-        9: plastic
-        10: rinse_and_hold
-        11: self_cleaning
-        12: lower_half
-        13: upper_half
-        14: odor_control
+        4: eco                # DFI777
+        5: eco                # DFI766
+        7: heavy              # DFI766; "Normal" in the function list, "Heavy" in the ASKO app (#946)
+        8: universal          # "Flexi" in the ASKO app on the DFI766 (#946)
+        9: intensive
+        12: quick_pro
+        15: preheated
+        16: crystal_glass
+        17: time_program
+        24: hygiene
+        26: plastic
+        27: self_cleaning
+        28: rinse_and_hold
+        29: lower_half
+        30: upper_half
+        34: odor_control      # Hidden in the DFI766's table (Program_visible 1)
       command:
         name: Selected_program_id
   - property: Selected_program_mode

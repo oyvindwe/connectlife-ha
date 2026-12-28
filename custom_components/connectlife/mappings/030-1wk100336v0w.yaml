@@ -1,0 +1,31 @@
+# Hisense DH7S107BW
+#
+# Programs compared with the panel by the owner (#968), names from the English user manual: 14 is Rack Dry (items on a
+# rack in the drum), 20 is Denim, 23 is Power Speed 79'. 1 is "AI super drying" in the owner's translation. The owner
+# confirmed 28 (eco).
+properties:
+  - property: Selected_program_ID
+    select:
+      options:
+        1: auto
+        2: allergy_care
+        3: refresh
+        4: sportswear
+        5: towels
+        6: duvet
+        7: time
+        8: cotton
+        9: baby_care
+        10: synthetic
+        11: wool
+        12: delicates
+        13: quick_30
+        14: rack_dry
+        17: shirts
+        18: bedding
+        19: down
+        20: jeans
+        21: warm_dry
+        22: cool_air
+        23: power_speed_79
+        28: eco

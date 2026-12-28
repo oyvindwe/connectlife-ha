@@ -64,6 +64,12 @@ class _FakeApi:
     async def get_property_list(self, device_type_code, device_feature_code):
         return await self._answer("property_list", device_type_code, device_feature_code)
 
+    async def get_function_list(self, device_type_code, device_feature_code):
+        return await self._answer("function_list", device_type_code, device_feature_code)
+
+    async def get_device_function_list(self, puid, device_id, wifi_id):
+        return await self._answer("device_function_list", puid, device_id, wifi_id)
+
 
 async def test_appliance_diagnostics_reports_mapping_without_private_data(build_mapping) -> None:
     build_mapping(base={"properties": [{"property": "t_power", "switch": {}}]})
@@ -84,7 +90,15 @@ async def test_appliance_diagnostics_reports_mapping_without_private_data(build_
     assert result["options"] == {CONF_EXPOSE_OFFLINE_STATE: True}
     assert result["status_list"]["mac"] == "**REDACTED**"
     assert result["status_list_cached"] is True
-    for key in ("static_data", "system_data", "self_check", "hour_power", "property_list"):
+    for key in (
+        "static_data",
+        "system_data",
+        "self_check",
+        "hour_power",
+        "property_list",
+        "function_list",
+        "device_function_list",
+    ):
         assert result[key] == {}
     text = repr(result)
     for private in ("secret-device-id", "Living room"):
@@ -157,12 +171,17 @@ def test_statistics_absent_without_source() -> None:
     assert diagmod._statistics(_hass(), ENTRY, _appliance({}), None) is None
 
 
-async def test_property_list_is_fetched_once_per_feature_code() -> None:
-    api = _FakeApi({"properties": []})
+async def test_feature_code_lists_are_fetched_once_per_feature_code(build_mapping) -> None:
+    build_mapping(base={"properties": []})
+    api = _FakeApi({"resultCode": 0})
+    entry = SimpleNamespace(entry_id="entry-1", options={})
     cache: dict = {}
 
-    first = await diagmod._property_list(api, _appliance({}), cache)  # type: ignore[arg-type]
-    second = await diagmod._property_list(api, _appliance({}), cache)  # type: ignore[arg-type]
+    with patch.object(diagmod, "_load_yaml", return_value=(False, None)):
+        for _ in range(2):
+            await diagmod._appliance_diagnostics(_hass(), entry, api, _appliance({}), cache)  # type: ignore[arg-type]
 
-    assert first == second == {"properties": []}
-    assert api.calls == [("property_list", "999", "000")]
+    kinds = [call[0] for call in api.calls]
+    assert kinds.count("property_list") == 1
+    assert kinds.count("function_list") == 1
+    assert kinds.count("device_function_list") == 2

@@ -149,7 +149,8 @@ ConnectLife properties can be mapped to any of these entity types:
   device, which helps narrow down a mapping for a feature code:
   - `static_data`: the settings and values the device supports (e.g. `Rinse_aid_setting_tab: 0` means no
     `tab` option), and its firmware versions.
-  - `system_data`: for dishwashers, the programs with their position, duration and which options each allows.
+  - `system_data`: for dishwashers, the programs with their position, duration and which options each allows. For
+    ASKO washers, the program table with each program's name id.
   - `self_check`: the faults the device can report, with a description.
   - `property_list`: the properties of the feature code, with value lists and ranges (empty for many devices).
     Use it to choose the entity type and options: `propertyRW` `RW` means it can be written (`switch`, `select`,
@@ -162,9 +163,13 @@ ConnectLife properties can be mapped to any of these entity types:
     list is empty, say so in the pull request.
 
     To check a mapping against the list, run `uv run python -m scripts.check_property_list <diagnostics.json>`.
+  - `function_list` (per feature code) and `device_function_list` (per device): names for property values, mostly
+    programs (`functionValue` and `functionValueName`). `function_list` is in English, `device_function_list` in the
+    language of the ConnectLife account. They help to name options, but the values may be
+    name ids rather than the values the device reports (as for ASKO, where `system_data` links them).
 
   Without Home Assistant, get the same data with `python -m connectlife.dump --query static` (or `system`,
-  `self-check`, `property-list`); see the [connectlife](https://pypi.org/project/connectlife/) README.
+  `self-check`, `property-list`, `function-list`); see the [connectlife](https://pypi.org/project/connectlife/) README.
 - Generate a skeleton file using the [connectlife](https://pypi.org/project/connectlife/) package:
 
   ```bash
@@ -195,7 +200,7 @@ Note that translation keys must be lowercase!
 |--------------------|------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `property`         | string                             | Name of status/property. Can also be a virtual name when used with `combine`.                                                                                                                                                                                                                       |
 | `combine`          | list of [CombineSource](#combine)  | Combine multiple source properties into a single sensor value. See [Combine](#combine).                                                                                                                                                                                                             |
-| `include`          | list of string                     | Properties whose current values are sent along whenever this property is written. See [Include](#include).                                                                                                                                                                                          |
+| `include`          | list of string or `{property, when}` | Properties whose current values are sent along whenever this property is written, optionally only in some device states. See [Include](#include).                                                                                                                                                 |
 | `local`            | `true`, `false`                    | The value is kept in Home Assistant instead of read from the device, and is only sent along with commands that [include](#include) it. Use for settings the device only accepts together with another command and doesn't report back. Only on `number`. See [Local properties](#local-properties). Defaults to `false`. |
 | `disable`          | `true`, `false`                    | If Home Assistant should not create an entity for this property. Defaults to `false`.                                                                                                                                                                                                               |
 | `hide`             | `true`, `false`                    | If Home Assistant should initially hide the entity for this property. Defaults to `false`, but is set to `true` for unknown properties.                                                                                                                                                             |
@@ -335,7 +340,7 @@ type `climate`, a climate entity is created for the appliance.
 | `target`        | string                                             | Any  of these [climate entity](https://developers.home-assistant.io/docs/core/entity/climate#properties) attributes: `current_humidity`, `fan_mode`, `hvac_action`, `hvac_mode`, `swing_horizontal_mode`, `swing_mode`, `current_temperature`, `target_humidity`, `target_temperature`, `temperature_unit`, or the special target `is_on`. |
 | `priority`      | integer                                            | Tie-break when several properties map to the same `target`. Lower = preferred. Defaults to 100. See [Target fallback](#target-fallback).                                                                                                                                                                                                   |
 | `options`       | dictionary of integer to string                    | Required for `fan_mode`, `hvac_action`, `hvac_mode`, `swing_horizontal_mode`, `swing_mode`, and `temperature_unit`.                                                                                                                                                                                                                        |
-| `unknown_value` | integer                                            | The value used by the API to signal unknown value.                                                                                                                                                                                                                                                                                         |
+| `unknown_value` | integer                                            | The value used by the API to signal unknown value. For `fan_mode`, `swing_mode` and `swing_horizontal_mode`, it is reported as unknown without a warning.                                                                                                                                                                                  |
 | `min_value`     | [IntegerOrTemperature](#type-integerortemperature) | Minimum allowed value. Supported for `target_humidity` (integer) and `target_temperature` (temperature).                                                                                                                                                                                                                                   |
 | `max_value`     | [IntegerOrTemperature](#type-integerortemperature) | Maximum allowed value. Supported for `target_humidity` (integer) and `target_temperature` (temperature).                                                                                                                                                                                                                                   |
 | `step`          | number                                             | Target temperature step, e.g. `0.5`. Supported for `target_temperature`. Defaults to 1. If [`precision`](#precision) is not set, a step below 1 also shows temperatures with one decimal.                                                                                                                                                  |
@@ -528,8 +533,31 @@ Number entities can be set by the user.
 | `options`       | dictionary of integer to string | Required.                                                                                                         |
 | `unknown_value` | integer                         | The value used by the API to signal unknown value. The entity will be reported as unknown without a warning.      |
 | `command`       | [Command](#command)             | Send writes to a different property than the status property, and/or offset the value. See [Command](#command).   |
+| `options_from_system_data` | dictionary           | Key the `options` by program name id instead of by value. See [Options from system data](#options-from-system-data). |
 
 Remember to add [translation strings](#translation-strings) for the options.
+
+### Options from system data
+
+Some devices with the same feature code have different program tables: the same program can have a different value
+on another model. The device's own program table (`system_data` in the diagnostics) lists each program with its
+value and a name id, which stays the same across models. With `options_from_system_data`, the `options` are keyed by
+name id, and the integration looks up each program's value in the device's table:
+
+```yaml
+- property: Selected_program_id_status
+  select:
+    options_from_system_data:
+      id: Program_id_status          # field with the value the property reports
+      name_id: Program_name_id_staus # field with the program's name id
+    options:                         # name id: option
+      0: eco_40_60
+      2: cotton
+```
+
+The table is fetched when the integration is set up, and stored, so it's still used when the cloud is unreachable at
+a later setup. Only programs in the device's table get an option. Without a table, the select shows the values the
+device reports.
 
 ## Type `Sensor`
 
@@ -545,8 +573,34 @@ the `sensor.connectlife` entities, unless the sensor is set to `read_only: true`
 | `multiplier`    | number, e.g. `0.1` or `10`                      | Required if the unit in the API is not supported in Home Assistant, e.g. hWh can be multiplied by 0.1 to get kWh.                                                                                                                                                                                                                          |
 | `options`       | dictionary of integer to string                 | Required if `device_class` is set to `enum`.                                                                                                                                                                                                                                                                                               |
 | `unknown_value` | integer                                         | The value used by the API to signal unknown value.                                                                                                                                                                                                                                                                                         |
+| `finish_time`   | `true`, `false`                                 | For a property that holds the time left of a program: transforms it into the time the program finishes (now + time left), shown as a timestamp instead of a countdown. See [Finish time](#finish-time).                                                                                                                                    |
 
 For device class `enum`, remember to add [translation strings](#translation-strings) for the options.
+
+### Finish time
+
+With `finish_time: true`, a remaining-time property is shown as the time the program finishes, like the finish time
+of other appliance integrations, instead of a countdown. The entity is a timestamp sensor; `unit` gives the unit of
+the remaining time (`s`, `min` or `h`), and `multiplier` and `unknown_value` apply to the remaining time as usual.
+Leave out `device_class` and `state_class`. The sensor is always read-only (`read_only: true` is implied). Set
+`translation_key: finish_time` to name the entity "Finish time" instead of after the property.
+
+```yaml
+  - property: Selected_program_remaining_time_in_minutes
+    translation_key: finish_time
+    icon: mdi:clock-end
+    sensor:
+      unit: min
+      finish_time: true
+```
+
+- The finish time is now + remaining time, rounded to whole minutes (`min`, `h`) or seconds (`s`). It keeps its value
+  while a new estimate is within a minute of it, so it doesn't change on every update while the time counts down, but
+  follows when the remaining time stands still or the appliance changes its estimate.
+- It is unknown when the remaining time is 0 or unknown, or the appliance is offline.
+- Switching an existing property to `finish_time` changes its state from a number to a time, which breaks automations
+  using the number (e.g. "remaining time below 5 minutes"). Use it for new mappings; existing ones switch in a major
+  version.
 
 ## Type `Switch`
 
@@ -561,13 +615,14 @@ For device class `enum`, remember to add [translation strings](#translation-stri
 
 The `command` field on [Select](#type-select) and [Switch](#type-switch) is used when the API property that reports
 state is not the same as the property used to change state, or when the two use different value encodings.
-[Number](#type-number) also supports `command.name` for the same redirect (but not `adjust` — number setpoints are
-expected to use the same encoding for reads and writes).
+[Number](#type-number) also supports `command.name` for the same redirect, and `extra` (but not `adjust` — number
+setpoints are expected to use the same encoding for reads and writes).
 
 | Item     | Type    | Description                                                                                                                             |
 |----------|---------|-----------------------------------------------------------------------------------------------------------------------------------------|
 | `name`   | string  | Property name to write to. If omitted, writes go to the status property.                                                                |
 | `adjust` | integer | Subtracted from the status-space value before writing: `written_value = status_value - adjust`. Defaults to `0`.                        |
+| `extra`  | dictionary of integer or `default` to dictionary of string to integer | Properties sent along with the write, keyed by the written value, or `default` for any other value. See [Extra](#extra). |
 
 Use `adjust` when the write property uses a value encoding offset from the read property. For example, an oven setting
 reports `1 = off` and `2 = on` on the status property but expects `0 = off` and `1 = on` on the write property:
@@ -583,6 +638,30 @@ reports `1 = off` and `2 = on` on the status property but expects `0 = off` and 
 ```
 
 The same mechanism works for [Select](#type-select): the value written is the integer key from `options` minus `adjust`.
+
+### Extra
+
+Some devices only accept a write together with other properties in the same command, with values that depend on
+the value written. `extra` maps a written value (after `adjust`) to the properties to send along; `default` applies
+to any other value. Properties the command already writes are not overridden. Extras are also sent when the property
+is sent by an [include](#include).
+
+For example, a dishwasher that only takes a delay with a flag that arms it, and clears the delay with the flag off:
+
+```yaml
+- property: Delay_start_set_time
+  number:
+    unit: h
+    min_value: 0
+    max_value: 24
+    command:
+      name: Delay_start_time
+      extra:
+        0:
+          Delay_start_status: 0
+        default:
+          Delay_start_status: 1
+```
 
 ## Include
 
@@ -624,12 +703,49 @@ Or an air conditioner that turns fan mute off when powered on:
     target: is_on
 ```
 
+To send a property along only in some device states, use an entry with `property` and `when` instead of a name.
+`when` works like [`available_when`](#available-when): the property is sent along only when every listed property
+currently has one of the listed values. For example, an air conditioner that rejects the power command with fan mute
+in dry and auto mode:
+
+```yaml
+- property: t_power
+  include:
+    - property: t_fan_mute
+      when:
+        t_work_mode: [0, 1, 2]
+  climate:
+    target: is_on
+```
+
 ### Local properties
 
 Some settings are only accepted together with another command, and the device doesn't report them back, so
 there's no status value to send along. With `local: true`, the entity is created from the mapping (even though the
 device doesn't report the property) and keeps its value in Home Assistant across restarts. Setting it sends nothing
 to the device; the value is sent when a command that includes it is sent. It starts at `min_value` (or 0).
+
+A select can be local too. It starts with the value the device reports, if any. With `local_when`, the value is
+only kept in Home Assistant while the device is in the listed states, and follows the device otherwise. For example,
+a washing machine that returns to its default program a few seconds after a program is selected remotely, and only
+takes the program together with the start command:
+
+```yaml
+buttons:
+- key: start
+  available_when:
+    Status: [0, 4]  # Standby, program select
+  include:
+    - Selected_program_id_status
+properties:
+- property: Selected_program_id_status
+  local: true
+  local_when:
+    Status: [0, 4]  # Chosen in HA before start; the running program otherwise
+  select:
+    options:
+      0: eco_40_60
+```
 
 For example, a washing machine that only takes a start delay together with the start command:
 
@@ -662,7 +778,7 @@ becomes one HA button entity. A press sends the `write` map to the device in a s
 | `key`            | string                          | Unique key for this button within the device. Used as the translation key, as part of the entity unique id, and as the merge identity when a feature override changes an inherited button.                                                  |
 | `icon`           | `mdi:play`, etc.                | Icon for the button.                                                                                                                                                                                                                         |
 | `available_when` | dictionary of string to integer or list of integers | Optional. The button is only available when every listed property currently has one of the listed values, as for [properties](#available-when). Use to gate buttons on the device state, e.g. start only while idle. |
-| `include`        | list of string                  | Optional. Properties whose current values are sent along with `write`. See [Include](#include).                                                                                                                                             |
+| `include`        | list of string or `{property, when}` | Optional. Properties whose current values are sent along with `write`, optionally only in some device states. See [Include](#include).                                                                                                 |
 | `write`          | dictionary of string to integer | Required for non-disabled buttons. Map of property name to value to send when pressed. Multiple entries are sent in a single request — useful for combos like "set delay + start".                                                          |
 | `disable`        | `true`, `false`                 | If `true`, suppress this button. Use in a feature override to remove a button inherited from the base when a device variant doesn't support that action code. Defaults to `false`.                                                          |
 
@@ -798,7 +914,8 @@ Not yet supported target properties:
 
 ## Type `IntegerOrTemperature`
 
-Either just a numeric value or values in Celsius and/or Fahrenheit.
+Either just a numeric value or values in Celsius and/or Fahrenheit. For _Climate_ and _Water heater_, a plain number
+is in Celsius, so it doesn't apply when the device uses Fahrenheit.
 
 ```yaml
 min_value: 10

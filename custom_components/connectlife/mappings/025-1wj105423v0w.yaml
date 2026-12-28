@@ -1,0 +1,38 @@
+# Hisense washer-dryer WDSE1114-LVW001: WD5S1045BW (#1018). Same feature name as 025-1wj105410v0f (#247).
+# Programs from the reporter's dial; phases 2, 3, 4, 7, 8 and 10 seen during wash + dry cycles.
+properties:
+- property: Current_program_phase
+  # Values from the property list.
+  sensor:
+    device_class: enum
+    options:
+      0: not_available
+      1: weigh
+      2: prewash
+      3: wash
+      4: rinsing
+      5: softening
+      6: anti_crease
+      7: spinning
+      8: drying
+      9: ventilating
+      10: finished
+      11: delay
+- property: Selected_program_ID
+  select:
+    options:
+      1: cotton_dry
+      2: synthetic_dry
+      4: refresh
+      5: allergy_care
+      6: drum_clean
+      7: cotton
+      8: synthetic
+      9: eco_40_60
+      10: wool
+      11: quick_15
+      14: spin
+      16: baby_care
+      20: rinse_spin       # The "More programs (app)" dial position (30 min); 20 is Rinse + Spin on other Hisense washers
+      22: wash_and_dry_60  # "Quick 15' / Wash&Dry 60'" on the dial; not seen yet
+      41: power_49

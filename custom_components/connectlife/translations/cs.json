@@ -60,7 +60,7 @@
         "description": "Znovu zadejte sv\u00e9 p\u0159ihla\u0161ovac\u00ed \u00fadaje k ConnectLife."
       },
       "reauth_oauth": {
-        "description": "Va\u0161e p\u0159ihl\u00e1\u0161en\u00ed ke ConnectLife vypr\u0161elo. P\u0159ihlaste se znovu na webu ConnectLife, kde m\u016f\u017eete tak\u00e9 p\u0159ijmout aktualizovan\u00e9 obchodn\u00ed podm\u00ednky.",
+        "description": "Va\u0161e p\u0159ihl\u00e1\u0161en\u00ed ke ConnectLife vypr\u0161elo. P\u0159ihlaste se znovu na webu ConnectLife, kde m\u016f\u017eete tak\u00e9 p\u0159ijmout aktualizovan\u00e9 obchodn\u00ed podm\u00ednky. Pokud p\u0159ihl\u00e1\u0161en\u00ed na webu nefunguje, zav\u0159ete toto okno a u polo\u017eky ConnectLife pou\u017eijte **\u22ee \u2192 P\u0159enastavit \u2192 Zadat u\u017eivatelsk\u00e9 jm\u00e9no a heslo**.",
         "title": "P\u0159ihl\u00e1sit se znovu"
       },
       "reconfigure": {
@@ -658,6 +658,9 @@
       },
       "doorstatus": {
         "name": "Dve\u0159e"
+      },
+      "dryfilterremindflag": {
+        "name": "Vy\u010dist\u011bte filtr na vl\u00e1kna"
       },
       "eco_mode": {
         "name": "EKO re\u017eim"
@@ -1337,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Trval\u00e1 detekce hrnce"
       },
+      "permanentremotestart": {
+        "name": "Trval\u00e9 d\u00e1lkov\u00e9 ovl\u00e1d\u00e1n\u00ed"
+      },
       "preheat": {
         "name": "P\u0159edeh\u0159ev"
       },
@@ -1435,9 +1441,6 @@
       },
       "selected_program_anticrease_status": {
         "name": "Proti zma\u010dk\u00e1n\u00ed"
-      },
-      "selected_program_auto_door_open_function": {
-        "name": "Funkce automatick\u00e9ho otev\u0159en\u00ed dve\u0159\u00ed vybran\u00e9ho programu"
       },
       "selected_program_disinfection": {
         "name": "Dezinfekce"
@@ -1958,6 +1961,9 @@
       "sl6_status": {
         "name": "Stav z\u00f3ny 6"
       },
+      "smart_dry_function": {
+        "name": "Automatick\u00e9 otev\u0159en\u00ed dv\u00ed\u0159ek"
+      },
       "soft_pairing_setting": {
         "name": "Nastaven\u00ed m\u011bkk\u00e9ho p\u00e1rov\u00e1n\u00ed"
       },
@@ -2210,6 +2216,9 @@
       "charcoal_filter_surplus_time": {
         "name": "\u010cas uhl\u00edkov\u00e9ho filtru"
       },
+      "delay_start_set_time": {
+        "name": "Nastaven\u00fd \u010das zpo\u017ed\u011bn\u00e9ho startu"
+      },
       "delayendtime": {
         "name": "\u010cas ukon\u010den\u00ed zpo\u017ed\u011bn\u00ed"
       },
@@ -2422,6 +2431,14 @@
           "level_5": "\u00darove\u0148 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Doba osv\u011btlen\u00ed bubnu",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Vypou\u0161t\u011bn\u00ed",
         "state": {
@@ -2429,12 +2446,16 @@
           "valve": "Ventil"
         }
       },
+      "drumcleancycle_runsnumber": {
+        "name": "P\u0159ipom\u00ednka \u010di\u0161t\u011bn\u00ed bubnu (pran\u00ed)"
+      },
       "dry_level": {
         "name": "\u00darove\u0148 su\u0161en\u00ed",
         "state": {
           "high": "Vysok\u00e1",
           "low": "N\u00edzk\u00e1",
-          "medium": "St\u0159edn\u00ed"
+          "medium": "St\u0159edn\u00ed",
+          "none": "\u017d\u00e1dn\u00e1"
         }
       },
       "dry_time": {
@@ -2445,11 +2466,13 @@
           "15_min": "15 min",
           "180_min": "180 min",
           "240_min": "240 min",
+          "25_min": "25 min",
           "30_min": "30 min",
           "5_min": "5 min",
           "60_min": "60 min",
           "90_min": "90 min",
           "cupboard": "Do sk\u0159\u00edn\u011b",
+          "eco": "Eko",
           "extra_dry": "Extra such\u00e9",
           "iron": "\u017dehlen\u00ed",
           "none": "\u017d\u00e1dn\u00fd",
@@ -2603,48 +2626,78 @@
           "stop": "Zastavit"
         }
       },
+      "screensavertime": {
+        "name": "Doba spo\u0159i\u010de obrazovky",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Vybran\u00fd program",
         "state": {
+          "20_c": "20 \u00b0C",
+          "ai_super_wash": "AI super pran\u00ed",
+          "air_refresh": "Osv\u011b\u017een\u00ed vzduchem",
           "allergy_care": "P\u00e9\u010de o alergiky",
           "auto": "Auto",
           "baby_care": "P\u00e9\u010de o miminko",
           "bedding": "Povle\u010den\u00ed",
           "clean_dry_60": "\u010cist\u00e9 su\u0161en\u00ed 60",
+          "cool_air": "Studen\u00fd vzduch",
           "cotton": "Bavlna",
           "cotton_dry": "Su\u0161en\u00ed bavlny",
+          "cotton_storage": "Skladov\u00e1n\u00ed bavlny",
+          "daily_wash": "Ka\u017edodenn\u00ed pran\u00ed",
+          "dark_clothes": "Tmav\u00e9 pr\u00e1dlo",
           "delicates": "Jemn\u00e9",
           "down": "Pe\u0159\u00ed",
           "drum_clean": "\u010ci\u0161t\u011bn\u00ed bubnu",
           "duvet": "P\u0159ikr\u00fdvka",
           "eco": "Eko",
           "eco_40_60": "Eko 40-60",
+          "extra_hygiene": "Extra hygiena",
+          "fast89": "Rychl\u00fd 89",
+          "full_load": "Pln\u00e1 n\u00e1pl\u0148",
           "full_load_49": "Pln\u00e1 n\u00e1pl\u0148 49",
           "full_load_59": "Pln\u00e1 n\u00e1pl\u0148 59",
           "hand_wash": "Ru\u010dn\u00ed pran\u00ed",
           "ion_refresh": "Ionizace osv\u011b\u017een\u00ed",
+          "iron": "\u017dehlen\u00ed",
+          "jackets_coats": "Bundy/kab\u00e1ty",
           "jeans": "D\u017e\u00edny",
           "mix": "Sm\u011bs",
           "pets": "Dom\u00e1c\u00ed mazl\u00ed\u010dci",
+          "pillow": "Pol\u0161t\u00e1\u0159",
+          "plush_toys": "Ply\u0161ov\u00e9 hra\u010dky",
           "power_30": "V\u00fdkon 30",
           "power_39": "V\u00fdkon 39",
           "power_49": "V\u00fdkon 49",
+          "power_speed_79": "Rychl\u00fd 79",
           "quick_15": "Rychl\u00fd 15",
           "quick_30": "Rychl\u00fd 30",
           "rack_dry": "Su\u0161en\u00ed na stojanu",
           "refresh": "Osv\u011b\u017een\u00ed",
           "rinse_spin": "M\u00e1ch\u00e1n\u00ed + odst\u0159ed\u011bn\u00ed",
+          "sensitive": "Citliv\u00e9",
           "shirts": "Ko\u0161ile",
           "silk_delicate": "Hedv\u00e1b\u00ed/Jemn\u00e9",
+          "sneakers_slippers": "Tenisky/pantofle",
           "spin": "Odst\u0159ed\u011bn\u00ed",
           "sportswear": "Sportovn\u00ed oble\u010den\u00ed",
+          "standard": "Standardn\u00ed",
           "synthetic": "Syntetika",
           "synthetic_dry": "Su\u0161en\u00ed syntetiky",
           "time": "\u010cas",
           "time_dry": "Su\u0161en\u00ed na \u010das",
           "towels": "Ru\u010dn\u00edky",
+          "underwear": "Spodn\u00ed pr\u00e1dlo",
+          "warm_dry": "Tepl\u00e9 su\u0161en\u00ed",
           "wash_and_dry_49": "Pran\u00ed a su\u0161en\u00ed 49",
+          "wash_and_dry_59": "Pran\u00ed a su\u0161en\u00ed 59",
           "wash_and_dry_60": "Pran\u00ed a su\u0161en\u00ed 60",
+          "wash_and_dry_96": "Pran\u00ed a su\u0161en\u00ed 96",
           "wool": "Vlna"
         }
       },
@@ -2667,6 +2720,7 @@
           "curtains": "Z\u00e1clony",
           "dark_clothes": "Tmav\u00e9 pr\u00e1dlo",
           "delicates": "Jemn\u00e9",
+          "down": "Pe\u0159\u00ed",
           "down_feathers": "Pe\u0159\u00ed",
           "draining": "Vypou\u0161t\u011bn\u00ed",
           "drum_clean": "\u010ci\u0161t\u011bn\u00ed bubnu",
@@ -2676,6 +2730,7 @@
           "extra_hygiene": "Extra hygiena",
           "fabric_care": "P\u00e9\u010de o textil",
           "glass": "Sklo",
+          "heavy": "Siln\u00e9",
           "hygiene": "Hygiena",
           "impregnation": "Impregnace",
           "intensive": "Intenzivn\u00ed",
@@ -2865,10 +2920,29 @@
           "1000": "1000 ot./min",
           "1200": "1200 ot./min",
           "1400": "1400 ot./min",
+          "1600": "1600 ot./min",
+          "200": "200 ot./min",
+          "300": "300 ot./min",
+          "400": "400 ot./min",
           "600": "600 ot./min",
           "800": "800 ot./min",
+          "900": "900 ot./min",
           "none": "\u017d\u00e1dn\u00fd",
           "off": "Vypnuto"
+        }
+      },
+      "stain_removal": {
+        "name": "Odstra\u0148ov\u00e1n\u00ed skvrn",
+        "state": {
+          "blood": "Krev",
+          "coffee": "K\u00e1va",
+          "grass": "Tr\u00e1va",
+          "juice": "D\u017eus",
+          "milk": "Ml\u00e9ko",
+          "oil": "Olej",
+          "soil": "Hl\u00edna",
+          "sweat": "Pot",
+          "wine": "V\u00edno"
         }
       },
       "steam_123": {
@@ -3810,9 +3884,6 @@
       "delay_start_remaining_time_in_minutes": {
         "name": "Zb\u00fdvaj\u00edc\u00ed \u010das do startu zpo\u017ed\u011bn\u00ed (min)"
       },
-      "delay_start_set_time": {
-        "name": "Nastaven\u00fd \u010das zpo\u017ed\u011bn\u00e9ho startu"
-      },
       "delay_time_hour_min": {
         "name": "Zpo\u017ed\u011bn\u00ed hodina/minuta"
       },
@@ -4477,6 +4548,7 @@
           "error_f18": "F18 \u2013 Abnorm\u00e1ln\u00ed su\u0161en\u00ed",
           "error_f23": "F23 \u2013 Porucha elektronick\u00e9ho modulu",
           "error_f24": "F24 \u2013 P\u0159ete\u010den\u00ed hladiny vody",
+          "error_f29": "F29 \u2013 Alarm filtru na vl\u00e1kna",
           "none": "\u017d\u00e1dn\u00fd",
           "unbalance_alarm": "Alarm nevyv\u00e1\u017een\u00ed"
         }
@@ -8870,6 +8942,9 @@
       "dose_assist_status": {
         "name": "Dose Assist"
       },
+      "downlight": {
+        "name": "Osv\u011btlen\u00ed bubnu"
+      },
       "drum_illumination": {
         "name": "Osv\u011btlen\u00ed bubnu"
       },
@@ -8917,6 +8992,9 @@
       },
       "ice_making_state": {
         "name": "Stav v\u00fdroby ledu"
+      },
+      "intensivewash": {
+        "name": "Intenzivn\u00ed pran\u00ed"
       },
       "interior_light": {
         "name": "Vnit\u0159n\u00ed osv\u011btlen\u00ed"
@@ -8971,6 +9049,9 @@
       },
       "selected_program_anticrease_status": {
         "name": "Proti zma\u010dk\u00e1n\u00ed"
+      },
+      "selected_program_auto_door_open_function": {
+        "name": "Automatick\u00e9 otev\u00edr\u00e1n\u00ed dve\u0159\u00ed"
       },
       "selected_program_entry_steam_status": {
         "name": "Vstup p\u00e1ry"
@@ -9097,6 +9178,9 @@
       },
       "turbidity_sensor_setting_status": {
         "name": "Senzor z\u00e1kalu"
+      },
+      "uv_light": {
+        "name": "UV sv\u011btlo"
       },
       "washer_to_dryersetting_status": {
         "name": "Synchronizace pra\u010dka\u2013su\u0161i\u010dka"

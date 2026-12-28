@@ -108,6 +108,7 @@ have a feature-specific mapping file.
 | ATAG OXP8612D, CSX8412D    | Oven                     | 013              | [oven-bio24-craft](custom_components/connectlife/mappings/013-oven-bio24-craft.yaml)                       |
 | Hi8                        | Oven                     | 013              | [oven-hi8](custom_components/connectlife/mappings/013-oven-hi8.yaml)                                       |
 | W-DW50/60-22               | Dishwasher               | 015              | [000](custom_components/connectlife/mappings/015-000.yaml)                                                 |
+| Hisense HS693A90XADUK      | Dishwasher               | 015              | [dishwasher-50.2-cn-fs](custom_components/connectlife/mappings/015-dishwasher-50.2-cn-fs.yaml)             |
 | Gorenje GS673B60W          | Dishwasher               | 015              | [dishwasher-50.2f](custom_components/connectlife/mappings/015-dishwasher-50.2f.yaml)                       |
 |                            | Dishwasher               | 015              | [dishwasher-50.2t](custom_components/connectlife/mappings/015-dishwasher-50.2t.yaml)                       |
 | W-DW50/60-22               | Dishwasher               | 015              | [dishwasher-60.2](custom_components/connectlife/mappings/015-dishwasher-60.2.yaml)                         |
@@ -119,11 +120,15 @@ have a feature-specific mapping file.
 | HWF8I1015BX                | Washing machine          | 025              | [1wfj1000018v](custom_components/connectlife/mappings/025-1wfj1000018v.yaml)                               |
 | WF5I1045BWQ                | Washing machine          | 025              | [1wfj1000101v](custom_components/connectlife/mappings/025-1wfj1000101v.yaml)                               |
 | WF5S1245BB                 | Washing machine          | 025              | [1wfj1200077v](custom_components/connectlife/mappings/025-1wfj1200077v.yaml)                               |
+| WD5I1245BWRH               | Washing machine          | 025              | [1wfj1200087d](custom_components/connectlife/mappings/025-1wfj1200087d.yaml)                               |
 | WD3S8043BW3                | Washing machine          | 025              | [1wfx0800019v](custom_components/connectlife/mappings/025-1wfx0800019v.yaml)                               |
 | WD5I9043BBFS               | Washing machine          | 025              | [1wfx0900003v](custom_components/connectlife/mappings/025-1wfx0900003v.yaml)                               |
 | WF5I8043BWF                | Washing machine          | 025              | [1wj0803f2v0w](custom_components/connectlife/mappings/025-1wj0803f2v0w.yaml)                               |
+| Hisense WD3I8043BWF2       | Washing machine          | 025              | [1wj08043bv0w](custom_components/connectlife/mappings/025-1wj08043bv0w.yaml)                               |
+| WD3S8014-PVW002-001        | Washing machine          | 025              | [1wj080828v0w](custom_components/connectlife/mappings/025-1wj080828v0w.yaml)                               |
 | WF3S8014                   | Washing machine          | 025              | [1wj080831v0w](custom_components/connectlife/mappings/025-1wj080831v0w.yaml)                               |
 |                            | Washing machine          | 025              | [1wj080703v0w](custom_components/connectlife/mappings/025-1wj080703v0w.yaml)                               |
+| WF3S8043BW                 | Washing machine          | 025              | [1wj080750v0w](custom_components/connectlife/mappings/025-1wj080750v0w.yaml)                               |
 | WD3S8043BW3                | Washing machine          | 025              | [1wj080837v0w](custom_components/connectlife/mappings/025-1wj080837v0w.yaml)                               |
 | WD3S8045BT3                | Washing machine          | 025              | [1wj080875v0t](custom_components/connectlife/mappings/025-1wj080875v0t.yaml)                               |
 | WD5I8043BWF                | Washing machine          | 025              | [1wj080986v0w](custom_components/connectlife/mappings/025-1wj080986v0w.yaml)                               |
@@ -141,7 +146,9 @@ have a feature-specific mapping file.
 | WD3S9043BW3                | Washing machine          | 025              | [1wj090932v0w](custom_components/connectlife/mappings/025-1wj090932v0w.yaml)                               |
 | WF3S1014-SVW002            | Washing machine          | 025              | [1wj100404v0w](custom_components/connectlife/mappings/025-1wj100404v0w.yaml)                               |
 | WFQR1014                   | Washing machine          | 025              | [1wj100649v0t](custom_components/connectlife/mappings/025-1wj100649v0t.yaml)                               |
+| WFQA1014EVJMW              | Washing machine          | 025              | [1wj100659v0w](custom_components/connectlife/mappings/025-1wj100659v0w.yaml)                               |
 | WF3S1043BW3                | Washing machine          | 025              | [1wj100722v0w](custom_components/connectlife/mappings/025-1wj100722v0w.yaml)                               |
+| WFQA1014                   | Washing machine          | 025              | [1wj100781v0t](custom_components/connectlife/mappings/025-1wj100781v0t.yaml)                               |
 | HWFS1015AB                 | Washing machine          | 025              | [1wj100923v0f](custom_components/connectlife/mappings/025-1wj100923v0f.yaml)                               |
 |                            | Washing machine          | 025              | [1wj105050v0w](custom_components/connectlife/mappings/025-1wj105050v0w.yaml)                               |
 | WF5S1045BW                 | Washing machine          | 025              | [1wj105051v0w](custom_components/connectlife/mappings/025-1wj105051v0w.yaml)                               |
@@ -152,14 +159,18 @@ have a feature-specific mapping file.
 | WF3S1114-LVW004            | Washing machine          | 025              | [1wj105246v0w](custom_components/connectlife/mappings/025-1wj105246v0w.yaml)                               |
 | WF3S1114-LVW004-000        | Washing machine          | 025              | [1wj105262v0f](custom_components/connectlife/mappings/025-1wj105262v0f.yaml)                               |
 | WD5S1045BB                 | Washing machine          | 025              | [1wj105410v0f](custom_components/connectlife/mappings/025-1wj105410v0f.yaml)                               |
+| WD5S1045BW                 | Washing machine          | 025              | [1wj105423v0w](custom_components/connectlife/mappings/025-1wj105423v0w.yaml)                               |
+| WF5i1014-QVW102            | Washing machine          | 025              | [1wj105483v0f](custom_components/connectlife/mappings/025-1wj105483v0f.yaml)                               |
 |                            | Washing machine          | 025              | [1wj105418v0t](custom_components/connectlife/mappings/025-1wj105418v0t.yaml)                               |
+| WD5I1045BWQ                | Washing machine          | 025              | [1wj105497v0w](custom_components/connectlife/mappings/025-1wj105497v0w.yaml)                               |
 | WD5I1045BWQ                | Washing machine          | 025              | [1wj105552v0w](custom_components/connectlife/mappings/025-1wj105552v0w.yaml)                               |
+| WF5S1245BW                 | Washing machine          | 025              | [1wj120165v0w](custom_components/connectlife/mappings/025-1wj120165v0w.yaml)                               |
 | WF5S1245BB                 | Washing machine          | 025              | [1wj120238v0b](custom_components/connectlife/mappings/025-1wj120238v0b.yaml)                               |
 | WDSE1214-EVAJMW            | Washing machine          | 025              | [1wj120261v0w](custom_components/connectlife/mappings/025-1wj120261v0w.yaml)                               |
 | WDSE1214-EVAJMW            | Washing machine          | 025              | [1wj120274v0w](custom_components/connectlife/mappings/025-1wj120274v0w.yaml)                               |
 | WFSE1214-MVW002            | Washing machine          | 025              | [1wj120389v0b](custom_components/connectlife/mappings/025-1wj120389v0b.yaml)                               |
 |                            | Washing machine          | 025              | [1wj120401v0f](custom_components/connectlife/mappings/025-1wj120401v0f.yaml)                               |
-|                            | Washing machine          | 025              | [1wj120407v0w](custom_components/connectlife/mappings/025-1wj120407v0w.yaml)                               |
+| WF7S1247BW                 | Washing machine          | 025              | [1wj120407v0w](custom_components/connectlife/mappings/025-1wj120407v0w.yaml)                               |
 | WF3S1243BB3                | Washing machine          | 025              | [1wj120459v0f](custom_components/connectlife/mappings/025-1wj120459v0f.yaml)                               |
 | WF3S1214-MVT002-001        | Washing machine          | 025              | [1wj120495v0t](custom_components/connectlife/mappings/025-1wj120495v0t.yaml)                               |
 |                            | Washing machine          | 025              | [1wj120514v0t](custom_components/connectlife/mappings/025-1wj120514v0t.yaml)                               |
@@ -169,12 +180,19 @@ have a feature-specific mapping file.
 | BCD-280WP2BWQ1              | Refrigerator             | 026              | [1b0280z0029j](custom_components/connectlife/mappings/026-1b0280z0029j.yaml)                               |
 | BC-303WP2BWQ1 / RL3B303SAWE | Refrigerator             | 026              | [1b0303z0009j](custom_components/connectlife/mappings/026-1b0303z0009j.yaml)                               |
 | BD/BC-310WP2BWF1           | Refrigerator             | 026              | [1b0310z0010j](custom_components/connectlife/mappings/026-1b0310z0010j.yaml)                               |
+| FT5K310GSFC / BD/BC-310WP2BWF1 | Refrigerator             | 026              | [1b0310z0081j](custom_components/connectlife/mappings/026-1b0310z0081j.yaml)                               |
 |                            | Refrigerator             | 026              | [1b0330z0079j](custom_components/connectlife/mappings/026-1b0330z0079j.yaml)                               |
 | HRCD483TBW                 | Refrigerator             | 026              | [1b0470z0012j](custom_components/connectlife/mappings/026-1b0470z0012j.yaml)                               |
 | RQ5P470SEIE                | Refrigerator             | 026              | [1b0470z0026j](custom_components/connectlife/mappings/026-1b0470z0026j.yaml)                               |
+| RQ5P470SAFE                | Refrigerator             | 026              | [1b0470z0029j](custom_components/connectlife/mappings/026-1b0470z0029j.yaml)                               |
 | RQ5P470SMIE                | Refrigerator             | 026              | [1b0470z0038j](custom_components/connectlife/mappings/026-1b0470z0038j.yaml)                               |
+| RQ5P470SAI1                | Refrigerator             | 026              | [1b0470z0125j](custom_components/connectlife/mappings/026-1b0470z0125j.yaml)                               |
+|                            | Refrigerator             | 026              | [1b0470z0140j](custom_components/connectlife/mappings/026-1b0470z0140j.yaml)                               |
 | RQ5P470SEIE                | Refrigerator             | 026              | [1b0470z0262j](custom_components/connectlife/mappings/026-1b0470z0262j.yaml)                               |
+| BCD-470WP7CPZA             | Refrigerator             | 026              | [1b0470z0413j](custom_components/connectlife/mappings/026-1b0470z0413j.yaml)                               |
 | RQ760N4SASE                | Refrigerator             | 026              | [1b0522z0308j](custom_components/connectlife/mappings/026-1b0522z0308j.yaml)                               |
+| RQ760N4IFE                 | Refrigerator             | 026              | [1b0522z0331j](custom_components/connectlife/mappings/026-1b0522z0331j.yaml)                               |
+| RF749N4SWSE                | Refrigerator             | 026              | [1b0530z0062j](custom_components/connectlife/mappings/026-1b0530z0062j.yaml)                               |
 | RQ758N4SASE                | Refrigerator             | 026              | [1b0560z0336j](custom_components/connectlife/mappings/026-1b0560z0336j.yaml)                               |
 | RQ5X560SFLEF               | Refrigerator             | 026              | [1b0560z0452j](custom_components/connectlife/mappings/026-1b0560z0452j.yaml)                               |
 | RF793N4SAFE                | Refrigerator             | 026              | [1b0610z0043j](custom_components/connectlife/mappings/026-1b0610z0043j.yaml)                               |
@@ -183,7 +201,9 @@ have a feature-specific mapping file.
 | RS819N4ISU                 | Refrigerator             | 026              | [1b0628z0075j](custom_components/connectlife/mappings/026-1b0628z0075j.yaml)                               |
 | RS818N4TIE1                | Refrigerator             | 026              | [1b0628z0146j](custom_components/connectlife/mappings/026-1b0628z0146j.yaml)                               |
 | Hisense BCD-628WP1BSGF1Z11 | Refrigerator             | 026              | [1b0628z0223j](custom_components/connectlife/mappings/026-1b0628z0223j.yaml)                               |
+| RQ23G4FSEI                 | Refrigerator             | 026              | [1b0640z0207j](custom_components/connectlife/mappings/026-1b0640z0207j.yaml)                               |
 | Hisense BCD-668WP1BWF1R1   | Refrigerator             | 026              | [1b0668z0100j](custom_components/connectlife/mappings/026-1b0668z0100j.yaml)                               |
+| Hisense BCD-780WP1BWF1S3C  | Refrigerator             | 026              | [1b0780z0030j](custom_components/connectlife/mappings/026-1b0780z0030j.yaml)                               |
 | Gorenje NRB620E61X4WFE     | Refrigerator             | 026              | [8b0413z0011j](custom_components/connectlife/mappings/026-8b0413z0011j.yaml)                               |
 | ATAG KSK8178ND             | Refrigerator             | 026              | [bb0287z0001j](custom_components/connectlife/mappings/026-bb0287z0001j.yaml)                               |
 | Gorenje W-WaveEn-22        | Washing machine          | 027              | [000](custom_components/connectlife/mappings/027-000.yaml)                                                 |
@@ -192,6 +212,9 @@ have a feature-specific mapping file.
 | Gorenje WNA94ARWIFI        | Washing machine          | 027              | [washing-machine-wm22](custom_components/connectlife/mappings/027-washing-machine-wm22.yaml)               |
 | Gorenje WNS14A4ATS         | Washing machine          | 027              | [washing-machine-wm23-ads](custom_components/connectlife/mappings/027-washing-machine-wm23-ads.yaml)       |
 | Gorenje WG486A21           | Washing machine          | 027              | [washing-machine-wm26-g400](custom_components/connectlife/mappings/027-washing-machine-wm26-g400.yaml)     |
+| ASKO W1094W                | Washing machine          | 027              | [washing-machine-wm86-classic](custom_components/connectlife/mappings/027-washing-machine-wm86-classic.yaml)|
+| ASKO W30964RW              | Washing machine          | 027              | [washing-machine-wm86-classic](custom_components/connectlife/mappings/027-washing-machine-wm86-classic.yaml)|
+| ASKO W3096CW               | Washing machine          | 027              | [washing-machine-wm86-classic](custom_components/connectlife/mappings/027-washing-machine-wm86-classic.yaml)|
 | ASKO W7096XW               | Washing machine          | 027              | [washing-machine-wm86-style](custom_components/connectlife/mappings/027-washing-machine-wm86-style.yaml)   |
 | DH5I104BWCB                | Tumble dryer             | 030              | [1dhk1000057v](custom_components/connectlife/mappings/030-1dhk1000057v.yaml)                               |
 |                            | Tumble dryer             | 030              | [1wk080135v0w](custom_components/connectlife/mappings/030-1wk080135v0w.yaml)                               |
@@ -203,10 +226,13 @@ have a feature-specific mapping file.
 | DHSE10                     | Tumble dryer             | 030              | [1wk100130v0f](custom_components/connectlife/mappings/030-1wk100130v0f.yaml)                               |
 | DHSE10-BVW113              | Tumble dryer             | 030              | [1wk100261v0w](custom_components/connectlife/mappings/030-1wk100261v0w.yaml)                               |
 | DH5S102BB                  | Tumble dryer             | 030              | [1wk100266v0f](custom_components/connectlife/mappings/030-1wk100266v0f.yaml)                               |
+| DH7S107BW                  | Tumble dryer             | 030              | [1wk100138v0w](custom_components/connectlife/mappings/030-1wk100138v0w.yaml)                               |
+| DH7S107BW                  | Tumble dryer             | 030              | [1wk100336v0w](custom_components/connectlife/mappings/030-1wk100336v0w.yaml)                               |
 | DHSE80-BEW001              | Tumble dryer             | 030              | [1wk080027e0w](custom_components/connectlife/mappings/030-1wk080027e0w.yaml)                               |
 |                            | Tumble dryer             | 030              | [1wk100163v0w](custom_components/connectlife/mappings/030-1wk100163v0w.yaml)                               |
 |                            | Tumble dryer             | 030              | [1wk100248v0f](custom_components/connectlife/mappings/030-1wk100248v0f.yaml)                               |
 | DPNA83W                    | Tumble dryer             | 032              | [000](custom_components/connectlife/mappings/032-000.yaml)                                                 |
+| DPNE83GNLWIFI/PL           | Tumble dryer             | 032              | [tumble-dryer-td22-b2plus](custom_components/connectlife/mappings/032-tumble-dryer-td22-b2plus.yaml)       |
 | Hisense RW3N122GSLF        | Wine cooler              | 034              | [1j0122z0035j](custom_components/connectlife/mappings/034-1j0122z0035j.yaml)                               |
 |                            | Induction hob            | 036              | [hob-midi-gmi24-better](custom_components/connectlife/mappings/036-hob-midi-gmi24-better.yaml)             |
 | Hisense Hi-Therma II       | Heat pump                | 044              | [000](custom_components/connectlife/mappings/044-000.yaml)                                                 |

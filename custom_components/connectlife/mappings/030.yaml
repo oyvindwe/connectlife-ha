@@ -348,8 +348,43 @@ properties:
       unit: Wh
       read_only: true
   - property: error_code
-    # Sample value: 0
-    optional: true
+    # Codes from the ConnectLife self-check catalog for device type 030 (featureCode "All"), as reported in
+    # the device diagnostics (self_check). Codes not listed here show as their number.
+    icon: mdi:alert-circle-outline
+    entity_category: diagnostic
+    translation_key: dryer_error_code
+    sensor:
+      device_class: enum
+      read_only: true
+      options:
+        0: none
+        1: error_1
+        2: error_2
+        3: error_3
+        4: error_4
+        5: error_5
+        6: error_6
+        7: error_7
+        8: error_8
+        9: error_9
+        10: error_10
+        11: error_11
+        12: error_12
+        14: error_14
+        15: error_15
+        16: error_16
+        17: error_17
+        18: error_18
+        19: error_19
+        20: error_20
+        21: error_21
+        22: error_22
+        23: error_23
+        24: error_24
+        25: error_25
+        26: error_26
+        27: error_27
+        28: error_28
   - property: machine_status
     icon: mdi:tumble-dryer
     sensor:
@@ -359,6 +394,8 @@ properties:
         1: standby
         2: running
         3: paused
+        # 4 is "Error" in the property list (machine_status: 0:Standby,1:Open,2:Running,3:Pause,4:Error).
+        4: alarm
       read_only: true
   - property: mute
     icon: mdi:volume-off

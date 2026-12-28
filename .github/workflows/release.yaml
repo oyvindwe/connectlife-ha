@@ -1,0 +1,31 @@
+name: Attach release zip
+
+# The Marketplace and HACS install releases from connectlife.zip (zip_release in hacs.json),
+# and show its download count. Run manually to attach the zip to an existing release.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, e.g. v1.3.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.TAG }}
+      - name: Zip the integration
+        working-directory: custom_components/connectlife
+        run: zip -r "$GITHUB_WORKSPACE/connectlife.zip" .
+      - name: Upload to the release
+        run: gh release upload "$TAG" connectlife.zip --clobber

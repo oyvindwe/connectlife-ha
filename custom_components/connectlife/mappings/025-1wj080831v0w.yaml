@@ -16,6 +16,18 @@
 # Writing AntiCrease is rejected (flips back to off). The machine has no auto
 # dosing and no automatic tub clean setting (not in the manual, no button), so
 # those properties are disabled.
+#
+# Disabled below because they stayed 0 or reported a code instead of a value
+# through a full wash (Auto program, diagnostics read 9 times from start to spin):
+# - weight/load: Half_Load, Weight_StartRunning, Weight_RunningEnd,
+#   washing_program_kg, LoadLevel (the machine weighs the laundry and adapts the
+#   main wash time, but reports none of these)
+# - washing_machine_type_kg reports 20 and washing_machine_type_max_speed 1 on
+#   this 8 kg / 1400 rpm machine
+# - features this washer doesn't have (not in the manual, no button): drying
+#   (DryModel, dry_time, Washing_drying_linkage_flag, DryOpen_DefaultSpinSpeed),
+#   washing wizard, quiet mode, power save, drum light, drum clean counter,
+#   auto dose flags, extra soft, QuickerMode (the "Quick" button is time_save)
 properties:
   - property: Selected_program_ID
     select:
@@ -67,4 +79,46 @@ properties:
   - property: Softer_display
     disable: true
   - property: Softener_state
+    disable: true
+  - property: Half_Load
+    disable: true
+  - property: Weight_StartRunning
+    disable: true
+  - property: Weight_RunningEnd
+    disable: true
+  - property: washing_program_kg
+    disable: true
+  - property: LoadLevel
+    disable: true
+  - property: washing_machine_type_kg
+    disable: true
+  - property: washing_machine_type_max_speed
+    disable: true
+  - property: DryModel
+    disable: true
+  - property: dry_time
+    disable: true
+  - property: Washing_drying_linkage_flag
+    disable: true
+  - property: DryOpen_DefaultSpinSpeed
+    disable: true
+  - property: WashingWizzard_ClothingType
+    disable: true
+  - property: Quiet_model
+    disable: true
+  - property: Power_Save
+    disable: true
+  - property: DownLight
+    disable: true
+  - property: DrumCleanSwitch
+    disable: true
+  - property: DrumCleanCycle_RunsNumber
+    disable: true
+  - property: AutoDose_flag
+    disable: true
+  - property: detergent_Soften_settingflag
+    disable: true
+  - property: extra_soft_hideflag
+    disable: true
+  - property: QuickerMode
     disable: true

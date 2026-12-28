@@ -28,7 +28,7 @@ def _load_base_properties(basedir: str, filenames: list[str]) -> dict[str, dict[
         if not _is_base_file(filename):
             continue
         type_code = filename.removesuffix(".yaml")
-        with open(f"{basedir}/mappings/{filename}") as f:
+        with open(f"{basedir}/mappings/{filename}", encoding="utf-8") as f:
             parsed = yaml.safe_load(f)
         if not parsed or "properties" not in parsed or parsed["properties"] is None:
             continue
@@ -51,7 +51,7 @@ HA_STRINGS_URL = "https://raw.githubusercontent.com/home-assistant/core/dev/home
 
 def main(basedir):
     ha_strings = load_ha_strings()
-    with open(f'{basedir}/strings.json', 'r') as f:
+    with open(f'{basedir}/strings.json', 'r', encoding="utf-8") as f:
         strings = json.load(f)
     # Entities not created based on status_list properties
     valid_properties = {
@@ -65,7 +65,7 @@ def main(basedir):
     bases = _load_base_properties(basedir, filenames)
     for filename in filenames:
         print(f"Generating strings from {filename}")
-        with (open(f'{basedir}/mappings/{filename}') as f):
+        with (open(f'{basedir}/mappings/{filename}', encoding="utf-8") as f):
             appliance = yaml.safe_load(f)
         if appliance is not None:
             if "properties" in appliance and appliance["properties"] is not None:
@@ -210,12 +210,12 @@ def main(basedir):
     for (k, v) in strings["entity"].items():
         strings["entity"][k] = dict(sorted(v.items()))
 
-    with open(f'{basedir}/strings.json', 'w') as f:
+    with open(f'{basedir}/strings.json', 'w', encoding="utf-8") as f:
         json.dump(strings, f, indent=2, sort_keys=True)
         f.write("\n")
 
     en = expand_keys(strings, ha_strings)
-    with open(f'{basedir}/translations/en.json', 'w') as f:
+    with open(f'{basedir}/translations/en.json', 'w', encoding="utf-8") as f:
         json.dump(en, f, indent=2, sort_keys=True)
         f.write("\n")
 
@@ -227,10 +227,10 @@ def prune_translations(basedir, reference):
     for filename in sorted(listdir(translations_dir)):
         if filename.endswith('.json') and filename != 'en.json':
             filepath = join(translations_dir, filename)
-            with open(filepath, 'r') as f:
+            with open(filepath, 'r', encoding="utf-8") as f:
                 trans = json.load(f)
             pruned = prune_keys(trans, reference)
-            with open(filepath, 'w') as f:
+            with open(filepath, 'w', encoding="utf-8") as f:
                 json.dump(pruned, f, indent=2, ensure_ascii=True, sort_keys=True)
                 f.write("\n")
 

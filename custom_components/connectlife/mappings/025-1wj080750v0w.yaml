@@ -1,0 +1,22 @@
+# Hisense WF3S8043BW, 8 kg, 1400 rpm (ConnectLife device type 025, feature code 1wj080750v0w).
+# The cloud reports WF3S8014-PVW001 as the model.
+# Program IDs and names from the function list in the diagnostics; the same 15 programs as 025-1wj080831v0w.
+properties:
+  - property: Selected_program_ID
+    select:
+      options:
+        5: allergy_care
+        6: drum_clean
+        7: cotton
+        8: synthetic
+        9: eco_40_60
+        10: wool
+        11: quick_15
+        14: spin
+        16: baby_care
+        18: sportswear
+        19: down
+        20: rinse_spin
+        24: shirts
+        41: power_49
+        42: auto

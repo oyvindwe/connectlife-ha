@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+
 from types import SimpleNamespace
 
 from homeassistant.const import UnitOfTemperature
@@ -542,14 +544,91 @@ def test_include_parsed_on_property_and_button(build_mapping):
     assert d.buttons[0].include == ["Program"]
 
 
+def test_command_extra_by_written_value_or_default():
+    prop = Property({"property": "Delay_set", "number": {"command": {"name": "Delay", "extra": {
+        0: {"Delay_on": 0},
+        "default": {"Delay_on": 1},
+    }}}})
+    assert prop.command_extra(0) == {"Delay_on": 0}
+    assert prop.command_extra(5) == {"Delay_on": 1}
+
+
+def test_command_extra_without_default():
+    prop = Property({"property": "Mode", "select": {"options": {1: "a", 2: "b"}, "command": {
+        "adjust": 1, "extra": {1: {"Flag": 1}},
+    }}})
+    assert prop.command_extra(1) == {"Flag": 1}
+    assert prop.command_extra(0) == {}
+    assert Property({"property": "p", "switch": {}}).command_extra(1) == {}
+
+
+def test_invalid_command_extra_is_ignored(caplog):
+    prop = Property({"property": "p", "number": {"command": {"extra": {"x": {"Flag": 1}}}}})
+    assert prop.command_extra(1) == {}
+    assert "Ignoring command.extra" in caplog.text
+
+
+def test_extra_values(build_mapping):
+    d = build_mapping(base={"properties": [
+        {"property": "Delay_set", "number": {"command": {"name": "Delay", "extra": {
+            0: {"Delay_on": 0}, "default": {"Delay_on": 1},
+        }}}},
+    ]})
+    assert d.extra_values({"Delay": 3}) == {"Delay_on": 1}
+    assert d.extra_values({"Delay": 0}) == {"Delay_on": 0}
+    # Not overridden when the command writes it.
+    assert d.extra_values({"Delay": 3, "Delay_on": 0}) == {}
+    assert d.extra_values({"Other": 1}) == {}
+
+
 def test_local_parsed_on_number():
     assert Property({"property": "p", "local": True, "number": {}}).local is True
     assert Property({"property": "p", "number": {}}).local is False
 
 
-def test_local_ignored_without_number(caplog):
-    assert Property({"property": "p", "local": True, "select": {"options": {}}}).local is False
+def test_local_parsed_on_select():
+    prop = Property({"property": "p", "local": True, "local_when": {"Status": 4}, "select": {"options": {}}})
+    assert prop.local is True
+    assert prop.local_when == {"Status": [4]}
+
+
+def test_local_ignored_on_other_platforms(caplog):
+    assert Property({"property": "p", "local": True, "switch": {}}).local is False
     assert "Ignoring local" in caplog.text
+
+
+def test_conditional_include_parsed(build_mapping):
+    d = build_mapping(base={
+        "properties": [{"property": "t_power", "include": [
+            "t_eco", {"property": "t_fan_mute", "when": {"t_work_mode": [0, 2], "t_sleep": 0}},
+        ]}],
+        "buttons": [{"key": "start", "include": [{"property": "Program", "when": {"Status": 4}}], "write": {"Actions": 1}}],
+    })
+    assert d.properties["t_power"].include == ["t_eco", "t_fan_mute"]
+    assert d.properties["t_power"].include_when == {"t_fan_mute": {"t_work_mode": [0, 2], "t_sleep": [0]}}
+    assert d.buttons[0].include == ["Program"]
+    assert d.buttons[0].include_when == {"Program": {"Status": [4]}}
+
+
+def test_included_values_skip_entries_whose_when_is_not_met(build_mapping):
+    d = build_mapping(base={"properties": [
+        {"property": "t_power", "include": [
+            "t_eco", {"property": "t_fan_mute", "when": {"t_work_mode": [0, 1, 2]}},
+        ]},
+        {"property": "t_eco", "switch": {}},
+        {"property": "t_fan_mute", "switch": {}},
+    ]})
+    cool = {"t_power": 0, "t_eco": 1, "t_fan_mute": 1, "t_work_mode": 2}
+    dry = {**cool, "t_work_mode": 3}
+    assert d.included_values({"t_power": 1}, cool) == {"t_eco": 1, "t_fan_mute": 1}
+    assert d.included_values({"t_power": 1}, dry) == {"t_eco": 1}
+
+
+def test_included_values_button_include_when(build_mapping):
+    d = build_mapping(base={"properties": [{"property": "Program", "select": {"options": {1: "eco"}}}]})
+    when = {"Program": {"Status": [4]}}
+    assert d.included_values({"Actions": 1}, {"Program": 1, "Status": 4}, ["Program"], when) == {"Program": 1}
+    assert d.included_values({"Actions": 1}, {"Program": 1, "Status": 0}, ["Program"], when) == {}
 
 
 def test_include_defaults_to_empty():
@@ -560,6 +639,8 @@ def test_include_defaults_to_empty():
 def test_invalid_include_is_ignored(caplog):
     assert Property({"property": "p", "include": "t_fan_mute"}).include == []
     assert Button({"key": "start", "include": [1], "write": {"Actions": 1}}).include == []
+    assert Property({"property": "p", "include": [{"property": "t_fan_mute"}]}).include == []
+    assert Property({"property": "p", "include": [{"property": "a", "when": {"m": 1}, "x": 1}]}).include_when == {}
     assert "Ignoring include" in caplog.text
 
 
@@ -679,3 +760,25 @@ def test_default_mapping_files_carry_device_type_name():
         assert isinstance(value, str) and value.strip(), (
             name + ": missing non-empty top-level device_type_name"
         )
+
+
+def test_missing_model_mapping_logs_info_with_type_mapping(build_mapping, caplog) -> None:
+    caplog.set_level(logging.INFO, logger="custom_components.connectlife.device_mappings")
+    build_mapping(base={"properties": []})
+    [record] = [r for r in caplog.records if "No mapping" in r.getMessage()]
+    assert record.levelno == logging.INFO
+    assert record.getMessage() == "No mapping for the model of test (999-000), using the 999 mapping"
+
+
+def test_missing_type_and_model_mapping_logs_warning(build_mapping, caplog) -> None:
+    caplog.set_level(logging.INFO, logger="custom_components.connectlife.device_mappings")
+    build_mapping()
+    [record] = [r for r in caplog.records if "No mapping" in r.getMessage()]
+    assert record.levelno == logging.WARNING
+    assert record.getMessage() == "No mapping found for test (999-000)"
+
+
+def test_model_mapping_logs_nothing(build_mapping, caplog) -> None:
+    caplog.set_level(logging.INFO, logger="custom_components.connectlife.device_mappings")
+    build_mapping(base={"properties": []}, sub={"properties": []})
+    assert not [r for r in caplog.records if "No mapping" in r.getMessage()]

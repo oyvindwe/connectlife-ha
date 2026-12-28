@@ -1,0 +1,44 @@
+# Hisense BCD-780WP1BWF1S3C/HC1(HAA) (026-1b0780z0030j) (#1025)
+# With temperature_unit 1 (fahrenheit), the setpoints and the setpoint limits it reports are in °F, but the measured
+# temperatures (*_real_temperature) stay in °C. Fixed to °F here; ranges as reported by the fridge
+# (refrigerator_, freeze_ and variation_ min/max_temperature). Not known yet whether the setpoints change to °C with
+# the display unit (then the unit should follow temperature_unit).
+# MyFreshChoice is the variable temperature room.
+properties:
+  - property: refrigerator_temperature
+    number:
+      unit: °F
+      min_value: 36
+      max_value: 47
+  - property: refrigerator_max_temperature
+    sensor:
+      unit: °F
+  - property: refrigerator_min_temperature
+    sensor:
+      unit: °F
+  - property: freeze_temperature
+    number:
+      unit: °F
+      min_value: -11
+      max_value: 8
+  - property: freeze_max_temperature
+    sensor:
+      unit: °F
+  - property: freeze_min_temperature
+    sensor:
+      unit: °F
+  - property: variation_temperature
+    hide: false
+    entity_category: null
+    number:
+      unit: °F
+      min_value: 27
+      max_value: 41
+  - property: variation_max_temperature
+    sensor:
+      unit: °F
+  - property: variation_min_temperature
+    sensor:
+      unit: °F
+  - property: variation_real_temperature
+    entity_category: null

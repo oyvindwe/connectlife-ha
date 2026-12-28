@@ -2,4 +2,7 @@ blank_issues_enabled: false
 contact_links:
   - name: Question or help
     url: https://github.com/oyvindwe/connectlife-ha/discussions/categories/q-a
-    about: Ask how to set up or use the integration.
+    about: Ask how to set up or use the integration, or whether a device is supported.
+  - name: Home Assistant Community forum
+    url: https://community.home-assistant.io/t/add-integration-for-hisense-devices-using-connectlife/459082
+    about: Discuss ConnectLife in Home Assistant with other users.

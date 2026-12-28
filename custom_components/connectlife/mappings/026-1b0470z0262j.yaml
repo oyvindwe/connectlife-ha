@@ -1,15 +1,16 @@
 # Hisense RQ5P470SEIE (026-1b0470z0262j, BCD-470WP3BWF1/HC4(HAF)) (#911)
 # MyFreshChoice is the variable temperature room. Setpoint ranges as reported by the fridge
-# (refrigerator_, freeze_ and variation_ min/max_temperature).
+# (refrigerator_, freeze_ and variation_ min/max_temperature), except the refrigerator and freezer
+# maximums: the fridge reports 9 and -13 but doesn't accept them, like the app's limits (#911).
 properties:
   - property: refrigerator_temperature
     number:
       min_value: 2
-      max_value: 9
+      max_value: 8
   - property: freeze_temperature
     number:
       min_value: -24
-      max_value: -13
+      max_value: -14
   - property: variation_temperature
     hide: false
     entity_category: null

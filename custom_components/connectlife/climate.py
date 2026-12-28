@@ -1,4 +1,5 @@
 """Provides climate entities for ConnectLife."""
+import asyncio
 import logging
 
 from homeassistant.components.climate import (
@@ -140,6 +141,9 @@ class ConnectLifeClimate(ConnectLifeEntity, ClimateEntity):
     ):
         """Initialize the entity."""
         super().__init__(coordinator, appliance, "climate", Platform.CLIMATE)
+        # Commands are built from the current state, so they must not overlap: a command built while another one is still
+        # being sent would carry old values.
+        self._command_lock = asyncio.Lock()
 
         self.entity_description = ClimateEntityDescription(
             key=self._attr_unique_id,
@@ -298,23 +302,13 @@ class ConnectLifeClimate(ConnectLifeEntity, ClimateEntity):
                         # Map to None without warning as we cannot add custom HVAC actions.
                         self._attr_hvac_action = None
                 elif target == FAN_MODE:
-                    if value in self.fan_mode_map:
-                        self._attr_fan_mode = self.fan_mode_map[value]
-                    else:
-                        self._attr_fan_mode = None
-                        _LOGGER.warning("Got unexpected value %d for %s (%s)", value, status, self.nickname)
+                    self._attr_fan_mode = self._map_option(self.fan_mode_map, status, value)
                 elif target == SWING_MODE:
-                    if value in self.swing_mode_map:
-                        self._attr_swing_mode = self.swing_mode_map[value]
-                    else:
-                        self._attr_swing_mode = None
-                        _LOGGER.warning("Got unexpected value %d for %s (%s)", value, status, self.nickname)
+                    self._attr_swing_mode = self._map_option(self.swing_mode_map, status, value)
                 elif target == SWING_HORIZONTAL_MODE:
-                    if value in self.swing_horizontal_mode_map:
-                        self._attr_swing_horizontal_mode = self.swing_horizontal_mode_map[value]
-                    else:
-                        self._attr_swing_horizontal_mode = None
-                        _LOGGER.warning("Got unexpected value %d for %s (%s)", value, status, self.nickname)
+                    self._attr_swing_horizontal_mode = self._map_option(
+                        self.swing_horizontal_mode_map, status, value
+                    )
                 elif target == TEMPERATURE_UNIT:
                     if value in self.temperature_unit_map:
                         setattr(self, TEMPERATURE_UNIT_ATTR, self.temperature_unit_map[value])
@@ -350,6 +344,13 @@ class ConnectLifeClimate(ConnectLifeEntity, ClimateEntity):
 
         self._attr_hvac_mode = hvac_mode if is_on else HVACMode.OFF
 
+    def _map_option(self, options: dict[int, str], status: str, value: int) -> str | None:
+        if value in options:
+            return options[value]
+        if value != self.unknown_values[status]:
+            _LOGGER.warning("Got unexpected value %d for %s (%s)", value, status, self.nickname)
+        return None
+
     def get_temperature_limit(self, temperature_map: dict[str, int]) -> int | None:
         unit = getattr(self, TEMPERATURE_UNIT_ATTR)
         if temperature_map and unit in temperature_map:
@@ -364,49 +365,65 @@ class ConnectLifeClimate(ConnectLifeEntity, ClimateEntity):
     async def async_set_temperature(self, **kwargs) -> None:
         """Set new target temperature."""
         if ATTR_TEMPERATURE in kwargs:
-            await self.async_update_device({
-                self.target_map[TARGET_TEMPERATURE]: self.round_temperature(kwargs[ATTR_TEMPERATURE])
-            })
+            async with self._command_lock:
+                await self.async_update_device({
+                    self.target_map[TARGET_TEMPERATURE]: self.round_temperature(kwargs[ATTR_TEMPERATURE])
+                })
 
     async def async_turn_on(self):
         """Turn the entity on."""
         # TODO: Support value mapping
-        await self.async_update_device(self.add_target_temperature({self.target_map[IS_ON]: 1}))
+        async with self._command_lock:
+            await self.async_update_device(self.add_target_temperature({self.target_map[IS_ON]: 1}))
 
     async def async_turn_off(self):
         """Turn the entity off."""
         # TODO: Support value mapping
-        await self.async_update_device({self.target_map[IS_ON]: 0})
+        async with self._command_lock:
+            await self.async_update_device({self.target_map[IS_ON]: 0})
 
     async def async_set_hvac_mode(self, hvac_mode: HVACMode) -> None:
         """Set the HVAC mode."""
         if hvac_mode == HVACMode.OFF:
             await self.async_turn_off()
         else:
-            request = {}
-            if self._attr_supported_features & ClimateEntityFeature.TURN_ON:
-                # TODO: Support value mapping
-                request[self.target_map[IS_ON]] = 1
-            if HVAC_MODE in self.target_map:
-                request[self.target_map[HVAC_MODE]] = self.hvac_mode_reverse_map[hvac_mode]
-            elif hvac_mode in self.hvac_mode_values:
-                request.update(self.hvac_mode_values[hvac_mode])
-            await self.async_update_device(self.add_target_temperature(request))
+            async with self._command_lock:
+                await self._async_send_hvac_mode(hvac_mode)
+
+    async def _async_send_hvac_mode(self, hvac_mode: HVACMode) -> None:
+        """Turn on in the HVAC mode, keeping the target temperature."""
+        request = {}
+        if self._attr_supported_features & ClimateEntityFeature.TURN_ON:
+            # TODO: Support value mapping
+            request[self.target_map[IS_ON]] = 1
+        mode_request = {}
+        if HVAC_MODE in self.target_map:
+            mode_request[self.target_map[HVAC_MODE]] = self.hvac_mode_reverse_map[hvac_mode]
+        elif hvac_mode in self.hvac_mode_values:
+            mode_request.update(self.hvac_mode_values[hvac_mode])
+        status_list = self.coordinator.data[self.device_id].status_list
+        # Setting the mode resets the setpoint and fan speed on some ACs even if it is the current mode, so leave it
+        # out when the device already has it (it is kept while off).
+        if not request or not mode_request.items() <= status_list.items():
+            request.update(mode_request)
+        await self.async_update_device(self.add_target_temperature(request))
 
     async def async_set_fan_mode(self, fan_mode: str) -> None:
         """Set the fan mode."""
-        if fan_mode in self.fan_mode_values:
-            await self.async_update_device(dict(self.fan_mode_values[fan_mode]))
-        else:
-            await self.async_update_device({
-                self.target_map[FAN_MODE]: self.fan_mode_reverse_map[fan_mode]
-            })
+        async with self._command_lock:
+            if fan_mode in self.fan_mode_values:
+                await self.async_update_device(dict(self.fan_mode_values[fan_mode]))
+            else:
+                await self.async_update_device({
+                    self.target_map[FAN_MODE]: self.fan_mode_reverse_map[fan_mode]
+                })
 
     async def async_set_preset_mode(self, preset_mode: str) -> None:
         """Set the preset mode."""
-        self._attr_preset_mode = preset_mode # Set to avoid changing to an overlapping preset
-        if preset_mode in self.preset_map:
-            await self.async_update_device(self.preset_map[preset_mode])
+        async with self._command_lock:
+            self._attr_preset_mode = preset_mode # Set to avoid changing to an overlapping preset
+            if preset_mode in self.preset_map:
+                await self.async_update_device(self.preset_map[preset_mode])
 
     async def async_set_swing_mode(self, swing_mode: str) -> None:
         """Set the swing mode."""

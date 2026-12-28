@@ -60,7 +60,7 @@
         "description": "Wprowad\u017a ponownie dane logowania do ConnectLife."
       },
       "reauth_oauth": {
-        "description": "Sesja logowania do ConnectLife wygas\u0142a. Zaloguj si\u0119 ponownie w witrynie ConnectLife. Mo\u017cesz tam r\u00f3wnie\u017c zaakceptowa\u0107 zaktualizowany regulamin.",
+        "description": "Sesja logowania do ConnectLife wygas\u0142a. Zaloguj si\u0119 ponownie w witrynie ConnectLife. Mo\u017cesz tam r\u00f3wnie\u017c zaakceptowa\u0107 zaktualizowany regulamin. Je\u015bli logowanie w witrynie nie dzia\u0142a, zamknij to okno i u\u017cyj **\u22ee \u2192 Rekonfiguracja \u2192 Wprowad\u017a nazw\u0119 u\u017cytkownika i has\u0142o** przy wpisie ConnectLife.",
         "title": "Zaloguj si\u0119 ponownie"
       },
       "reconfigure": {
@@ -95,6 +95,15 @@
       "detergent_state": {
         "name": "Stan \u015brodka pior\u0105cego"
       },
+      "dryfilterremindflag": {
+        "name": "Wyczy\u015b\u0107 filtr k\u0142aczk\u00f3w"
+      },
+      "permanentremotestart": {
+        "name": "Sta\u0142e zdalne sterowanie"
+      },
+      "smart_dry_function": {
+        "name": "Automatyczne otwieranie drzwi"
+      },
       "softener_state": {
         "name": "Stan p\u0142ynu do p\u0142ukania"
       },
@@ -124,10 +133,22 @@
           "standard": "Standardowa dawka"
         }
       },
+      "downlight_lighttime": {
+        "name": "Czas o\u015bwietlenia b\u0119bna",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "Przypomnienie o czyszczeniu b\u0119bna (prania)"
+      },
       "dry_time": {
         "name": "Ustawienie suszenia",
         "state": {
           "cupboard": "Do szafy",
+          "eco": "Eko",
           "extra_dry": "Bardzo suche",
           "iron": "Do prasowania",
           "off": "Wy\u0142\u0105czone"
@@ -136,23 +157,51 @@
       "extrarinsenum": {
         "name": "Liczba dodatkowych p\u0142uka\u0144"
       },
+      "screensavertime": {
+        "name": "Czas do wygaszenia ekranu",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Wybrany program",
         "state": {
+          "20_c": "20 \u00b0C",
+          "air_refresh": "Od\u015bwie\u017canie powietrzem",
           "allergy_care": "Program antyalergiczny",
           "auto": "Automatyczny",
           "baby_care": "Ubranka dzieci\u0119ce",
+          "cool_air": "Ch\u0142odne powietrze",
           "cotton": "Bawe\u0142na",
           "cotton_dry": "Suszenie bawe\u0142ny",
+          "cotton_storage": "Bawe\u0142na do szafy",
+          "daily_wash": "Pranie codzienne",
+          "dark_clothes": "Ciemne ubrania",
           "drum_clean": "Czyszczenie b\u0119bna",
           "eco_40_60": "Eco 40\u201360",
+          "extra_hygiene": "Extra higiena",
+          "fast89": "Fast89",
+          "full_load": "Pe\u0142ny wsad",
+          "iron": "Do prasowania",
+          "jackets_coats": "Kurtki/p\u0142aszcze",
+          "pillow": "Poduszki",
+          "plush_toys": "Pluszaki",
           "power_49": "Power 49",
+          "power_speed_79": "Szybki 79",
           "quick_15": "Szybki 15 min",
           "refresh": "Od\u015bwie\u017canie",
           "rinse_spin": "P\u0142ukanie i wirowanie",
+          "sensitive": "Delikatne",
+          "sneakers_slippers": "Trampki/kapcie",
           "spin": "Wirowanie",
+          "standard": "Standard",
           "synthetic": "Syntetyki",
           "synthetic_dry": "Suszenie syntetyk\u00f3w",
+          "underwear": "Bielizna",
+          "warm_dry": "Suszenie ciep\u0142e",
+          "wash_and_dry_59": "Pranie i suszenie 59 min",
           "wash_and_dry_60": "Pranie i suszenie 60 min",
           "wool": "We\u0142na"
         }
@@ -173,10 +222,29 @@
           "1000": "1000 obr./min",
           "1200": "1200 obr./min",
           "1400": "1400 obr./min",
+          "1600": "1600 obr./min",
+          "200": "200 obr./min",
+          "300": "300 obr./min",
+          "400": "400 obr./min",
           "600": "600 obr./min",
           "800": "800 obr./min",
+          "900": "900 obr./min",
           "none": "Bez wirowania",
           "off": "Wy\u0142\u0105czone"
+        }
+      },
+      "stain_removal": {
+        "name": "Usuwanie plam",
+        "state": {
+          "blood": "Krew",
+          "coffee": "Kawa",
+          "grass": "Trawa",
+          "juice": "Sok",
+          "milk": "Mleko",
+          "oil": "Olej",
+          "soil": "Ziemia",
+          "sweat": "Pot",
+          "wine": "Wino"
         }
       },
       "temperature": {
@@ -298,6 +366,7 @@
           "error_f18": "F18 \u2013 b\u0142\u0105d suszenia",
           "error_f23": "F23 \u2013 b\u0142\u0105d modu\u0142u elektronicznego",
           "error_f24": "F24 \u2013 zbyt wysoki poziom wody",
+          "error_f29": "F29 \u2013 alarm filtra k\u0142aczk\u00f3w",
           "none": "Brak b\u0142\u0119du",
           "unbalance_alarm": "Alarm niewywa\u017cenia wsadu"
         }
@@ -370,7 +439,8 @@
         "name": "Czas do wygaszenia ekranu"
       },
       "selected_program_id": {
-        "name": "Wybrany program"
+        "name": "Wybrany program",
+        "state": {}
       },
       "selected_program_remaining_time_in_minutes": {
         "name": "Pozosta\u0142y czas programu"
@@ -461,8 +531,14 @@
       "child_lock": {
         "name": "Blokada rodzicielska"
       },
+      "downlight": {
+        "name": "O\u015bwietlenie b\u0119bna"
+      },
       "extra_rinse": {
         "name": "Dodatkowe p\u0142ukanie"
+      },
+      "intensivewash": {
+        "name": "Pranie intensywne"
       },
       "mute": {
         "name": "Wyciszenie d\u017awi\u0119k\u00f3w"
@@ -475,6 +551,9 @@
       },
       "time_save": {
         "name": "Skr\u00f3cenie czasu"
+      },
+      "uv_light": {
+        "name": "\u015awiat\u0142o UV"
       }
     }
   }

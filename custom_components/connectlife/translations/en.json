@@ -60,7 +60,7 @@
         "description": "Please re-enter your ConnectLife credentials."
       },
       "reauth_oauth": {
-        "description": "Your ConnectLife sign-in has expired. Sign in again on the ConnectLife website, where you can also accept updated Terms & Conditions.",
+        "description": "Your ConnectLife sign-in has expired. Sign in again on the ConnectLife website, where you can also accept updated Terms & Conditions. If website sign-in doesn't work, close this and use **\u22ee \u2192 Reconfigure \u2192 Enter username and password** on the ConnectLife entry instead.",
         "title": "Sign in again"
       },
       "reconfigure": {
@@ -658,6 +658,9 @@
       },
       "doorstatus": {
         "name": "Door"
+      },
+      "dryfilterremindflag": {
+        "name": "Clean lint filter"
       },
       "eco_mode": {
         "name": "ECO mode"
@@ -1337,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Permanent pot detection"
       },
+      "permanentremotestart": {
+        "name": "Permanent remote control"
+      },
       "preheat": {
         "name": "Preheat"
       },
@@ -1435,9 +1441,6 @@
       },
       "selected_program_anticrease_status": {
         "name": "Anti-crease"
-      },
-      "selected_program_auto_door_open_function": {
-        "name": "Selected program auto door open"
       },
       "selected_program_disinfection": {
         "name": "Disinfection"
@@ -1958,6 +1961,9 @@
       "sl6_status": {
         "name": "Zone 6 status"
       },
+      "smart_dry_function": {
+        "name": "Auto door open"
+      },
       "soft_pairing_setting": {
         "name": "Soft pairing setting"
       },
@@ -2210,6 +2216,9 @@
       "charcoal_filter_surplus_time": {
         "name": "Charcoal filter time"
       },
+      "delay_start_set_time": {
+        "name": "Delay start set time"
+      },
       "delayendtime": {
         "name": "Delay end time"
       },
@@ -2425,6 +2434,14 @@
           "level_5": "Level 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Drum light duration",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Drain",
         "state": {
@@ -2432,12 +2449,16 @@
           "valve": "Valve"
         }
       },
+      "drumcleancycle_runsnumber": {
+        "name": "Drum clean reminder (washes)"
+      },
       "dry_level": {
         "name": "Drying level",
         "state": {
           "high": "High",
           "low": "Low",
-          "medium": "Medium"
+          "medium": "Medium",
+          "none": "None"
         }
       },
       "dry_time": {
@@ -2448,11 +2469,13 @@
           "15_min": "15 min",
           "180_min": "180 min",
           "240_min": "240 min",
+          "25_min": "25 min",
           "30_min": "30 min",
           "5_min": "5 min",
           "60_min": "60 min",
           "90_min": "90 min",
           "cupboard": "Cupboard",
+          "eco": "Eco",
           "extra_dry": "Extra dry",
           "iron": "Iron",
           "none": "None",
@@ -2606,48 +2629,78 @@
           "stop": "Stop"
         }
       },
+      "screensavertime": {
+        "name": "Screen saver timeout",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Selected program",
         "state": {
+          "20_c": "20 \u00b0C",
+          "ai_super_wash": "AI super wash",
+          "air_refresh": "Air refresh",
           "allergy_care": "Allergy care",
           "auto": "Auto",
           "baby_care": "Baby care",
           "bedding": "Bedding",
           "clean_dry_60": "Clean dry 60",
+          "cool_air": "Cool air",
           "cotton": "Cotton",
           "cotton_dry": "Cotton dry",
+          "cotton_storage": "Cotton storage",
+          "daily_wash": "Daily wash",
+          "dark_clothes": "Dark clothes",
           "delicates": "Delicates",
           "down": "Down",
           "drum_clean": "Drum clean",
           "duvet": "Duvet",
           "eco": "Eco",
           "eco_40_60": "Eco 40-60",
+          "extra_hygiene": "Extra hygiene",
+          "fast89": "Fast 89",
+          "full_load": "Full load",
           "full_load_49": "Full load 49",
           "full_load_59": "Full load 59",
           "hand_wash": "Hand wash",
           "ion_refresh": "Ion refresh",
+          "iron": "Iron",
+          "jackets_coats": "Jackets coats",
           "jeans": "Jeans",
           "mix": "Mix",
           "pets": "Pets",
+          "pillow": "Pillow",
+          "plush_toys": "Plush toys",
           "power_30": "Power 30",
           "power_39": "Power 39",
           "power_49": "Power 49",
+          "power_speed_79": "Power speed 79",
           "quick_15": "Quick 15",
           "quick_30": "Quick 30",
           "rack_dry": "Rack dry",
           "refresh": "Refresh",
           "rinse_spin": "Rinse + spin",
+          "sensitive": "Sensitive",
           "shirts": "Shirts",
           "silk_delicate": "Silk/Delicate",
+          "sneakers_slippers": "Sneakers slippers",
           "spin": "Spin",
           "sportswear": "Sportswear",
+          "standard": "Standard",
           "synthetic": "Synthetics",
           "synthetic_dry": "Synthetic dry",
           "time": "Time",
           "time_dry": "Time dry",
           "towels": "Towels",
+          "underwear": "Underwear",
+          "warm_dry": "Warm dry",
           "wash_and_dry_49": "Wash and dry 49",
+          "wash_and_dry_59": "Wash and dry 59",
           "wash_and_dry_60": "Wash and dry 60",
+          "wash_and_dry_96": "Wash and dry 96",
           "wool": "Wool"
         }
       },
@@ -2670,6 +2723,7 @@
           "curtains": "Curtains",
           "dark_clothes": "Dark clothes",
           "delicates": "Delicates",
+          "down": "Down",
           "down_feathers": "Down feathers",
           "draining": "Draining",
           "drum_clean": "Drum clean",
@@ -2679,6 +2733,7 @@
           "extra_hygiene": "Extra Hygiene",
           "fabric_care": "Fabric care",
           "glass": "Glass",
+          "heavy": "Heavy",
           "hygiene": "Hygiene",
           "impregnation": "Impregnation",
           "intensive": "Intensive",
@@ -2868,10 +2923,29 @@
           "1000": "1000 RPM",
           "1200": "1200 RPM",
           "1400": "1400 RPM",
+          "1600": "1600 RPM",
+          "200": "200 RPM",
+          "300": "300 RPM",
+          "400": "400 RPM",
           "600": "600 RPM",
           "800": "800 RPM",
+          "900": "900 RPM",
           "none": "None",
           "off": "Off"
+        }
+      },
+      "stain_removal": {
+        "name": "Stain removal",
+        "state": {
+          "blood": "Blood",
+          "coffee": "Coffee",
+          "grass": "Grass",
+          "juice": "Juice",
+          "milk": "Milk",
+          "oil": "Oil",
+          "soil": "Soil",
+          "sweat": "Sweat",
+          "wine": "Wine"
         }
       },
       "steam_123": {
@@ -3813,9 +3887,6 @@
       "delay_start_remaining_time_in_minutes": {
         "name": "Delay start remaining time"
       },
-      "delay_start_set_time": {
-        "name": "Delay start set time"
-      },
       "delay_time_hour_min": {
         "name": "Delay time hour min"
       },
@@ -4052,6 +4123,39 @@
       },
       "dry_time": {
         "name": "Dry time"
+      },
+      "dryer_error_code": {
+        "name": "Error code",
+        "state": {
+          "error_1": "Door lock fault (1)",
+          "error_10": "Steam generator: add water (10)",
+          "error_11": "Humidity sensor fault (11)",
+          "error_12": "Water container full (12)",
+          "error_14": "Module communication fault (14)",
+          "error_15": "Motor fault (15)",
+          "error_16": "IPM temperature fault (16)",
+          "error_17": "Motor fault (17)",
+          "error_18": "Supply voltage fault (18)",
+          "error_19": "Motor fault (19)",
+          "error_2": "Compressor fault (2)",
+          "error_20": "Frequency converter fault (20)",
+          "error_21": "Frequency converter fault (21)",
+          "error_22": "Fan fault (22)",
+          "error_23": "Fan fault (23)",
+          "error_24": "Fan fault (24)",
+          "error_25": "Fan fault (25)",
+          "error_26": "Fan fault (26)",
+          "error_27": "Module communication fault (27)",
+          "error_28": "Auxiliary temperature sensor fault (28)",
+          "error_3": "Drain pump fault (3)",
+          "error_4": "Compressor exhaust sensor fault (4)",
+          "error_5": "Return air temperature sensor fault (5)",
+          "error_6": "Module communication fault (6)",
+          "error_7": "Main control EEPROM fault (7)",
+          "error_8": "Water container full (8)",
+          "error_9": "Steam generator: add water (9)",
+          "none": "None"
+        }
       },
       "dryfilterremindflag": {
         "name": "Dry filter remind flag"
@@ -4466,20 +4570,35 @@
       "error_code": {
         "name": "Error code",
         "state": {
+          "detergent_drawer_open": "Detergent drawer open",
           "error_f01": "F01 - Water inflow fault",
           "error_f03": "F03 - Water drain fault",
           "error_f04": "F04 - Electronic module fault",
           "error_f05": "F05 - Electronic module fault",
           "error_f06": "F06 - Electronic module fault",
           "error_f07": "F07 - Electronic module fault",
+          "error_f08": "F08 - Motor fault",
+          "error_f09": "F09 - Supply voltage fault",
+          "error_f10": "F10 - Motor fault",
+          "error_f11": "F11 - Frequency converter fault",
+          "error_f12": "F12 - Frequency converter fault",
           "error_f13": "F13 - Door lock fault",
           "error_f14": "F14 - Door unlock fault",
           "error_f15": "F15 - Abnormal drying",
           "error_f16": "F16 - Abnormal drying",
           "error_f17": "F17 - Abnormal drying",
           "error_f18": "F18 - Abnormal drying",
+          "error_f21": "F21 - Module communication fault",
+          "error_f22": "F22 - Module communication fault",
           "error_f23": "F23 - Electronic module fault",
           "error_f24": "F24 - Water level overflow",
+          "error_f29": "F29 - Lint filter alarm",
+          "fan_fault_180": "Fan fault (180)",
+          "fan_fault_181": "Fan fault (181)",
+          "fan_fault_182": "Fan fault (182)",
+          "fan_fault_183": "Fan fault (183)",
+          "fan_fault_184": "Fan fault (184)",
+          "fan_fault_185": "Fan fault (185)",
           "none": "None",
           "unbalance_alarm": "Unbalance alarm"
         }
@@ -8192,7 +8311,7 @@
         "name": "Temperature 9 default main wash time"
       },
       "temperature_default_defaultmainwashtime": {
-        "name": "Temperature default main wash time"
+        "name": "Main wash time at default temperature"
       },
       "temperature_reached_notification_setting": {
         "name": "Temperature reached notification setting"
@@ -8873,6 +8992,9 @@
       "dose_assist_status": {
         "name": "Dose assist"
       },
+      "downlight": {
+        "name": "Drum light"
+      },
       "drum_illumination": {
         "name": "Drum light"
       },
@@ -8920,6 +9042,9 @@
       },
       "ice_making_state": {
         "name": "Ice making state"
+      },
+      "intensivewash": {
+        "name": "Intensive wash"
       },
       "interior_light": {
         "name": "Interior light"
@@ -8974,6 +9099,9 @@
       },
       "selected_program_anticrease_status": {
         "name": "Anti-crease"
+      },
+      "selected_program_auto_door_open_function": {
+        "name": "Auto door open"
       },
       "selected_program_entry_steam_status": {
         "name": "Entry steam"
@@ -9100,6 +9228,9 @@
       },
       "turbidity_sensor_setting_status": {
         "name": "Turbidity sensor"
+      },
+      "uv_light": {
+        "name": "UV light"
       },
       "washer_to_dryersetting_status": {
         "name": "Washer-to-dryer sync"

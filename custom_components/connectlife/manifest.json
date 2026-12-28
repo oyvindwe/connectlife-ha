@@ -5,11 +5,12 @@
   "categories": ["appliances_cleaning", "climate"],
   "codeowners": ["@oyvindwe"],
   "config_flow": true,
+  "connectivity": ["cloud"],
   "documentation": "https://github.com/oyvindwe/connectlife-ha",
   "integration_type": "hub",
   "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/oyvindwe/connectlife-ha/issues",
   "loggers": ["connectlife"],
-  "requirements": ["connectlife==0.15.0"],
-  "version": "1.2.0"
+  "requirements": ["connectlife==0.16.0"],
+  "version": "1.6.0b6"
 }

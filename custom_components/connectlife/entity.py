@@ -23,6 +23,7 @@ from .const import (
 )
 from .coordinator import ConnectLifeCoordinator
 from .device_mappings import DeviceMappings, available_when_met
+from .utils import delete_unsupported_beep_issue, unsupported_beep_issue_id
 
 _LOGGER = logging.getLogger(__name__)
 DISABLE_BEEP_FAILURE_THRESHOLD = 3
@@ -99,10 +100,8 @@ class ConnectLifeEntity(CoordinatorEntity[ConnectLifeCoordinator]):
         self._expose_offline_state = device.get(CONF_EXPOSE_OFFLINE_STATE, False)
         self._disable_beep = device.get(CONF_DISABLE_BEEP, False)
         if self._disable_beep:
-            ir.async_delete_issue(
-                self.coordinator.hass,
-                DOMAIN,
-                f"unsupported_beep.{self.device_id}",
+            delete_unsupported_beep_issue(
+                self.coordinator.hass, self.coordinator.config_entry.entry_id, self.device_id
             )
 
     @property
@@ -167,18 +166,24 @@ class ConnectLifeEntity(CoordinatorEntity[ConnectLifeCoordinator]):
             command: dict[str, int] | dict[str, int | float],
             properties: dict[str, int] | dict[str, int | float] | None = None,
             include: list[str] | None = None,
+            include_when: dict[str, dict[str, list[int]]] | None = None,
     ):
         if properties is None:
             properties = command.copy()
         # Send along the current values of the properties the mapping includes,
         # e.g. options a program start needs. Copy, so a stored mapping keeps unchanged.
         if appliance := self.coordinator.data.get(self.device_id):
+            mapping = DeviceMappings.get_mapping(appliance)
             local_values = self.coordinator.local_values.get(self.device_id, {})
-            included = DeviceMappings.get_mapping(appliance).included_values(
-                command, {**appliance.status_list, **local_values}, include
+            included = mapping.included_values(
+                command, {**appliance.status_list, **local_values}, include, include_when
             )
             if included:
                 command = {**command, **included}
+            # Fixed properties some writes need in the same command, e.g. a flag that arms a delay.
+            extra = mapping.extra_values(command)
+            if extra:
+                command = {**command, **extra}
         try:
             if self._disable_beep:
                 # Copy, so callers passing a stored mapping (e.g. a preset) keep it unchanged.
@@ -186,10 +191,8 @@ class ConnectLifeEntity(CoordinatorEntity[ConnectLifeCoordinator]):
                 try:
                     await self.coordinator.async_update_device(self.device_id, command, properties)
                     self._disable_beep_failure_count = 0
-                    ir.async_delete_issue(
-                        self.coordinator.hass,
-                        DOMAIN,
-                        f"unsupported_beep.{self.device_id}",
+                    delete_unsupported_beep_issue(
+                        self.coordinator.hass, self.coordinator.config_entry.entry_id, self.device_id
                     )
                 except LifeConnectError as err:
                     if _is_command_rejected(err):
@@ -214,7 +217,7 @@ class ConnectLifeEntity(CoordinatorEntity[ConnectLifeCoordinator]):
                             ir.async_create_issue(
                                 self.coordinator.hass,
                                 DOMAIN,
-                                f"unsupported_beep.{ha_device_id}",
+                                unsupported_beep_issue_id(ha_device_id),
                                 is_fixable=True,
                                 severity=ir.IssueSeverity.WARNING,
                                 translation_key="unsupported_beep",

@@ -20,3 +20,11 @@ climate:
       t_fan_speed: 0 # auto
       t_power: 1
       preset: mute
+properties:
+  # Powering on resets fan mute, so send its current value along (#213). Only in cool mode: in dry mode the AC
+  # rejects the power command with fan mute (#777); fan, heat and auto are untested.
+  - property: t_power
+    include:
+      - property: t_fan_mute
+        when:
+          t_work_mode: 2  # Cool

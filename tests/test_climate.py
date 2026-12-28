@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import asyncio
 from types import SimpleNamespace
+
+import pytest
 
 from homeassistant.components.climate import (
     ClimateEntityFeature,
@@ -10,6 +13,7 @@ from homeassistant.components.climate import (
     PRESET_NONE,
 )
 
+from homeassistant.const import UnitOfTemperature
 from custom_components.connectlife.climate import (
     TARGET_TEMPERATURE_ATTR,
     ConnectLifeClimate,
@@ -28,6 +32,7 @@ from custom_components.connectlife.device_mappings import DeviceMapping, Propert
 from custom_components.connectlife.utils import (
     climate_bound_properties,
     contested_climate_targets,
+    to_temperature_map,
 )
 
 
@@ -39,6 +44,13 @@ def _coordinator(appliance: SimpleNamespace, options: dict | None = None) -> Sim
         last_update_success=True,
         add_entity=lambda *a, **k: None,
     )
+
+
+def _command_state(climate: ConnectLifeClimate, status_list: dict[str, int]) -> None:
+    """Set what sending commands needs on an entity created without __init__."""
+    climate.device_id = "dev1"
+    climate.coordinator = SimpleNamespace(data={"dev1": SimpleNamespace(status_list=status_list)})
+    climate._command_lock = asyncio.Lock()
 
 
 def _override_options(device_id: str, target: str, property_name: str) -> dict:
@@ -243,6 +255,7 @@ async def test_set_hvac_mode_writes_canonical_cool_value() -> None:
         IS_ON: "t_power",
     }
     climate.hvac_mode_reverse_map = {HVACMode.COOL: 2}
+    _command_state(climate, {"t_power": 0, "t_work_mode": 5})
     climate._attr_supported_features = ClimateEntityFeature.TURN_ON
     requests: list[dict[str, int]] = []
 
@@ -255,6 +268,72 @@ async def test_set_hvac_mode_writes_canonical_cool_value() -> None:
     await climate.async_set_hvac_mode(HVACMode.COOL)
 
     assert requests == [{"t_power": 1, "t_work_mode": 2}]
+
+
+def _command_climate(status_list: dict[str, int]) -> tuple[ConnectLifeClimate, list[dict[str, int]]]:
+    """A climate entity that records its commands and applies them to the status."""
+    climate = _target_temperature_climate(status_list["t_temp"])
+    climate.target_map = {IS_ON: "t_power", HVAC_MODE: "t_work_mode", "target_temperature": "t_temp"}
+    climate.hvac_mode_reverse_map = {HVACMode.HEAT: 1, HVACMode.COOL: 2}
+    climate._attr_supported_features = ClimateEntityFeature.TURN_ON
+    _command_state(climate, status_list)
+    requests: list[dict[str, int]] = []
+
+    async def async_update_device(request: dict[str, int]) -> None:
+        requests.append(dict(request))
+        await asyncio.sleep(0)
+        status_list.update(request)
+        setattr(climate, TARGET_TEMPERATURE_ATTR, status_list["t_temp"])
+
+    climate.async_update_device = async_update_device
+    return climate, requests
+
+
+@pytest.mark.parametrize("power", [0, 1])
+async def test_set_current_hvac_mode_leaves_out_mode(power: int) -> None:
+    climate, requests = _command_climate({"t_power": power, "t_work_mode": 1, "t_temp": 24})
+
+    await climate.async_set_hvac_mode(HVACMode.HEAT)
+
+    assert requests == [{"t_power": 1, "t_temp": 24}]
+
+
+async def test_change_hvac_mode_sends_mode() -> None:
+    climate, requests = _command_climate({"t_power": 0, "t_work_mode": 2, "t_temp": 24})
+
+    await climate.async_set_hvac_mode(HVACMode.HEAT)
+
+    assert requests == [{"t_power": 1, "t_work_mode": 1, "t_temp": 24}]
+
+
+async def test_overlapping_commands_wait_for_each_other() -> None:
+    climate, requests = _command_climate({"t_power": 0, "t_work_mode": 1, "t_temp": 22})
+
+    await asyncio.gather(
+        climate.async_set_temperature(temperature=24),
+        climate.async_set_hvac_mode(HVACMode.HEAT),
+    )
+
+    assert requests == [{"t_temp": 24}, {"t_power": 1, "t_temp": 24}]
+
+
+async def test_fan_and_preset_commands_wait_for_other_commands() -> None:
+    climate, requests = _command_climate({"t_power": 1, "t_work_mode": 1, "t_temp": 22})
+    climate.target_map["fan_mode"] = "t_fan_speed"
+    climate.fan_mode_values = {}
+    climate.fan_mode_reverse_map = {"low": 5}
+    climate.preset_map = {"eco": {"t_eco": 1}}
+
+    async with climate._command_lock:
+        tasks = [
+            asyncio.create_task(climate.async_set_fan_mode("low")),
+            asyncio.create_task(climate.async_set_preset_mode("eco")),
+        ]
+        await asyncio.sleep(0.01)
+        assert requests == []
+    await asyncio.gather(*tasks)
+
+    assert requests == [{"t_fan_speed": 5}, {"t_eco": 1}]
 
 
 def test_disabled_climate_property_is_not_exposed() -> None:
@@ -332,6 +411,7 @@ async def test_mode_value_sets_read_and_write() -> None:
         "auto": {"autoFan": 1},
         "low": {"autoFan": 0, "lowFan": 1},
     }
+    _command_state(climate, {"power": 0, "modeCool": 0, "modeHeat": 1})
     climate._attr_supported_features = ClimateEntityFeature.TURN_ON
     requests: list[dict[str, int]] = []
 
@@ -375,3 +455,62 @@ def test_add_target_temperature_sends_target_within_limits() -> None:
 def test_add_target_temperature_skips_target_outside_limits() -> None:
     assert _target_temperature_climate(0).add_target_temperature({"t_power": 1}) == {"t_power": 1}
     assert _target_temperature_climate(None).add_target_temperature({"t_power": 1}) == {"t_power": 1}
+
+
+def test_temperature_map_plain_number_is_celsius() -> None:
+    assert to_temperature_map(16) == {UnitOfTemperature.CELSIUS: 16}
+    assert to_temperature_map({"celsius": 16, "fahrenheit": 61}) == {
+        UnitOfTemperature.CELSIUS: 16,
+        UnitOfTemperature.FAHRENHEIT: 61,
+    }
+    assert to_temperature_map(None) == {}
+
+
+def _fan_speed_climate(status_list: dict[str, int]) -> ConnectLifeClimate:
+    mapping = DeviceMapping(
+        climate=None,
+        properties={
+            "t_power": Property(
+                {"property": "t_power", "climate": {"target": "is_on"}}
+            ),
+            "t_fan_speed": Property(
+                {
+                    "property": "t_fan_speed",
+                    "climate": {
+                        "target": "fan_mode",
+                        "options": {2: "low", 3: "medium", 4: "high"},
+                        "unknown_value": 0,
+                    },
+                }
+            ),
+        },
+        buttons=[],
+    )
+    appliance = SimpleNamespace(
+        device_id="dev1",
+        device_nickname="Window AC",
+        device_feature_name="300",
+        device_type_code="008",
+        device_feature_code="300",
+        room_name="Bedroom",
+        status_list=status_list,
+    )
+    return ConnectLifeClimate(_coordinator(appliance), appliance, mapping)
+
+
+def test_fan_mode_maps_option() -> None:
+    assert _fan_speed_climate({"t_power": 1, "t_fan_speed": 3}).fan_mode == "medium"
+
+
+def test_fan_mode_unknown_value_is_unknown_without_warning(caplog) -> None:
+    climate = _fan_speed_climate({"t_power": 0, "t_fan_speed": 0})
+
+    assert climate.fan_mode is None
+    assert "unexpected value" not in caplog.text
+
+
+def test_fan_mode_unexpected_value_logs_warning(caplog) -> None:
+    climate = _fan_speed_climate({"t_power": 1, "t_fan_speed": 5})
+
+    assert climate.fan_mode is None
+    assert "Got unexpected value 5 for t_fan_speed (Window AC)" in caplog.text

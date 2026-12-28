@@ -1,0 +1,35 @@
+# Hisense HS693A90XADUK (#1001)
+#
+# Same program table as 015-dishwasher-50.2t; program names checked on the dishwasher by the owner. Stop/start buttons
+# are inherited from the default 015 mapping.
+properties:
+  - property: Selected_program_id_status
+    select:
+      options:
+        0: auto
+        1: eco
+        2: one_hour
+        3: intensive
+        4: glass
+        5: hygiene
+        6: night
+        7: clean
+      command:
+        name: Selected_program_id
+  - property: Smart_Dry_function
+    # The app's Auto door open setting.
+    icon: mdi:door-open
+    entity_category: diagnostic
+    binary_sensor:
+      options:
+        1: off
+        2: on
+  - property: PermanentRemoteStart
+    # 1 manual remote control, 2 permanent remote control. Turning permanent remote control on needs a button press on
+    # the panel with the door closed.
+    icon: mdi:remote
+    entity_category: diagnostic
+    binary_sensor:
+      options:
+        1: off
+        2: on

@@ -1290,11 +1290,15 @@ properties:
       unit: °C
       state_class: measurement
   - property: variation_temperature
+    # MyFreshChoice / variable temperature room. Hidden, as fridges without one report -40.
+    # Range covers all known models (-18 or -20 to 5); feature mappings narrow it and show it.
     hide: true
     entity_category: diagnostic
     number:
       device_class: temperature
       unit: °C
+      min_value: -20
+      max_value: 5
       command:
         name: SET_VARIATION_TEMPERATURE
   - property: vibration_alarm

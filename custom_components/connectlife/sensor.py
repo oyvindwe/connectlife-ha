@@ -2,6 +2,7 @@
 
 import datetime
 import logging
+import math
 import voluptuous as vol
 from homeassistant.components.sensor import (
     SensorEntity,
@@ -16,6 +17,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers import config_validation as cv, entity_platform
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.util import dt as dt_util
 
 from .const import (
     DOMAIN,
@@ -23,13 +25,17 @@ from .const import (
 )
 from .action_hints import log_hints
 from .coordinator import ConnectLifeCoordinator, ConnectLifeStatisticsCoordinator
-from .device_mappings import DeviceMappings, DeviceMapping, Property
+from .device_mappings import FINISH_TIME_UNITS, DeviceMappings, DeviceMapping, Property
 from .entity import ConnectLifeEntity
 from .statistics_sources import StatisticsSensorDef, enabled_sensors
 from connectlife.appliance import ConnectLifeAppliance, MAX_DATETIME
 from .utils import climate_bound_properties, device_target_overrides, has_platform, to_unit
 
 SERVICE_SET_VALUE = "set_value"
+
+# A finish time keeps its value while a new estimate is within this of it, so that it does
+# not change on every update while the remaining time counts down.
+FINISH_TIME_TOLERANCE = datetime.timedelta(minutes=1)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -107,6 +113,8 @@ class ConnectLifeStatusSensor(ConnectLifeEntity, SensorEntity):
         self.read_only = True if self.combine else prop.sensor.read_only
         self.multiplier = prop.sensor.multiplier
         self.unknown_value = prop.sensor.unknown_value
+        self.finish_time_unit = prop.sensor.finish_time_unit
+        self._finish_time: datetime.datetime | None = None
 
         device_class = prop.sensor.device_class
         self.options_map: dict[int, str] | None = None
@@ -117,7 +125,11 @@ class ConnectLifeStatusSensor(ConnectLifeEntity, SensorEntity):
             self._attr_options = list(self.options_map.values())
         elif device_class is None and isinstance(current_value, datetime.datetime):
             device_class = SensorDeviceClass.TIMESTAMP
-        if device_class == SensorDeviceClass.TIMESTAMP and self.unknown_value is None:
+        if (
+            device_class == SensorDeviceClass.TIMESTAMP
+            and self.unknown_value is None
+            and self.finish_time_unit is None
+        ):
             self.unknown_value = MAX_DATETIME
         state_class = prop.sensor.state_class
         self.entity_description = SensorEntityDescription(
@@ -138,6 +150,38 @@ class ConnectLifeStatusSensor(ConnectLifeEntity, SensorEntity):
 
     @callback
     def update_state(self):
+        self._update_native_value()
+        if self.finish_time_unit is not None:
+            self._attr_native_value = self._finish_time = self._to_finish_time(
+                self._attr_native_value, self.finish_time_unit
+            )
+
+    def _to_finish_time(self, remaining, unit: str) -> datetime.datetime | None:
+        """Turn a remaining time into the time the program finishes: now + remaining.
+
+        Rounded to the precision of the remaining time (whole seconds for ``s``, whole
+        minutes for ``min`` and ``h``). The previous finish time is kept while the new one
+        is within FINISH_TIME_TOLERANCE of it. None when there is no time left, or the
+        device is offline.
+        """
+        appliance = self.coordinator.data[self.device_id]
+        if (
+            not isinstance(remaining, (int, float))
+            or remaining <= 0
+            or appliance.offline_state != 1
+        ):
+            return None
+        seconds = remaining * FINISH_TIME_UNITS[unit]
+        finish = dt_util.utcnow() + datetime.timedelta(seconds=seconds)
+        precision = 1 if unit == "s" else 60
+        finish = datetime.datetime.fromtimestamp(
+            math.floor(finish.timestamp() / precision + 0.5) * precision, tz=datetime.UTC
+        )
+        if self._finish_time is not None and abs(finish - self._finish_time) <= FINISH_TIME_TOLERANCE:
+            return self._finish_time
+        return finish
+
+    def _update_native_value(self) -> None:
         status_list = self.coordinator.data[self.device_id].status_list
         if self.combine:
             value = 0.0

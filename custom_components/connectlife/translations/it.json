@@ -60,7 +60,7 @@
         "description": "Reinserisci le tue credenziali ConnectLife."
       },
       "reauth_oauth": {
-        "description": "Il tuo accesso a ConnectLife \u00e8 scaduto. Accedi di nuovo sul sito web di ConnectLife, dove puoi anche accettare i Termini e Condizioni aggiornati.",
+        "description": "Il tuo accesso a ConnectLife \u00e8 scaduto. Accedi di nuovo sul sito web di ConnectLife, dove puoi anche accettare i Termini e Condizioni aggiornati. Se l'accesso sul sito web non funziona, chiudi questa finestra e usa **\u22ee \u2192 Riconfigura \u2192 Inserisci nome utente e password** sulla voce ConnectLife.",
         "title": "Accedi di nuovo"
       },
       "reconfigure": {
@@ -658,6 +658,9 @@
       },
       "doorstatus": {
         "name": "Porta"
+      },
+      "dryfilterremindflag": {
+        "name": "Pulire il filtro per lanugine"
       },
       "eco_mode": {
         "name": "Modalit\u00e0 ECO"
@@ -1337,6 +1340,9 @@
       "permanent_pot_detection": {
         "name": "Rilevamento pentola permanente"
       },
+      "permanentremotestart": {
+        "name": "Controllo remoto permanente"
+      },
       "preheat": {
         "name": "Preriscaldamento"
       },
@@ -1435,9 +1441,6 @@
       },
       "selected_program_anticrease_status": {
         "name": "Antipiega"
-      },
-      "selected_program_auto_door_open_function": {
-        "name": "Apertura automatica porta programma selezionato"
       },
       "selected_program_disinfection": {
         "name": "Disinfezione"
@@ -1958,6 +1961,9 @@
       "sl6_status": {
         "name": "Stato della zona 6"
       },
+      "smart_dry_function": {
+        "name": "Apertura automatica della porta"
+      },
       "soft_pairing_setting": {
         "name": "Impostazione accoppiamento assistito"
       },
@@ -2210,6 +2216,9 @@
       "charcoal_filter_surplus_time": {
         "name": "Durata del filtro a carbone"
       },
+      "delay_start_set_time": {
+        "name": "Orario impostato avvio ritardato"
+      },
       "delayendtime": {
         "name": "Fine ritardata"
       },
@@ -2422,6 +2431,14 @@
           "level_5": "Livello 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Durata luce del cestello",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Scarico",
         "state": {
@@ -2429,12 +2446,16 @@
           "valve": "Valvola"
         }
       },
+      "drumcleancycle_runsnumber": {
+        "name": "Promemoria pulizia cestello (lavaggi)"
+      },
       "dry_level": {
         "name": "Livello di asciugatura",
         "state": {
           "high": "Alto",
           "low": "Basso",
-          "medium": "Medio"
+          "medium": "Medio",
+          "none": "Nessuno"
         }
       },
       "dry_time": {
@@ -2445,11 +2466,13 @@
           "15_min": "15 min",
           "180_min": "180 min",
           "240_min": "240 min",
+          "25_min": "25 min",
           "30_min": "30 min",
           "5_min": "5 min",
           "60_min": "60 min",
           "90_min": "90 min",
           "cupboard": "Armadio",
+          "eco": "Eco",
           "extra_dry": "Extra secco",
           "iron": "Stiratura",
           "none": "Nessuno",
@@ -2603,48 +2626,78 @@
           "stop": "Arresta"
         }
       },
+      "screensavertime": {
+        "name": "Tempo salvaschermo",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Seleziona programma",
         "state": {
+          "20_c": "20 \u00b0C",
+          "ai_super_wash": "Super lavaggio IA",
+          "air_refresh": "Rinfresco ad aria",
           "allergy_care": "Anti-allergie",
           "auto": "Auto",
           "baby_care": "Bambino",
           "bedding": "Lenzuola",
           "clean_dry_60": "Pulito e asciutto 60",
+          "cool_air": "Aria fredda",
           "cotton": "Cotone",
           "cotton_dry": "Cotone asciutto",
+          "cotton_storage": "Conservazione cotone",
+          "daily_wash": "Lavaggio quotidiano",
+          "dark_clothes": "Capi scuri",
           "delicates": "Delicati",
           "down": "Piumini",
           "drum_clean": "Pulizia cestello",
           "duvet": "Piumino",
           "eco": "Eco",
           "eco_40_60": "Eco 40-60",
+          "extra_hygiene": "Igiene extra",
+          "fast89": "Veloce 89",
+          "full_load": "Carico completo",
           "full_load_49": "Carico completo 49",
           "full_load_59": "Carico completo 59",
           "hand_wash": "Lavaggio a mano",
           "ion_refresh": "Rinfresco a ioni",
+          "iron": "Stiratura",
+          "jackets_coats": "Giacche/cappotti",
           "jeans": "Jeans",
           "mix": "Misto",
           "pets": "Animali domestici",
+          "pillow": "Cuscino",
+          "plush_toys": "Peluche",
           "power_30": "Power 30",
           "power_39": "Power 39",
           "power_49": "Power 49",
+          "power_speed_79": "Rapido 79",
           "quick_15": "Rapido 15",
           "quick_30": "Rapido 30",
           "rack_dry": "Asciugatura su griglia",
           "refresh": "Rinfresca",
           "rinse_spin": "Risciacquo + centrifuga",
+          "sensitive": "Delicati",
           "shirts": "Camice",
           "silk_delicate": "Seta/Delicati",
+          "sneakers_slippers": "Sneaker/pantofole",
           "spin": "Centrifuga",
           "sportswear": "Sport",
+          "standard": "Standard",
           "synthetic": "Sintetico",
           "synthetic_dry": "Asciugatura sintetici",
           "time": "Tempo",
           "time_dry": "Asciugatura a tempo",
           "towels": "Asciugamani",
+          "underwear": "Biancheria intima",
+          "warm_dry": "Asciugatura calda",
           "wash_and_dry_49": "Lavaggio e asciugatura 49",
+          "wash_and_dry_59": "Lavaggio e asciugatura 59",
           "wash_and_dry_60": "Lavaggio e asciugatura 60",
+          "wash_and_dry_96": "Lavaggio e asciugatura 96",
           "wool": "Lana"
         }
       },
@@ -2667,6 +2720,7 @@
           "curtains": "Tende",
           "dark_clothes": "Capi scuri",
           "delicates": "Delicati",
+          "down": "Piumini",
           "down_feathers": "Piumini d'oca",
           "draining": "Scarico",
           "drum_clean": "Pulizia cestello",
@@ -2676,6 +2730,7 @@
           "extra_hygiene": "Igiene extra",
           "fabric_care": "Cura dei tessuti",
           "glass": "Vetro",
+          "heavy": "Forte",
           "hygiene": "Igiene",
           "impregnation": "Impermeabilizzazione",
           "intensive": "Intensivo",
@@ -2865,10 +2920,29 @@
           "1000": "1000 giri/min",
           "1200": "1200 giri/min",
           "1400": "1400 giri/min",
+          "1600": "1600 giri/min",
+          "200": "200 giri/min",
+          "300": "300 giri/min",
+          "400": "400 giri/min",
           "600": "600 giri/min",
           "800": "800 giri/min",
+          "900": "900 giri/min",
           "none": "Nessuno",
           "off": "Off"
+        }
+      },
+      "stain_removal": {
+        "name": "Rimozione macchie",
+        "state": {
+          "blood": "Sangue",
+          "coffee": "Caff\u00e8",
+          "grass": "Erba",
+          "juice": "Succo",
+          "milk": "Latte",
+          "oil": "Olio",
+          "soil": "Terra",
+          "sweat": "Sudore",
+          "wine": "Vino"
         }
       },
       "steam_123": {
@@ -3810,9 +3884,6 @@
       "delay_start_remaining_time_in_minutes": {
         "name": "Tempo residuo avvio ritardato"
       },
-      "delay_start_set_time": {
-        "name": "Orario impostato avvio ritardato"
-      },
       "delay_time_hour_min": {
         "name": "Tempo ritardo ore/min"
       },
@@ -4477,6 +4548,7 @@
           "error_f18": "F18 - Asciugatura anomala",
           "error_f23": "F23 - Guasto del modulo elettronico",
           "error_f24": "F24 - Troppopieno livello acqua",
+          "error_f29": "F29 - Allarme filtro per lanugine",
           "none": "Nessuno",
           "unbalance_alarm": "Allarme di squilibrio"
         }
@@ -8870,6 +8942,9 @@
       "dose_assist_status": {
         "name": "Assistenza dosaggio"
       },
+      "downlight": {
+        "name": "Luce del cestello"
+      },
       "drum_illumination": {
         "name": "Luce cestello"
       },
@@ -8917,6 +8992,9 @@
       },
       "ice_making_state": {
         "name": "Stato produzione ghiaccio"
+      },
+      "intensivewash": {
+        "name": "Lavaggio intensivo"
       },
       "interior_light": {
         "name": "Luce interna"
@@ -8971,6 +9049,9 @@
       },
       "selected_program_anticrease_status": {
         "name": "Antipiega"
+      },
+      "selected_program_auto_door_open_function": {
+        "name": "Apertura automatica porta"
       },
       "selected_program_entry_steam_status": {
         "name": "Vapore iniziale"
@@ -9097,6 +9178,9 @@
       },
       "turbidity_sensor_setting_status": {
         "name": "Sensore di torbidit\u00e0"
+      },
+      "uv_light": {
+        "name": "Luce UV"
       },
       "washer_to_dryersetting_status": {
         "name": "Sincronizzazione lavatrice-asciugatrice"

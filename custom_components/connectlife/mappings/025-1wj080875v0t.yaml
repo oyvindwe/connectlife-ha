@@ -58,13 +58,12 @@ properties:
         120: "120_min"
         180: "180_min"
         240: "240_min"
+  # Although values 1-3 can be set and affect the estimated cycle duration,
+  # the manual and ConnectLife app expose only the Extra_Rinse on/off control.
+  # Enabling it sets this count to 1; disabling it resets the count to 0.
+  # Keep the undocumented count hidden and expose the supported switch instead.
   - property: ExtraRinseNum
-    select:
-      options:
-        0: "0"
-        1: "1"
-        2: "2"
-        3: "3"
+    disable: true
   # These controls do not work on this model.
   - property: AntiCrease
     disable: true
@@ -72,3 +71,18 @@ properties:
     disable: true
   - property: AutoTubClean
     disable: true
+  # Auto is not offered for these dosing selectors in the ConnectLife app.
+  - property: Detergent
+    select:
+      options:
+        0: "off"
+        2: less
+        3: standard
+        4: more
+  - property: Softener
+    select:
+      options:
+        0: "off"
+        2: less
+        3: standard
+        4: more

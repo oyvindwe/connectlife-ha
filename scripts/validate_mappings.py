@@ -16,7 +16,7 @@ from homeassistant.components.sensor.const import (
 )
 
 from custom_components.connectlife.climate import HVAC_MODE_ALIASES, HVAC_MODE_VALUES
-from custom_components.connectlife.device_mappings import _merge_buttons, _merge_property
+from custom_components.connectlife.device_mappings import FINISH_TIME_UNITS, _merge_buttons, _merge_property
 from custom_components.connectlife.utils import normalize_temperature_unit
 
 PLATFORMS = ('binary_sensor', 'climate', 'humidifier', 'number', 'select',
@@ -165,11 +165,33 @@ def _check_device_class_units(filename, merged_entry):
     )
 
 
-def _check_local(filename, merged_entry):
-    """``local`` is only supported on number entities; elsewhere it's ignored with a warning at runtime."""
-    if not merged_entry.get('local') or 'number' in merged_entry:
+def _check_finish_time(filename, merged_entry):
+    """A ``finish_time`` sensor needs the unit of its remaining time, and can't have a
+    state class (a timestamp has none). At runtime either is only a warning, and a
+    wrong unit leaves the sensor showing the remaining time."""
+    block = merged_entry.get('sensor')
+    if not isinstance(block, dict) or not block.get('finish_time'):
         return None
-    return f"{filename}: property '{merged_entry['property']}' is local, which is only supported on number."
+    errors = []
+    if block.get('unit') not in FINISH_TIME_UNITS:
+        errors.append(
+            f"has finish_time, but unit '{block.get('unit')}' is not one of "
+            f"{sorted(FINISH_TIME_UNITS)}"
+        )
+    if block.get('state_class'):
+        errors.append("has finish_time, so it can't have a state_class")
+    if not errors:
+        return None
+    return "\n".join(
+        f"{filename}: property '{merged_entry['property']}' {error}" for error in errors
+    )
+
+
+def _check_local(filename, merged_entry):
+    """``local`` is only supported on number and select entities; elsewhere it's ignored with a warning at runtime."""
+    if not merged_entry.get('local') or 'number' in merged_entry or 'select' in merged_entry:
+        return None
+    return f"{filename}: property '{merged_entry['property']}' is local, which is only supported on number and select."
 
 
 CHECKS = (
@@ -178,6 +200,7 @@ CHECKS = (
     _check_hvac_option_values,
     _check_device_platform_pairing,
     _check_device_class_units,
+    _check_finish_time,
 )
 
 WRITABLE_PLATFORMS = ('climate', 'number', 'select', 'switch')
@@ -193,7 +216,8 @@ def _check_includes(filename, properties, buttons):
               for p in properties.values()]
     owners += [(f"button '{b['key']}'", None, b.get('include') or []) for b in buttons]
     for owner, own_name, include in owners:
-        for name in include:
+        for item in include:
+            name = item['property'] if isinstance(item, dict) else item
             prop = properties.get(name)
             if name == own_name:
                 problem = "includes itself"
@@ -229,7 +253,7 @@ def main(basedir):
         if '-' in filename.removesuffix('.yaml'):
             continue
         type_code = filename.removesuffix('.yaml')
-        with open(f"{device_dir}/{filename}") as f:
+        with open(f"{device_dir}/{filename}", encoding="utf-8") as f:
             doc = yaml.safe_load(f) or {}
         bases[type_code] = (
             {p['property']: p for p in (doc.get('properties') or [])},
@@ -239,7 +263,7 @@ def main(basedir):
     errors = []
     for filename in filenames:
         print(f"Validating {filename}")
-        with open(f"{device_dir}/{filename}", "r") as f:
+        with open(f"{device_dir}/{filename}", "r", encoding="utf-8") as f:
             mappings_yaml = yaml.safe_load(f)
         if mappings_yaml is None:
             print("Empty mapping file")

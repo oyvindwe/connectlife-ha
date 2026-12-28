@@ -854,6 +854,11 @@ properties:
     optional: true
     entity_category: diagnostic
   - property: error_code
+    # Codes 8-12, 21, 22, 99 and 180-185 are from the ConnectLife self-check catalog
+    # for device type 025 (featureCode "All"), as reported in the device diagnostics.
+    # 29 is not in the catalog: on 025-1wfj1200087d the app shows "F29 Drying lint filter alarm. Please reset." after the
+    # lint filter is put back and not seated right; it clears when the filter is reinserted (#974). The reminder to
+    # clean the filter is DryFilterRemindFlag.
     icon: mdi:alert-circle-outline
     entity_category: diagnostic
     sensor:
@@ -867,15 +872,30 @@ properties:
         5: error_f05
         6: error_f06
         7: error_f07
+        8: error_f08
+        9: error_f09
+        10: error_f10
+        11: error_f11
+        12: error_f12
         13: error_f13
         14: error_f14
         15: error_f15
         16: error_f16
         17: error_f17
         18: error_f18
+        21: error_f21
+        22: error_f22
         23: error_f23
         24: error_f24
+        29: error_f29
+        99: detergent_drawer_open
         100: unbalance_alarm
+        180: fan_fault_180
+        181: fan_fault_181
+        182: fan_fault_182
+        183: fan_fault_183
+        184: fan_fault_184
+        185: fan_fault_185
   - property: hottime
     optional: true
     entity_category: diagnostic
@@ -1181,11 +1201,16 @@ properties:
     select:
       options:
         0: none
+        2: "200"
+        3: "300"
+        4: "400"
         6: "600"
         8: "800"
+        9: "900"
         10: "1000"
         12: "1200"
         14: "1400"
+        16: "1600"
   - property: dry_time
     icon: mdi:tumble-dryer
   - property: once_strong_step_time

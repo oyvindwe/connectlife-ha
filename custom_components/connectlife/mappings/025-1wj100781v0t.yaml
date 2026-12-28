@@ -1,0 +1,8 @@
+# Hisense WFQA1014 washing machine (025-1wj100781v0t)
+#
+# The cloud reports no consumption for this washer: the energy curve, hour power and its own
+# consumption properties are all 0, and the app has no figures either (#948).
+statistics:
+  source: energy_consumption_curve
+  daily_energy_kwh: false
+  daily_water_consumption: false

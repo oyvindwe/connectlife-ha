@@ -115,6 +115,10 @@ def check(type_code: str, feature: str, property_list: dict) -> list[tuple[str, 
         binary = getattr(prop, "binary_sensor", None)
         if not options and binary is not None and "options" in vars(binary):
             options = binary.options
+        select = getattr(prop, "select", None)
+        if select is not None and select.options_from_system_data is not None:
+            # Keyed by program name id, not by the value the property reports.
+            options = {}
         if options and values is not None:
             keys = {k for k in options if isinstance(k, int)}
             extra = sorted(keys - values)
@@ -148,7 +152,7 @@ def load(path: str, feature: str | None) -> list[tuple[str, str, dict]]:
     Device diagnostics hold one appliance, config entry diagnostics one per appliance (narrowed to `feature` if
     given), and a property list from connectlife.dump is a single list.
     """
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         data = json.load(f, strict=False)
     inner = data.get("data")
     if isinstance(inner, dict) and isinstance(inner.get("appliances"), list):  # config entry diagnostics
