@@ -2475,6 +2475,7 @@
           "60_min": "60 min",
           "90_min": "90 min",
           "cupboard": "Ormar",
+          "eco": "Eko",
           "extra_dry": "Ekstra suvo",
           "iron": "Peglanje",
           "none": "Ni\u0161ta",
@@ -2697,6 +2698,7 @@
           "underwear": "Donji ve\u0161",
           "warm_dry": "Toplo su\u0161enje",
           "wash_and_dry_49": "Pranje i su\u0161enje 49",
+          "wash_and_dry_59": "Pranje i su\u0161enje 59",
           "wash_and_dry_60": "Pranje i su\u0161enje 60",
           "wash_and_dry_96": "Pranje i su\u0161enje 96",
           "wool": "Vuna"

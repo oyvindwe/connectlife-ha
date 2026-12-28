@@ -2475,6 +2475,7 @@
           "60_min": "60 min",
           "90_min": "90 min",
           "cupboard": "Cupboard",
+          "eco": "Eco",
           "extra_dry": "Extra dry",
           "iron": "Iron",
           "none": "None",
@@ -2697,6 +2698,7 @@
           "underwear": "Underwear",
           "warm_dry": "Warm dry",
           "wash_and_dry_49": "Wash and dry 49",
+          "wash_and_dry_59": "Wash and dry 59",
           "wash_and_dry_60": "Wash and dry 60",
           "wash_and_dry_96": "Wash and dry 96",
           "wool": "Wool"

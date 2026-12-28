@@ -2472,6 +2472,7 @@
           "60_min": "60 min",
           "90_min": "90 min",
           "cupboard": "Do sk\u0159\u00edn\u011b",
+          "eco": "Eko",
           "extra_dry": "Extra such\u00e9",
           "iron": "\u017dehlen\u00ed",
           "none": "\u017d\u00e1dn\u00fd",
@@ -2694,6 +2695,7 @@
           "underwear": "Spodn\u00ed pr\u00e1dlo",
           "warm_dry": "Tepl\u00e9 su\u0161en\u00ed",
           "wash_and_dry_49": "Pran\u00ed a su\u0161en\u00ed 49",
+          "wash_and_dry_59": "Pran\u00ed a su\u0161en\u00ed 59",
           "wash_and_dry_60": "Pran\u00ed a su\u0161en\u00ed 60",
           "wash_and_dry_96": "Pran\u00ed a su\u0161en\u00ed 96",
           "wool": "Vlna"
