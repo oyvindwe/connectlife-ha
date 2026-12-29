@@ -3,7 +3,8 @@
 # Program IDs verified by turning the program dial through all positions and reading Selected_program_ID;
 # the same 15 programs as 025-1wj080831v0w. In the "Remote" dial position the machine reports 7 (cotton) until
 # another program is chosen in the ConnectLife app (verified with 8 and 10).
-# Phases 2, 3, 4, 7 and 10 observed on the machine; 0, 1 and 11 are from sibling 025 mappings.
+# Phases 2, 3, 4, 7 and 10 observed on the machine; 0, 1, 5, 6 and 11 are from sibling 025 mappings and the property
+# list.
 properties:
   - property: Current_program_phase
     sensor:
@@ -15,9 +16,20 @@ properties:
         2: prewash
         3: wash
         4: rinsing
+        5: softening
+        6: anti_crease
         7: spinning
         10: finished
         11: delay_start_waiting
+  - property: Door_status
+    # The door lock, not the door: the property list has 1 unlocked, 2 locked, as on 025-1wj120407v0w (#1015).
+    translation_key: door_lock
+    icon: null
+    binary_sensor:
+      device_class: lock
+      options:
+        1: on
+        2: off
   - property: Selected_program_ID
     select:
       options:
