@@ -1,5 +1,6 @@
 # Hisense washer-dryer WDSE1114-LVW001: WD5S1045BW (#1018). Same feature name as 025-1wj105410v0f (#247).
-# Programs from the reporter's dial; phases 2, 3, 4, 7, 8 and 10 seen during wash + dry cycles.
+# Programs from the reporter's dial, names confirmed on 1.6.0b6; phases 2, 3, 4, 7, 8 and 10 seen during wash + dry
+# cycles. Temperature, spin speed, detergent and softener match the display (#1018).
 properties:
 - property: Current_program_phase
   # Values from the property list.
@@ -33,6 +34,73 @@ properties:
       11: quick_15
       14: spin
       16: baby_care
-      20: rinse_spin       # The "More programs (app)" dial position (30 min); 20 is Rinse + Spin on other Hisense washers
-      22: wash_and_dry_60  # "Quick 15' / Wash&Dry 60'" on the dial; not seen yet
+      20: rinse_spin       # The "More programs (app)" dial position; Rinse + Spin in the app (#1018)
+      22: wash_and_dry_60  # "Quick 15' / Wash&Dry 60'" on the dial, with drying on
       41: power_49
+- property: dry_time
+  # Property list: 0 close, 1 ironing, 2 wear, 3 save, 4 performance, other values = drying minutes. Checked against
+  # the display and the app. 40 is the fixed drying time of wash_and_dry_60. 275 only appears on eco_40_60 (adds 240
+  # minutes, but isn't the 240 option; the app shows drying as off), so it's left out.
+  select:
+    options:
+      0: "off"
+      1: iron
+      2: cupboard
+      3: extra_dry
+      30: 30_min
+      40: 40_min
+      60: 60_min
+      90: 90_min
+      120: 120_min
+      180: 180_min
+      240: 240_min
+- property: Spin_speed_rpm
+  # The speeds the machine offers.
+  select:
+    options:
+      0: none
+      6: "600"
+      8: "800"
+      10: "1000"
+      12: "1200"
+      14: "1400"
+- property: Door_status
+  # The door lock, not the door: 1 in standby whether the door is open or closed, 3 while running (the property list
+  # has 1 unlock, 2 locked). Named "Door lock"; no icon, so HA's lock icons show.
+  translation_key: door_lock
+  icon: null
+  binary_sensor:
+    device_class: lock
+    options:
+      1: on
+      2: off
+      3: off
+- property: AutoDose
+  # No effect on this machine; auto dosing is set with Detergent and Softener (auto).
+  disable: true
+- property: ApplicationPermissions
+  optional: false
+  sensor:
+    device_class: enum
+    options:
+      2: disabled
+      3: enabled
+    read_only: true
+- property: DefaultSpinSpeed
+  # 14 = 1400 rpm, same encoding as Spin_speed_rpm.
+  sensor:
+    multiplier: 100
+- property: DryOpen_DefaultSpinSpeed
+  # Default spin speed with drying on; 14 = 1400 rpm.
+  entity_category: diagnostic
+  sensor:
+    read_only: true
+    unit: rpm
+    multiplier: 100
+- property: washing_machine_type_max_speed
+  # 14 = 1400 rpm.
+  sensor:
+    multiplier: 100
+- property: MainWashTimeUseIndex
+  # Internal index that follows the temperature.
+  optional: true
