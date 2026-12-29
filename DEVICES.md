@@ -117,6 +117,7 @@ have a feature-specific mapping file.
 |                            | Heat pump                | 016              | [502](custom_components/connectlife/mappings/016-502.yaml)                                                 |
 |                            | Induction hob            | 020              | [63c45b513e1a4bf7](custom_components/connectlife/mappings/020-63c45b513e1a4bf7.yaml)                       |
 |                            | Oven                     | 023              | [295608422d362be1](custom_components/connectlife/mappings/023-295608422d362be1.yaml)                       |
+| WF3S8043BW3                | Washing machine          | 025              | [1wfj0800011v](custom_components/connectlife/mappings/025-1wfj0800011v.yaml)                               |
 | HWF8I1015BX                | Washing machine          | 025              | [1wfj1000018v](custom_components/connectlife/mappings/025-1wfj1000018v.yaml)                               |
 | WF5I1045BWQ                | Washing machine          | 025              | [1wfj1000101v](custom_components/connectlife/mappings/025-1wfj1000101v.yaml)                               |
 | WF5S1245BB                 | Washing machine          | 025              | [1wfj1200077v](custom_components/connectlife/mappings/025-1wfj1200077v.yaml)                               |
