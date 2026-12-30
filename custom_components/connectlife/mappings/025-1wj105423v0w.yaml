@@ -32,11 +32,16 @@ properties:
       9: eco_40_60
       10: wool
       11: quick_15
+      12: mix              # App only (#1018)
       14: spin
       16: baby_care
       20: rinse_spin       # The "More programs (app)" dial position; Rinse + Spin in the app (#1018)
+      21: silk_delicate    # App only (#1018)
       22: wash_and_dry_60  # "Quick 15' / Wash&Dry 60'" on the dial, with drying on
+      24: shirts           # App only (#1018)
       41: power_49
+      44: bedding          # App only (#1018)
+      45: jeans            # App only (#1018)
 - property: dry_time
   # Property list: 0 close, 1 ironing, 2 wear, 3 save, 4 performance, other values = drying minutes. Checked against
   # the display and the app. 40 is the fixed drying time of wash_and_dry_60. 275 only appears on eco_40_60 (adds 240
