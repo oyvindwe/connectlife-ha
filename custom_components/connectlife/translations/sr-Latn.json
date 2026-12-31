@@ -3397,7 +3397,9 @@
         "name": "Status ure\u0111aja",
         "state": {
           "idle": "Mirovanje",
-          "running": "U radu"
+          "running": "U radu",
+          "stopped": "Zaustavljeno",
+          "stopping": "Zaustavlja se"
         }
       },
       "applicationpermissions": {

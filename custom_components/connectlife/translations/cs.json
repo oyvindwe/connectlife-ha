@@ -3394,7 +3394,9 @@
         "name": "Stav spot\u0159ebi\u010de",
         "state": {
           "idle": "Ne\u010dinn\u00fd",
-          "running": "B\u011b\u017e\u00ed"
+          "running": "B\u011b\u017e\u00ed",
+          "stopped": "Zastaveno",
+          "stopping": "Zastavuje se"
         }
       },
       "applicationpermissions": {

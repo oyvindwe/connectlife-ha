@@ -3394,7 +3394,9 @@
         "name": "Stav spotrebi\u010da",
         "state": {
           "idle": "Ne\u010dinn\u00fd",
-          "running": "V prev\u00e1dzke"
+          "running": "V prev\u00e1dzke",
+          "stopped": "Zastaven\u00e9",
+          "stopping": "Zastavuje sa"
         }
       },
       "applicationpermissions": {
