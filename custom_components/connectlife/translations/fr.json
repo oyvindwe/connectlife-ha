@@ -3394,7 +3394,9 @@
         "name": "\u00c9tat de l'appareil",
         "state": {
           "idle": "Inactif",
-          "running": "En marche"
+          "running": "En marche",
+          "stopped": "Arr\u00eat\u00e9",
+          "stopping": "Arr\u00eat en cours"
         }
       },
       "applicationpermissions": {

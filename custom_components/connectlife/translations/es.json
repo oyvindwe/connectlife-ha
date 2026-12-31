@@ -3394,7 +3394,9 @@
         "name": "Estado del electrodom\u00e9stico",
         "state": {
           "idle": "Inactivo",
-          "running": "En funcionamiento"
+          "running": "En funcionamiento",
+          "stopped": "Parado",
+          "stopping": "Deteni\u00e9ndose"
         }
       },
       "applicationpermissions": {

@@ -3397,7 +3397,9 @@
         "name": "Apparatstatus",
         "state": {
           "idle": "Inaktiv",
-          "running": "K\u00f8rer"
+          "running": "K\u00f8rer",
+          "stopped": "Stoppet",
+          "stopping": "Stopper"
         }
       },
       "applicationpermissions": {

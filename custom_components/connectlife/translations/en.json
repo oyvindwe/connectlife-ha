@@ -3397,7 +3397,9 @@
         "name": "Appliance status",
         "state": {
           "idle": "Idle",
-          "running": "Running"
+          "running": "Running",
+          "stopped": "Stopped",
+          "stopping": "Stopping"
         }
       },
       "applicationpermissions": {

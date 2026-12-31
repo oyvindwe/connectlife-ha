@@ -3394,7 +3394,9 @@
         "name": "Apparaat status",
         "state": {
           "idle": "Inactief",
-          "running": "Actief"
+          "running": "Actief",
+          "stopped": "Gestopt",
+          "stopping": "Wordt gestopt"
         }
       },
       "applicationpermissions": {

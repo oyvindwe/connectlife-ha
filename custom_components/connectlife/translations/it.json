@@ -3394,7 +3394,9 @@
         "name": "Stato dell'elettrodomestico",
         "state": {
           "idle": "Idle",
-          "running": "In esecuzione"
+          "running": "In esecuzione",
+          "stopped": "Arrestato",
+          "stopping": "In arresto"
         }
       },
       "applicationpermissions": {

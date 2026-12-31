@@ -3397,7 +3397,9 @@
         "name": "Ger\u00e4testatus",
         "state": {
           "idle": "Leerlauf",
-          "running": "L\u00e4uft"
+          "running": "L\u00e4uft",
+          "stopped": "Gestoppt",
+          "stopping": "Wird gestoppt"
         }
       },
       "applicationpermissions": {

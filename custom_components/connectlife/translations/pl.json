@@ -255,6 +255,14 @@
       }
     },
     "sensor": {
+      "appliance_status": {
+        "state": {
+          "idle": "Bezczynny",
+          "running": "Pracuje",
+          "stopped": "Zatrzymany",
+          "stopping": "Zatrzymywanie"
+        }
+      },
       "applicationpermissions": {
         "name": "Uprawnienia aplikacji"
       },
