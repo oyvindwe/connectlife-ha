@@ -27,6 +27,8 @@ properties:
   - property: freeze_min_temperature
     sensor:
       unit: °F
+  - property: vari_room_open
+    entity_category: null
   - property: variation_temperature
     hide: false
     entity_category: null

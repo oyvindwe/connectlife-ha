@@ -7,6 +7,8 @@ properties:
   - property: refrigerator_temperature
     number:
       min_value: 2
+  - property: vari_room_open
+    entity_category: null
   - property: variation_temperature
     # A user setting on this model (variable compartment), so a control rather than a hidden diagnostic (#895).
     hide: false
