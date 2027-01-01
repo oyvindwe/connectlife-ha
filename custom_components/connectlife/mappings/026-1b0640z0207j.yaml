@@ -9,6 +9,8 @@ properties:
       command:
         name: SET_CHILD_LOCK_SWITCH
   # The MyFreshChoice actual temperature and setpoint limits always report -40 (no value) on this model.
+  - property: vari_room_open
+    entity_category: null
   - property: variation_max_temperature
     disable: true
   - property: variation_min_temperature

@@ -18,6 +18,8 @@ properties:
       max_value: -14
 
   # MyFreshChoice variable-temperature compartment
+  - property: vari_room_open
+    entity_category: null
   - property: variation_temperature
     hide: false
     entity_category: null

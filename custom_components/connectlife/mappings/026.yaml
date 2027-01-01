@@ -288,7 +288,6 @@ properties:
   - property: free_room
     optional: true
   - property: free_room_open
-    entity_category: diagnostic
     binary_sensor:
       device_class: door
       options:
@@ -806,7 +805,6 @@ properties:
   - property: refr_room
     optional: true
   - property: refr_room_open
-    entity_category: diagnostic
     binary_sensor:
       device_class: door
       options:
@@ -911,7 +909,6 @@ properties:
     optional: true
   - property: refrigerator_room_open
     optional: true
-    entity_category: diagnostic
     binary_sensor:
       device_class: door
       options:
@@ -1209,6 +1206,7 @@ properties:
   - property: vari_room
     optional: true
   - property: vari_room_open
+    # Reported also by fridges without a convertible zone; feature mappings that show the zone show this too.
     entity_category: diagnostic
     binary_sensor:
       device_class: door

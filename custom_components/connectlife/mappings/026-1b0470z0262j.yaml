@@ -11,6 +11,8 @@ properties:
     number:
       min_value: -24
       max_value: -14
+  - property: vari_room_open
+    entity_category: null
   - property: variation_temperature
     hide: false
     entity_category: null

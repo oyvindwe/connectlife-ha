@@ -17,6 +17,8 @@ properties:
 
   # Enable MyFreshChoice variable zone control
   # Fridge reports -20..6, but app only allows -18..5 (like the other zones)
+  - property: vari_room_open
+    entity_category: null
   - property: variation_temperature
     hide: false
     entity_category: null
